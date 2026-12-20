@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-20-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-20-02'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -135,6 +135,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-lv.sm-sel{background:linear-gradient(180deg,#ffd98a,#ffb24d);color:#5a2a00;border-color:#fff}
 .sm-lv.sm-lock{opacity:.35}
 .sm-lv .sm-star{font-size:14px;color:var(--gold)}
+.sm-lvgrid.sm-g5{grid-template-columns:repeat(5,1fr)}
+.sm-g5 .sm-lv{aspect-ratio:3/4}
+.sm-lv .sm-code{font-size:15px;opacity:1;color:var(--gold)}
+.sm-lv.sm-sel .sm-code{color:#5a2a00}
+.sm-back{position:absolute;left:12px;top:12px;height:40px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.12);font-size:16px;font-weight:900}
+.sm-lvpick .sm-n{width:auto;min-width:38px;padding:0 7px}
 .sm-how{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sm-how div{background:rgba(255,255,255,.08);border-radius:18px;padding:10px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
 .sm-how canvas{width:64px;height:64px;flex:none}
@@ -162,6 +168,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .sm-card{padding:14px 18px;border-radius:22px}
   .sm-card h3{font-size:18px;margin-bottom:8px}
   .sm-x{width:34px;height:34px;right:8px;top:8px;font-size:17px}
+  .sm-back{height:34px;left:8px;top:8px;font-size:14px;padding:0 10px}
+  .sm-g5 .sm-lv{aspect-ratio:auto;height:96px}
   .sm-pbtn{height:44px;font-size:16px}
   .sm-menu2{gap:8px}
   .sm-row{margin-top:8px}
@@ -517,135 +525,176 @@ const LOBBY = {
     m.put(36, 10, 'L'); m.fill(39, 7, 43, 7, '-');
   },
 };
-const LEVELS = [
-  {
-    name: '出發', icon: '🔑', theme: 0, w: 60, h: 14, tut: 1,
-    legend: { m: { t: 'hint', k: 'move' }, j: { t: 'hint', k: 'jump' } },
-    build(m) {
-      m.ground(11); m.put(3, 10, 'S'); m.put(7, 8, 'm'); m.put(11, 7, 'j');
-      m.fill(13, 10, 14, 10); m.fill(19, 9, 20, 10);
-      m.clear(24, 11, 25, 12);
-      m.fill(30, 9, 33, 9); m.put(31, 8, 'K');
-      m.put(37, 10, 'C'); m.clear(40, 11, 41, 13);
-      m.put(55, 10, 'D');
-    },
-  },
-  {
-    name: '疊羅漢', icon: '🗼', theme: 0, w: 58, h: 16, tut: 1,
-    legend: { k: { t: 'hint', k: 'stack' } },
-    build(m) {
-      m.ground(13); m.put(3, 12, 'S'); m.put(10, 9, 'k');
-      m.fill(15, 11, 17, 11); m.fill(15, 10, 17, 10, '2'); m.fill(15, 9, 17, 9, '3');
-      m.put(16, 2, 'K');
-      m.put(22, 12, 'C');
-      m.fill(27, 12, 34, 12, '^'); m.fill(27, 11, 29, 11, '-'); m.fill(31, 9, 33, 9, '-');
-      m.fill(35, 7, 57, 15); m.put(50, 6, 'D');
-    },
-  },
-  {
-    name: '推推箱', icon: '📦', theme: 1, w: 66, h: 16, tut: 1,
-    legend: { u: { t: 'hint', k: 'push' } },
-    build(m) {
-      m.ground(13); m.put(3, 12, 'S'); m.put(8, 12, 'o'); m.put(5, 9, 'u');
-      m.fill(14, 10, 65, 15); m.fill(15, 9, 15, 9);
-      m.put(20, 8, 'O'); m.put(24, 9, 'C');
-      m.clear(27, 10, 30, 11); m.fill(27, 11, 30, 11, '^');
-      m.put(40, 9, 'K');
-      m.clear(47, 10, 65, 12); m.put(60, 12, 'D');
-    },
-  },
-  {
-    name: '踩掣', icon: '🔘', theme: 1, w: 66, h: 16, tut: 1,
-    legend: {
-      q: { t: 'box', w: 1, h: 1, wt: 1, if: (n) => n === 1 },
-      A: { t: 'plate', w: 2, need: 1, link: 'a' }, a: { t: 'gate', link: 'a', h: 3 },
-      B: { t: 'plate', w: 3, need: (n) => Math.max(1, Math.min(n - 1, 3)), link: 'b' }, b: { t: 'gate', link: 'b', h: 1 },
-      w: { t: 'hint', k: 'plate' },
-    },
-    build(m) {
-      m.ground(13); m.put(3, 12, 'S'); m.put(6, 12, 'q'); m.put(11, 8, 'w');
-      m.clear(9, 13, 10, 13); m.put(9, 13, 'A');
-      m.fill(14, 0, 14, 9); m.put(14, 10, 'a');
-      m.clear(17, 13, 18, 13); m.put(17, 13, 'A');
-      m.put(21, 12, 'C'); m.put(23, 12, 'q');
-      m.clear(26, 13, 28, 13); m.put(26, 13, 'B');
-      m.fill(31, 11, 38, 11); m.put(31, 12, 'b'); m.put(38, 12, '#'); m.put(35, 12, 'K');
-      m.put(58, 12, 'D');
-    },
-  },
-  {
-    name: '升降台', icon: '🛗', theme: 2, w: 62, h: 22,
-    legend: {
-      L: { t: 'lift', w: 3, need: (n) => Math.min(n, 3), up: 10 },
-      M: { t: 'lift', w: 3, need: (n) => Math.min(n, 4), up: 6 },
-      l: { t: 'hint', k: 'lift' },
-    },
-    build(m) {
-      m.ground(19); m.put(3, 18, 'S'); m.put(8, 15, 'l'); m.put(12, 18, 'L');
-      m.fill(15, 9, 61, 21); m.put(20, 8, 'C');
-      m.clear(26, 9, 27, 10); m.fill(26, 10, 27, 10, '^');
-      m.put(33, 8, 'K');
-      m.put(40, 8, 'C'); m.put(44, 8, 'M'); m.fill(47, 3, 61, 4); m.put(55, 2, 'D');
-    },
-  },
-  {
-    name: '彈彈床', icon: '🌀', theme: 2, w: 76, h: 18,
-    legend: { s: { t: 'hint', k: 'spring' } },
-    build(m) {
-      m.ground(15); m.put(3, 14, 'S'); m.put(6, 11, 's'); m.put(9, 14, 'J');
-      m.fill(12, 8, 20, 8); m.put(17, 7, 'K');
-      m.put(22, 14, 'C');
-      m.fill(25, 14, 40, 14, '^'); m.put(26, 14, 'J'); m.put(31, 14, 'J'); m.put(36, 14, 'J');
-      m.put(44, 14, 'C'); m.put(49, 14, 'J');
-      m.fill(52, 9, 75, 17); m.put(68, 8, 'D');
-    },
-  },
-  {
-    name: '浮動台', icon: '☁️', theme: 3, w: 84, h: 16,
-    legend: {
-      M: { t: 'mover', w: 3, dx: 14, dy: 0, per: 7 },
-      V: { t: 'mover', w: 3, dx: 0, dy: -6, per: 6 },
-      N: { t: 'mover', w: 2, dx: 5, dy: 0, per: 4.5 },
-      P: { t: 'mover', w: 2, dx: 4, dy: 0, per: 4.5, ph: 0.5 },
-    },
-    build(m) {
-      m.ground(13); m.put(3, 12, 'S');
-      m.clear(12, 13, 28, 15); m.put(12, 13, 'M');
-      m.put(31, 12, 'C');
-      m.clear(36, 13, 38, 15); m.put(36, 13, 'V'); m.fill(39, 7, 48, 7); m.put(44, 6, 'K');
-      m.put(51, 12, 'C');
-      m.clear(54, 13, 66, 15); m.put(54, 13, 'N'); m.put(61, 13, 'P');
-      m.put(78, 12, 'D');
-    },
-  },
-  {
-    name: '大合作', icon: '🏆', theme: 3, w: 96, h: 20,
-    legend: {
-      O: { t: 'box', w: 2, h: 2, wt: (n) => Math.min(n, 4) },
-      P: { t: 'plate', w: 2, need: (n) => Math.min(n, 4), link: 'a' }, a: { t: 'gate', link: 'a', h: 4 },
-      L: { t: 'lift', w: 3, need: (n) => Math.min(n, 4), up: 8 },
-      q: { t: 'box', w: 1, h: 1, wt: 1, if: (n) => n === 1 },
-      B: { t: 'plate', w: 3, need: (n) => Math.max(1, Math.min(n - 1, 3)), link: 'b' }, b: { t: 'gate', link: 'b', h: 1 },
-    },
-    build(m) {
-      m.ground(17); m.put(3, 16, 'S');
-      m.put(8, 15, 'O'); m.clear(16, 17, 17, 17); m.put(16, 17, 'P');
-      m.fill(21, 0, 21, 12); m.put(21, 13, 'a');
-      m.put(24, 16, 'C'); m.put(28, 16, 'L');
-      m.fill(31, 9, 95, 19); m.put(34, 8, 'C');
-      m.put(36, 8, 'q'); m.clear(38, 9, 40, 9); m.put(38, 9, 'B');
-      m.fill(44, 7, 51, 7); m.put(44, 8, 'b'); m.put(51, 8, '#'); m.put(48, 8, 'K');
-      m.put(53, 8, 'C');
-      m.clear(56, 9, 73, 10); m.fill(56, 10, 73, 10, '^');
-      m.put(57, 10, 'J'); m.put(62, 10, 'J'); m.put(67, 10, 'J'); m.put(72, 10, 'J');
-      m.put(77, 8, 'C'); m.put(88, 8, 'D');
-    },
-  },
+/* ---- 段落拼關：40 關 ＝ 8 個世界 × 5 關；每關由一段段機關由左至右砌 ----
+ *   B.c ＝ 砌到邊一格，B.f ＝ 而家地面嗰行（人企喺 f-1）
+ *   合作機關前面留 4 格平地俾大家排隊；def._segs 記低每段位置（自動測試機械人照住行）
+ *   一定要做到：全隊每個人（包括最後嗰個）都過到；疊人最多 3 個（第 4 個跳唔上）
+ */
+const CH = 24;
+const N1 = (n) => Math.max(1, Math.min(n - 1, 3)); // 「人數減一」，最少 1、最多 3
+const QBOX = { t: 'box', w: 1, h: 1, wt: 1, if: (n) => n === 1 }; // 一個人玩先有嘅細箱（代替隊友壓掣）
+const SEG = {
+  // 出發點
+  start(B, o) { B.gr(0, 6); B.put(2, B.f - 1, 'S'); if (o.hint) B.hint(4, o.hint); B.c += 7; },
+  // 平地：cp 旗（重生點）、key 鎖匙、hint 提示
+  flat(B, o) { const w = o.w || 7; B.gr(0, w - 1); if (o.cp) B.put(2, B.f - 1, 'C'); if (o.key) B.put(w - 3, B.f - 1, 'K'); if (o.hint) B.hint(3, o.hint); B.c += w; },
+  up(B, o) { const w = o.w || 4; B.f -= o.h || 1; B.gr(0, w - 1); B.c += w; },
+  down(B, o) { const w = o.w || 4; B.f += o.h || 1; B.gr(0, w - 1); B.c += w; },
+  // 窿：跌落去會死；spike：淺窿，底有刺
+  gap(B, o) { const w = o.w || 2; if (o.spike) { B.gr(0, w - 1, B.f + 2); B.fill(0, B.f + 1, w - 1, B.f + 1, '^'); } B.c += w; },
+  // 地刺：前面留 2 格、後面留 3 格平地，落地唔會即刻撞到下一個窿
+  spikes(B, o) { const w = o.w || 2; B.gr(0, w + 4); B.fill(2, B.f - 1, w + 1, B.f - 1, '^'); B.c += w + 5; },
+  // 單向木板梯：每 2 行一塊，上高 h 格
+  plat(B, o, M) { const h = o.h || 3, f = B.f; B.gr(0, 3); M.ps = []; for (let r = f - 2; r > f - h; r -= 2) { B.fill(1, r, 3, r, '-'); M.ps.push(r); } B.f = f - h; B.gr(4, 6); B.c += 7; },
+  door(B) { B.gr(0, 9); B.put(5, B.f - 1, 'D'); B.c += 10; },
+  // 疊羅漢塔：塔頂有鎖匙，人多塔高（1 人 2 格、2 人 3 格、3 人以上 4 格）；塔底行得過
+  tower(B, o) { B.gr(0, 9); B.stack(4, 6); B.put(5, 1, 'K'); if (o.hint) B.hint(1, 'stack', 5); B.c += 10; },
+  // 開閘牆：疊高上牆頂踩掣，牆底隧道道閘就開；一個人玩冇閘（行隧道過）
+  wall(B, o) { const lk = B.link(); B.gr(0, 10); B.stack(4, 6); B.o(4, B.f - 1, { t: 'gate', link: lk, h: 1, if: (n) => n > 1 }); B.o(4, 0, { t: 'plate', w: 2, need: 1, link: lk, settle: 1 }); if (o.hint) B.hint(1, 'stack', 5); B.c += 11; },
+  // 高台掣：疊上塔頂踩掣開閘；過咗閘嘅人踩閘後面個掣，塔頂嗰個先過到（一個人玩冇閘）
+  perch(B) { const lk = B.link(), f = B.f; B.gr(0, 18); B.stack(4, 5); B.o(4, 0, { t: 'plate', w: 2, need: 1, link: lk, settle: 1 }); B.fill(10, 0, 10, f - 4); B.o(10, f - 3, { t: 'gate', link: lk, h: 3, if: (n) => n > 1 }); B.o(13, f - 1, { t: 'plate', w: 2, need: 1, link: lk }); B.c += 19; },
+  // 推細箱埋牆當梯級（牆高 3 格）
+  boxStep(B, o) { B.gr(0, 8); B.put(4, B.f - 1, 'o'); if (o.hint) B.hint(2, 'push'); B.f -= 3; B.gr(9, 12); B.c += 13; },
+  // 大箱（數字 ＝ 要幾多人一齊推）推埋牆當梯級（牆高 4 格）
+  bigStep(B) { B.gr(0, 10); B.put(4, B.f - 2, 'O'); B.f -= 4; B.gr(11, 14); B.c += 15; },
+  // 推大箱跌落刺窿做橋（窿闊 4 格，冇箱跳唔過；有箱剩 2 格）
+  bridge(B) { const f = B.f; B.gr(0, 7); B.put(4, f - 2, 'O'); B.gr(8, 11, f + 2); B.fill(8, f + 1, 11, f + 1, '^'); B.gr(12, 14); B.c += 15; },
+  // 推箱跌落掣度，閘一直開住
+  boxGate(B, o) { const lk = B.link(), f = B.f; B.gr(0, 16); if (o.big) B.put(4, f - 2, 'O'); else B.put(4, f - 1, 'o'); B.fill(8, f, 9, f, '.'); B.o(8, f, { t: 'plate', w: 2, need: o.big ? (n) => Math.min(n, 3) : 1, link: lk }); B.fill(12, 0, 12, f - 4); B.o(12, f - 3, { t: 'gate', link: lk, h: 3 }); if (o.hint) B.hint(7, 'plate', 5); B.c += 17; },
+  // 換位踩掣：有人踩住先開閘，過咗閘嘅人踩閘後面個掣等佢過（一個人：推箱壓掣）；heavy：要「人數減一」個人一齊踩
+  swap(B, o) { const lk = B.link(), f = B.f, pw = o.heavy ? 3 : 2; B.gr(0, 18); B.o(2, f - 1, QBOX); B.fill(5, f, 4 + pw, f, '.'); B.o(5, f, { t: 'plate', w: pw, need: o.heavy ? N1 : 1, link: lk }); B.fill(10, 0, 10, f - 4); B.o(10, f - 3, { t: 'gate', link: lk, h: 3 }); B.o(13, f - 1, { t: 'plate', w: 2, need: 1, link: lk }); if (o.hint) B.hint(7, 'plate', 5); B.c += 19; },
+  // 鎖匙籠：「人數減一」個人踩住掣，一個入籠拎鎖匙（一個人：推箱壓掣）
+  cage(B) { const lk = B.link(), f = B.f; B.gr(0, 18); B.o(2, f - 1, QBOX); B.fill(5, f, 7, f, '.'); B.o(5, f, { t: 'plate', w: 3, need: N1, link: lk }); B.fill(10, f - 2, 16, f - 2); B.o(10, f - 1, { t: 'gate', link: lk, h: 1 }); B.put(16, f - 1, '#'); B.put(14, f - 1, 'K'); B.c += 19; },
+  // 升降台：全部人企上去先升
+  lift(B, o) { const up = o.up || 5; B.gr(0, 7); B.o(4, B.f - 1, { t: 'lift', w: 4, need: (n) => n, up }); if (o.hint) B.hint(1, 'lift', 5); B.f -= up; B.gr(8, 11); B.c += 12; },
+  // 刺窿升降台：跳過刺落窿底升降台，全部人企齊先升
+  liftPit(B, o) { const f = B.f, rise = o.rise || 3; B.gr(0, 4); B.gr(5, 10, f + 3); B.fill(5, f + 2, 6, f + 2, '^'); B.o(7, f + 2, { t: 'lift', w: 4, need: (n) => n, up: 3 + rise }); B.f = f - rise; B.gr(11, 14); B.c += 15; },
+  // 彈床上高台
+  spring(B, o) { B.gr(0, 6); B.put(4, B.f - 1, 'J'); if (o.hint) B.hint(1, 'spring', 5); B.f -= o.h || 5; B.gr(7, 9); B.c += 10; },
+  // 一連串彈床過刺海
+  springs(B, o) { const k = o.k || 3, f = B.f; B.gr(0, 5 * k + 5); B.fill(5, f - 1, 5 * k + 1, f - 1, '^'); for (let j = 0; j < k; j++) B.put(4 + 5 * j, f - 1, 'J'); B.c += 5 * k + 6; },
+  // 彈上高台拎鎖匙
+  springKey(B) { const f = B.f; B.gr(0, 10); B.put(5, f - 1, 'J'); B.fill(4, f - 6, 7, f - 6, '-'); B.put(6, f - 7, 'K'); B.c += 11; },
+  // 窿中間嘅彈床柱：跳上柱頂彈床，彈過後面大窿
+  pillar(B) { B.gr(0, 4); B.gr(7, 7); B.put(7, B.f - 1, 'J'); B.gr(12, 17); B.c += 18; },
+  // 浮台過窿（跌落去會死）
+  ferry(B, o) { const span = o.span || 8; B.gr(0, 4); B.o(5, B.f, { t: 'mover', w: 3, dx: span, dy: 0, per: o.per || 6, dw: 0.2 }); B.gr(8 + span, 13 + span); B.c += 14 + span; },
+  // 升降浮台上高台
+  elev(B, o) { const h = o.h || 5; B.gr(0, 4); B.o(5, B.f, { t: 'mover', w: 3, dx: 0, dy: -h, per: o.per || 6, dw: 0.2 }); B.f -= h; B.gr(8, 13); B.c += 14; },
+  // 兩塊細浮台輪流搭
+  pair(B, o) { const per = o.per || 5; B.gr(0, 4); B.o(5, B.f, { t: 'mover', w: 2, dx: 4, dy: 0, per, dw: 0.2 }); B.o(11, B.f, { t: 'mover', w: 2, dx: 4, dy: 0, per, dw: 0.2, ph: 0.5 }); B.gr(17, 22); B.c += 23; },
+};
+const ONEWAY = new Set(['wall', 'perch', 'swap', 'cage', 'lift', 'liftPit']);
+function buildCourse(def) {
+  const mk = mkMap(480, CH), m = mk.m, objs = [], segs = [];
+  const B = {
+    m, c: 0, f: def.f0 || 18, nl: 0,
+    gr(a, b, f) { m.fill(B.c + a, f == null ? B.f : f, B.c + b, CH - 1); },
+    fill(a, r0, b, r1, ch) { m.fill(B.c + a, r0, B.c + b, r1, ch); },
+    put(a, r, ch) { m.put(B.c + a, r, ch); },
+    o(a, r, spec) { objs.push([spec, B.c + a, r]); },
+    hint(a, k, dy) { objs.push([{ t: 'hint', k }, B.c + a, B.f - (dy || 4)]); },
+    stack(a, b) { const f = B.f; m.fill(B.c + a, f - 2, B.c + b, f - 2); m.fill(B.c + a, f - 3, B.c + b, f - 3, '2'); m.fill(B.c + a, f - 4, B.c + b, f - 4, '3'); },
+    link() { const k = B.nl++; return 'abcd'[k % 4] + k; },
+  };
+  def.segs.forEach((s, i) => {
+    const [t, o] = Array.isArray(s) ? s : [s, {}];
+    const M = { t, o: o || {}, x0: B.c, f0: B.f };
+    SEG[t](B, o || {}, M);
+    // 閘／升降台過咗就返唔到轉頭：段尾自動插旗，死咗喺閘後面復活，唔會困喺閘前
+    const nx = def.segs[i + 1];
+    if (ONEWAY.has(t) && !(Array.isArray(nx) && nx[0] === 'flat' && nx[1].cp)) B.put(-2, B.f - 1, 'C');
+    M.x1 = B.c; M.f1 = B.f; segs.push(M);
+  });
+  def.w = B.c; def.h = CH;
+  def._rows = mk.rows().map((r) => r.slice(0, B.c));
+  def._objs = objs; def._segs = segs;
+}
+
+const WORLDS = [
+  { name: '草原', icon: '🌱', theme: 0 },
+  { name: '疊羅漢塔', icon: '🗼', theme: 4 },
+  { name: '推箱工場', icon: '📦', theme: 1 },
+  { name: '機關閘', icon: '🔘', theme: 5 },
+  { name: '升降礦坑', icon: '🛗', theme: 2 },
+  { name: '彈彈森林', icon: '🌀', theme: 6 },
+  { name: '浮雲天空', icon: '☁️', theme: 3 },
+  { name: '大合作城', icon: '🏆', theme: 7 },
 ];
+// 每個世界 5 關；第 5 關最長最難。段落：[名, {設定}]
+const CP = ['flat', { cp: 1 }], KEY = ['flat', { key: 1 }];
+const sp = (w) => ['spikes', { w }], gp = (w, spike) => ['gap', { w, spike }], fl = (w) => ['flat', { w }];
+const up = (h, w) => ['up', { h, w }], dn = (h, w) => ['down', { h, w }];
+const COURSES = [
+  [ // 1 草原：行、跳、窿、刺、單向木板
+    ['出發', [['start', { hint: 'move' }], ['flat', { w: 6, hint: 'jump' }], up(1), up(2, 5), gp(2), ['flat', { w: 8, cp: 1 }], dn(2, 5), sp(1), KEY, 'door']],
+    ['跳跳石', ['start', fl(4), gp(2), fl(4), up(2), gp(2), CP, ['plat', { h: 3 }], fl(5), sp(2), dn(3, 5), gp(2, 1), KEY, 'door']],
+    ['刺刺路', ['start', sp(1), fl(3), sp(2), up(1), gp(2, 1), CP, ['plat', { h: 4 }], sp(2), gp(2), CP, dn(2), sp(2), up(2), KEY, 'door']],
+    ['雲梯', ['start', ['plat', { h: 4 }], fl(3), gp(2), ['plat', { h: 4 }], CP, sp(2), dn(4), gp(2, 1), fl(3), dn(2), sp(2), CP, ['plat', { h: 3 }], gp(2), KEY, 'door']],
+    ['草原大冒險', ['start', fl(4), gp(2), fl(2), up(2), sp(2), CP, ['plat', { h: 4 }], gp(2), fl(3), sp(2), dn(3), gp(2, 1), CP, up(1), up(2), gp(2), dn(2), sp(2), CP,
+      ['plat', { h: 5 }], sp(1), gp(2), fl(3), dn(5, 5), sp(2), gp(2, 1), CP, dn(2), sp(1), gp(2), fl(3), ['plat', { h: 3 }], sp(2), gp(2), fl(3), dn(2), sp(2), KEY, 'door']],
+  ],
+  [ // 2 疊羅漢塔：企上隊友個頭
+    ['疊羅漢', ['start', fl(4), ['tower', { hint: 1 }], CP, gp(2), fl(4), 'door']],
+    ['開閘牆', ['start', ['wall', { hint: 1 }], CP, gp(2), fl(3), 'tower', fl(4), 'door']],
+    ['高台掣', ['start', fl(3), 'perch', CP, sp(2), 'wall', KEY, 'door']],
+    ['人梯', ['start', 'wall', gp(2), ['plat', { h: 3 }], CP, 'perch', sp(2), fl(4), 'tower', 'door']],
+    ['通天塔', ['start', 'wall', CP, sp(2), 'perch', CP, ['plat', { h: 4 }], gp(2), 'wall', CP, dn(3), gp(2, 1), 'perch', CP, sp(1), 'wall', CP, gp(2), 'perch', CP, 'tower', fl(4), 'door']],
+  ],
+  [ // 3 推箱工場：細箱、大箱
+    ['推推箱', ['start', ['boxStep', { hint: 1 }], CP, 'bridge', KEY, 'door']],
+    ['大箱子', ['start', 'bigStep', CP, gp(2), 'boxStep', fl(4), dn(3), KEY, 'door']],
+    ['填窿', ['start', 'bridge', CP, 'boxGate', sp(2), 'bigStep', CP, 'bridge', KEY, 'door']],
+    ['箱壓掣', ['start', ['boxGate', { big: 1 }], CP, 'boxStep', gp(2), 'bridge', CP, 'boxGate', KEY, 'door']],
+    ['搬運大作戰', ['start', 'boxStep', CP, 'bridge', sp(2), 'bigStep', CP, dn(3), ['boxGate', { big: 1 }], CP, gp(2, 1), 'bridge', CP, 'boxStep', fl(3), dn(4), 'boxGate', CP, 'bigStep', CP, 'bridge', KEY, 'door']],
+  ],
+  [ // 4 機關閘：踩掣、換位、鎖匙籠
+    ['踩掣', ['start', ['swap', { hint: 1 }], CP, 'cage', fl(4), 'door']],
+    ['換位', ['start', ['swap', { heavy: 1 }], CP, gp(2), 'swap', KEY, 'door']],
+    ['鎖匙籠', ['start', ['boxGate', { hint: 1 }], CP, ['swap', { heavy: 1 }], sp(2), CP, 'cage', 'door']],
+    ['重重閘', ['start', 'swap', ['swap', { heavy: 1 }], CP, ['plat', { h: 3 }], ['boxGate', { big: 1 }], CP, 'cage', fl(4), 'door']],
+    ['機關迷宮', ['start', 'swap', CP, ['boxGate', { big: 1 }], sp(2), ['swap', { heavy: 1 }], CP, gp(2, 1), fl(2), up(2), 'swap', CP, ['plat', { h: 3 }], 'boxGate', CP, ['swap', { heavy: 1 }], dn(3), CP, 'swap', sp(1), CP, 'cage', fl(4), 'door']],
+  ],
+  [ // 5 升降礦坑：全部人企上升降台
+    ['升降台', ['start', ['lift', { hint: 1, up: 4 }], CP, dn(3), ['liftPit', { rise: 3 }], KEY, 'door']],
+    ['落礦坑', ['start', ['liftPit', { rise: 2 }], CP, gp(2), ['lift', { up: 5 }], KEY, dn(4), 'door']],
+    ['一齊升', ['start', ['lift', { up: 5 }], CP, gp(2, 1), ['liftPit', { rise: 3 }], fl(4), dn(5), sp(2), CP, ['lift', { up: 4 }], KEY, 'door']],
+    ['刺窿', ['start', ['liftPit', { rise: 4 }], sp(2), CP, ['liftPit', { rise: 3 }], gp(2), fl(4), dn(4), CP, ['lift', { up: 6 }], KEY, 'door']],
+    ['礦坑深處', ['start', ['lift', { up: 4 }], CP, dn(2), ['liftPit', { rise: 3 }], gp(2), CP, dn(4), ['liftPit', { rise: 4 }], sp(2), CP, ['lift', { up: 4 }], gp(2, 1), fl(4), dn(6), CP,
+      ['liftPit', { rise: 3 }], sp(2), CP, dn(3), ['lift', { up: 5 }], gp(2), CP, dn(3), ['liftPit', { rise: 2 }], KEY, 'door']],
+  ],
+  [ // 6 彈彈森林：彈床
+    ['彈彈床', ['start', ['spring', { hint: 1, h: 4 }], CP, dn(2), ['springs', { k: 2 }], KEY, 'door']],
+    ['彈過刺海', ['start', ['springs', { k: 3 }], CP, ['spring', { h: 5 }], gp(2), fl(4), dn(3), ['springs', { k: 2 }], 'springKey', 'door']],
+    ['樹頂鎖匙', ['start', 'pillar', CP, 'springKey', ['spring', { h: 6 }], CP, dn(4), 'pillar', fl(4), 'door']],
+    ['彈床柱', ['start', ['spring', { h: 5 }], 'pillar', CP, ['springs', { k: 3 }], dn(3), 'pillar', CP, 'springKey', 'door']],
+    ['森林大彈跳', ['start', ['springs', { k: 2 }], CP, ['spring', { h: 5 }], 'pillar', CP, ['springs', { k: 3 }], dn(3), 'pillar', CP, ['spring', { h: 6 }], gp(2), fl(3), dn(4), ['springs', { k: 4 }], CP,
+      'pillar', ['spring', { h: 4 }], CP, ['springs', { k: 3 }], 'pillar', CP, 'springKey', 'door']],
+  ],
+  [ // 7 浮雲天空：浮台
+    ['浮動台', ['start', ['ferry', { span: 6 }], CP, ['elev', { h: 4 }], KEY, 'door']],
+    ['雲上電梯', ['start', ['elev', { h: 4 }], CP, ['ferry', { span: 8 }], CP, ['elev', { h: 5 }], KEY, 'door']],
+    ['雙雲', ['start', 'pair', CP, ['ferry', { span: 9 }], CP, 'pair', KEY, 'door']],
+    ['天空之路', ['start', ['ferry', { span: 10 }], ['elev', { h: 5 }], CP, ['pair', { per: 4.5 }], CP, ['ferry', { span: 8, per: 5 }], dn(3), KEY, 'door']],
+    ['雲端大冒險', ['start', ['ferry', { span: 8 }], CP, ['elev', { h: 4 }], 'pair', CP, gp(2), ['ferry', { span: 10 }], CP, ['elev', { h: 5 }], sp(2), CP, dn(6), ['pair', { per: 4.5 }], CP,
+      ['ferry', { span: 12, per: 7 }], CP, ['elev', { h: 4 }], gp(2), ['pair', { per: 4.5 }], KEY, 'door']],
+  ],
+  [ // 8 大合作城：全部機關一齊嚟
+    ['大合作', ['start', 'bigStep', CP, 'wall', 'swap', CP, ['lift', { up: 4 }], ['springs', { k: 2 }], KEY, dn(4), 'door']],
+    ['齊心', ['start', ['boxGate', { big: 1 }], CP, 'perch', ['spring', { h: 4 }], CP, ['ferry', { span: 7 }], ['liftPit', { rise: 3 }], KEY, 'door']],
+    ['城門', ['start', ['swap', { heavy: 1 }], CP, 'bridge', 'wall', CP, ['elev', { h: 4 }], 'cage', CP, 'pillar', 'door']],
+    ['天台', ['start', ['lift', { up: 5 }], CP, 'perch', ['ferry', { span: 8 }], CP, 'boxStep', ['springs', { k: 2 }], CP, dn(4), 'swap', 'tower', 'door']],
+    ['終極大合作', ['start', 'bigStep', CP, 'wall', ['swap', { heavy: 1 }], CP, ['liftPit', { rise: 3 }], ['springs', { k: 2 }], CP, ['ferry', { span: 8 }], 'perch', CP, dn(3), 'bridge', ['boxGate', { big: 1 }], CP,
+      ['elev', { h: 4 }], 'pillar', CP, dn(4), 'pair', 'wall', CP, ['lift', { up: 4 }], 'boxStep', CP, dn(5), ['swap', { heavy: 1 }], 'cage', 'door']],
+  ],
+];
+const LEVELS = [];
+COURSES.forEach((ws, wi) => ws.forEach(([name, segs], li) => LEVELS.push({ name, segs, wi, li, theme: WORLDS[wi].theme, icon: li === 4 ? '👑' : WORLDS[wi].icon, tut: li === 0 ? 1 : 0, boss: li === 4 ? 1 : 0 })));
+const lvCode = (i) => { const d = LEVELS[i] || LEVELS[0]; return `${d.wi + 1}-${d.li + 1}`; };
 
 function levelRows(def) {
   if (def.map) return def.map;
-  if (!def._rows) { const mk = mkMap(def.w, def.h); def.build(mk.m); def._rows = mk.rows(); }
+  if (!def._rows) { if (def.segs) buildCourse(def); else { const mk = mkMap(def.w, def.h); def.build(mk.m); def._rows = mk.rows(); } }
   return def._rows;
 }
 function parseLevel(def, n) {
@@ -670,6 +719,7 @@ function parseLevel(def, n) {
     else if (ch === 'J') L.springs.push({ k: 's', x: c * TILE + 2, y: (r + 1) * TILE - 18, w: TILE - 4, h: 18, t: 0 });
     else if (ch !== '.') pend.push([ch, c, r]);
   }
+  if (def._objs) for (const o of def._objs) pend.push(o);
   const solidAt = (c, r) => { if (c < 0 || c >= W || r >= H) return true; if (r < 0) return false; const t = L.grid[r * W + c]; return t > 0; };
   const settle = (c, r) => { let rr = r; while (rr + 1 < H && !solidAt(c, rr + 1)) rr++; return (rr + 1) * TILE; };
   for (const [ch, c, r] of pend) {
@@ -677,7 +727,7 @@ function parseLevel(def, n) {
     if (ch === 'K') { const by = settle(c, r); const k = { id: L.keys.length, x: c * TILE + 4, y: by - 30, w: 24, h: 24, holder: null, hrs: 0, used: false }; k.hx = k.x; k.hy = k.y; k.dx = k.x; k.dy = k.y; L.keys.push(k); continue; }
     if (ch === 'D') { const by = settle(c, r); L.doors.push({ id: L.doors.length, x: c * TILE + 16 - 20, y: by - 56, w: 40, h: 56, open: false, anim: 0 }); continue; }
     if (ch === 'C') { const by = settle(c, r); L.cps.push({ id: 0, x: c * TILE + 16, y: by, tr: { x: c * TILE - 8, y: by - 120, w: 48, h: 120 }, on: false, anim: 0 }); continue; }
-    const e = leg[ch];
+    const e = typeof ch === 'string' ? leg[ch] : ch;
     if (!e) continue;
     if (e.if && !e.if(n)) continue;
     if (e.t === 'box') {
@@ -685,7 +735,8 @@ function parseLevel(def, n) {
       const b = { k: 'b', id: L.boxes.length, x: c * TILE + 1, y: (r + e.h) * TILE - bh, w: bw, h: bh, wt: Math.max(1, ev(e.wt) | 0), vx: 0, vy: 0, gr: false, gref: null, cnt: 0, dir: 0, mdx: 0, mdy: 0, big: e.w > 1 };
       b.hx = b.x; b.hy = b.y; L.boxes.push(b);
     } else if (e.t === 'plate') {
-      L.plates.push({ id: L.plates.length, x: c * TILE + 2, y: (r + 1) * TILE - 6, w: e.w * TILE - 4, h: 6, need: Math.max(1, ev(e.need) | 0), link: e.link, cnt: 0, on: false, press: 0 });
+      const py = e.settle ? settle(c, r) : (r + 1) * TILE; // settle：放喺下面第一格實地上面（塔高跟人數變）
+      L.plates.push({ id: L.plates.length, x: c * TILE + 2, y: py - 6, w: e.w * TILE - 4, h: 6, need: Math.max(1, ev(e.need) | 0), link: e.link, cnt: 0, on: false, press: 0 });
     } else if (e.t === 'gate') {
       const g = { id: L.gates.length, link: e.link, x: c * TILE + 6, y: r * TILE, w: 20, h: e.h * TILE, open: 0 };
       g.sr = { k: 'g', x: g.x, y: g.y, w: g.w, h: g.h, o: g }; L.gates.push(g);
@@ -693,7 +744,7 @@ function parseLevel(def, n) {
       const y0 = (r + 1) * TILE - 14;
       L.lifts.push({ k: 'l', id: L.lifts.length, x: c * TILE, y: y0, w: e.w * TILE, h: 14, y0, y1: (r + 1 - e.up) * TILE, need: Math.max(1, ev(e.need) | 0), cnt: 0, mdx: 0, mdy: 0 });
     } else if (e.t === 'mover') {
-      L.movers.push({ k: 'm', id: L.movers.length, x0: c * TILE, y0: r * TILE, x: c * TILE, y: r * TILE, w: e.w * TILE, h: 14, dx: e.dx * TILE, dy: e.dy * TILE, per: e.per, ph: e.ph || 0, mdx: 0, mdy: 0 });
+      L.movers.push({ k: 'm', id: L.movers.length, x0: c * TILE, y0: r * TILE, x: c * TILE, y: r * TILE, w: e.w * TILE, h: 14, dx: e.dx * TILE, dy: e.dy * TILE, per: e.per, ph: e.ph || 0, dw: e.dw || 0, mdx: 0, mdy: 0 });
     } else if (e.t === 'hint') {
       L.hints.push({ k: e.k, x: c * TILE + 16, y: r * TILE + 16 });
     }
@@ -827,10 +878,16 @@ function levelTime() {
   const off = S.isHost ? 0 : hostOff();
   return Math.max(0, (Date.now() + off - LV.ls) / 1000);
 }
+// 浮台位置（0 ＝ 起點、1 ＝ 終點）；dw ＝ 兩頭停一陣嘅比例，方便上落
+function moverS(m, t) {
+  const u = ((t / m.per + m.ph) % 1 + 1) % 1, a = u < 0.5 ? u * 2 : 2 - u * 2;
+  const k = m.dw ? clamp((a - m.dw) / (1 - 2 * m.dw), 0, 1) : a;
+  return (1 - Math.cos(Math.PI * k)) / 2;
+}
 function updMovers() {
   const t = levelTime();
   for (const m of LV.movers) {
-    const s = (1 - Math.cos(2 * Math.PI * (t / m.per + m.ph))) / 2;
+    const s = moverS(m, t);
     const nx = m.x0 + m.dx * s, ny = m.y0 + m.dy * s;
     m.mdx = nx - m.x; m.mdy = ny - m.y; m.x = nx; m.y = ny;
   }
@@ -886,7 +943,12 @@ function stepKeyHost(k) {
   if (k.used) return;
   const h = k.holder;
   if (h) {
-    if (!h.solid || h.rs !== k.hrs || !PLAYERS.includes(h)) { k.holder = null; k.x = k.hx; k.y = k.hy; return; }
+    if (!h.solid || h.rs !== k.hrs || !PLAYERS.includes(h)) {
+      // 拎住鎖匙嘅人死咗：鎖匙放喺最新嗰支旗隔籬（旗喺鎖匙原位後面先咁做），唔使行返轉頭
+      const f = LV.cps[LV.cp]; k.holder = null;
+      if (f && f.x > k.hx + 16) { k.x = f.x + 14; k.y = f.y - 30; } else { k.x = k.hx; k.y = k.hy; }
+      return;
+    }
     for (const d of LV.doors) if (!d.open && ov(h, d)) { d.open = true; k.used = true; k.holder = null; k.x = d.x + d.w / 2 - 12; k.y = d.y + 20; return; }
     k.x = h.x + h.w / 2 - 12 - h.face * 16; k.y = h.y - 20;
   } else {
@@ -1124,11 +1186,16 @@ function interpWorld(now) {
 const cv = $('#sm-cv'), ctx = cv.getContext('2d');
 let VW = 800, VH = 450, DPR = 1;
 const CAM = { x: 0, y: 0, z: 1, sx: 0, sy: 0, shake: 0 };
+// 每個世界一套顏色同背景（deco：遠景剪影）
 const THEMES = [
-  { sky: ['#0d1033', '#24205e', '#433070'], hill: ['#181a4a', '#221f57'], base: '#363c88', dark: '#2a2f70', edge: '#4a52a8', cap: '#8af0c8', capD: '#48b892', team: '#8068e6', teamD: '#5d48bf', star: 1, moon: '#fff4c8' },
-  { sky: ['#1b1035', '#4a1f55', '#a8506c'], hill: ['#2a1438', '#3a1c48'], base: '#5c3a70', dark: '#472a5a', edge: '#7a5292', cap: '#ffb7a8', capD: '#d97f74', team: '#38a3b5', teamD: '#277988', star: 0.5, moon: '#ffd8b0' },
-  { sky: ['#041c24', '#0b3640', '#1b5552'], hill: ['#08262c', '#0d3236'], base: '#2c5c5c', dark: '#204848', edge: '#3f7a78', cap: '#ffd27a', capD: '#cf9d3c', team: '#e07a58', teamD: '#b0573c', star: 0.35, moon: '#d8fff0' },
-  { sky: ['#0a1838', '#1a376a', '#5a82bd'], hill: ['#122649', '#1a345f'], base: '#4a5f9c', dark: '#3a4d84', edge: '#6378bb', cap: '#f4f8ff', capD: '#b6c4e8', team: '#e2789f', teamD: '#b45079', star: 0.8, moon: '#ffffff' },
+  { sky: ['#0d1033', '#24205e', '#433070'], hill: ['#181a4a', '#221f57'], base: '#363c88', dark: '#2a2f70', edge: '#4a52a8', cap: '#8af0c8', capD: '#48b892', team: '#8068e6', teamD: '#5d48bf', star: 1, moon: '#fff4c8', deco: '' },
+  { sky: ['#1b1035', '#4a1f55', '#a8506c'], hill: ['#2a1438', '#3a1c48'], base: '#5c3a70', dark: '#472a5a', edge: '#7a5292', cap: '#ffb7a8', capD: '#d97f74', team: '#38a3b5', teamD: '#277988', star: 0.5, moon: '#ffd8b0', deco: 'factory' },
+  { sky: ['#041c24', '#0b3640', '#1b5552'], hill: ['#08262c', '#0d3236'], base: '#2c5c5c', dark: '#204848', edge: '#3f7a78', cap: '#ffd27a', capD: '#cf9d3c', team: '#e07a58', teamD: '#b0573c', star: 0.35, moon: '#d8fff0', deco: 'crystals' },
+  { sky: ['#0a1838', '#1a376a', '#5a82bd'], hill: ['#122649', '#1a345f'], base: '#4a5f9c', dark: '#3a4d84', edge: '#6378bb', cap: '#f4f8ff', capD: '#b6c4e8', team: '#e2789f', teamD: '#b45079', star: 0.8, moon: '#ffffff', deco: 'clouds' },
+  { sky: ['#2a1030', '#7a2e4a', '#e87f5a'], hill: ['#3a1638', '#4d1e45'], base: '#6b3550', dark: '#55283f', edge: '#8c4a68', cap: '#ffd38a', capD: '#e0a050', team: '#5fb8e0', teamD: '#3a8ab0', star: 0.3, moon: '#ffe7b0', deco: 'towers' },
+  { sky: ['#07101f', '#122a3d', '#1f4a5e'], hill: ['#0b1a2a', '#10243a'], base: '#2a3f5c', dark: '#1f3048', edge: '#3d5a80', cap: '#7cf0ff', capD: '#3cb6c8', team: '#ff9a5c', teamD: '#c86a34', star: 0.6, moon: '#c8f4ff', deco: 'gears' },
+  { sky: ['#06140e', '#103424', '#2a5e3c'], hill: ['#0a2216', '#0f2e1d'], base: '#3a5a2e', dark: '#2c4822', edge: '#4f7a3c', cap: '#c6f27a', capD: '#8cc04a', team: '#e07ab8', teamD: '#b04e8a', star: 0.5, moon: '#f4ffd0', deco: 'pines' },
+  { sky: ['#0a0620', '#1e0f45', '#3d1a6e'], hill: ['#140a30', '#1c0f40'], base: '#3b2f6e', dark: '#2c2257', edge: '#5a4aa0', cap: '#ff7ad9', capD: '#c24aa8', team: '#4fe0c0', teamD: '#2aa88e', star: 0.7, moon: '#ffd6f4', deco: 'city' },
 ];
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: hash2(i, 1), y: hash2(i, 2) * 0.75, r: 0.6 + hash2(i, 3) * 1.5, p: hash2(i, 4) * 6.28 }));
 let PARTS = [];
@@ -1233,12 +1300,66 @@ function drawBg(c, th, t) {
   c.fillStyle = th.moon; c.globalAlpha = 0.9; c.beginPath(); c.arc(mx, my, Math.min(VW, VH) * 0.07, 0, 6.283); c.fill();
   c.globalAlpha = 0.12; c.beginPath(); c.arc(mx, my, Math.min(VW, VH) * 0.13, 0, 6.283); c.fill(); c.globalAlpha = 1;
   for (let k = 0; k < 2; k++) {
+    if (k) drawDeco(c, th, t);
     const par = k ? 0.35 : 0.18, base = VH * (k ? 0.72 : 0.62), amp = VH * (k ? 0.07 : 0.1);
     c.fillStyle = th.hill[k]; c.beginPath(); c.moveTo(0, VH);
     const off = CAM.x * CAM.z * par;
     for (let x = 0; x <= VW + 20; x += 20) { const wx = (x + off) / (k ? 160 : 240); c.lineTo(x, base - Math.sin(wx) * amp - Math.sin(wx * 2.3 + k) * amp * 0.35); }
     c.lineTo(VW, VH); c.closePath(); c.fill();
   }
+}
+
+// 遠景剪影：塔、工場、齒輪、水晶、松樹、雲、城市（夾喺兩層山中間，慢慢移）
+function drawDeco(c, th, t) {
+  const d = th.deco; if (!d) return;
+  const sp = d === 'clouds' ? 300 : d === 'gears' ? 170 : d === 'city' || d === 'towers' || d === 'factory' ? 140 : 90;
+  const off = CAM.x * CAM.z * 0.26, j0 = Math.floor(off / sp) - 1, j1 = j0 + Math.ceil(VW / sp) + 3, base = VH * 0.8;
+  c.save();
+  c.fillStyle = th.hill[1]; c.globalAlpha = d === 'clouds' ? 0.18 : 0.85;
+  if (d === 'clouds') c.fillStyle = '#ffffff';
+  for (let j = j0; j < j1; j++) {
+    const x = j * sp - off, r1 = hash2(j, 11), r2 = hash2(j, 12), r3 = hash2(j, 13);
+    if (d === 'towers') {
+      const w = 30 + r1 * 22, h = VH * (0.2 + r2 * 0.2), y = base - h;
+      c.fillRect(x - w / 2, y, w, h + 40);
+      for (let q = 0; q < 3; q++) c.fillRect(x - w / 2 + q * (w / 2.5), y - 9, w / 5, 10);
+      if (r3 > 0.4) { c.beginPath(); c.moveTo(x - w / 2 - 4, y - 9); c.lineTo(x, y - 9 - w * 0.9); c.lineTo(x + w / 2 + 4, y - 9); c.fill(); }
+    } else if (d === 'factory') {
+      const w = 70 + r1 * 40, h = VH * (0.1 + r2 * 0.08), y = base - h;
+      c.fillRect(x - w / 2, y, w, h + 40);
+      for (let q = 0; q < 3; q++) { c.beginPath(); c.moveTo(x - w / 2 + q * w / 3, y); c.lineTo(x - w / 2 + (q + 1) * w / 3, y - 16); c.lineTo(x - w / 2 + (q + 1) * w / 3, y); c.fill(); }
+      const cx = x + w * (r3 - 0.5) * 0.6, ch = VH * 0.12; c.fillRect(cx - 7, y - ch, 14, ch);
+      c.save(); c.globalAlpha = 0.16; c.fillStyle = '#ffffff';
+      for (let q = 0; q < 3; q++) { const k = ((t * 0.25 + q / 3 + r1) % 1); c.beginPath(); c.arc(cx + k * 22, y - ch - 8 - k * 50, 6 + k * 12, 0, 6.283); c.fill(); }
+      c.restore();
+    } else if (d === 'gears') {
+      const r = 22 + r1 * 26, y = base - VH * (0.1 + r2 * 0.16), a = t * (0.25 + r3 * 0.2) * (j % 2 ? 1 : -1);
+      c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+      for (let q = 0; q < 8; q++) { c.save(); c.translate(x, y); c.rotate(a + q * Math.PI / 4); c.fillRect(-5, -r - 8, 10, 12); c.restore(); }
+      c.save(); c.fillStyle = th.hill[0]; c.beginPath(); c.arc(x, y, r * 0.35, 0, 6.283); c.fill(); c.restore();
+    } else if (d === 'crystals') {
+      for (let q = 0; q < 3; q++) { const h = VH * (0.08 + hash2(j, 20 + q) * 0.14), w = 12 + hash2(j, 30 + q) * 12, xx = x + (q - 1) * 16; c.beginPath(); c.moveTo(xx - w / 2, base); c.lineTo(xx, base - h); c.lineTo(xx + w / 2, base); c.fill(); }
+      c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 1.5 + j); c.fillStyle = th.cap; c.beginPath(); c.arc(x, base - VH * 0.06, 3, 0, 6.283); c.fill(); c.restore();
+    } else if (d === 'pines') {
+      const h = VH * (0.14 + r1 * 0.16), w = h * 0.45;
+      for (let q = 0; q < 3; q++) { const yy = base - h + q * h * 0.28, ww = w * (0.55 + q * 0.25); c.beginPath(); c.moveTo(x, yy - h * 0.12); c.lineTo(x + ww / 2, yy + h * 0.34); c.lineTo(x - ww / 2, yy + h * 0.34); c.fill(); }
+      c.fillRect(x - 3, base - 6, 6, 40);
+    } else if (d === 'clouds') {
+      const y = VH * (0.18 + r1 * 0.3), xx = x + ((t * 6 * (0.5 + r2)) % sp), s2 = 0.7 + r3 * 0.6;
+      c.beginPath(); c.arc(xx, y, 22 * s2, 0, 6.283); c.arc(xx + 24 * s2, y + 4, 17 * s2, 0, 6.283); c.arc(xx - 24 * s2, y + 6, 15 * s2, 0, 6.283); c.arc(xx + 6 * s2, y + 10, 18 * s2, 0, 6.283); c.fill();
+    } else if (d === 'city') {
+      const w = 46 + r1 * 44, h = VH * (0.16 + r2 * 0.26), y = base - h;
+      c.fillRect(x - w / 2, y, w, h + 40);
+      if (r3 > 0.6) c.fillRect(x - 2, y - 22, 4, 22);
+      c.save(); c.fillStyle = th.cap; 
+      for (let yy = y + 10; yy < base; yy += 16) for (let xx = x - w / 2 + 8; xx < x + w / 2 - 8; xx += 14) {
+        const on = hash2(Math.round(xx * 3 + j * 7), Math.round(yy)) ; if (on < 0.45) continue;
+        c.globalAlpha = 0.18 + 0.2 * on * (0.75 + 0.25 * Math.sin(t * 0.7 + on * 9)); c.fillRect(xx, yy, 6, 7);
+      }
+      c.restore();
+    }
+  }
+  c.restore();
 }
 
 /* ---- 地 ---- */
@@ -1343,7 +1464,7 @@ function drawBox(c, b) {
 }
 function drawPlate(c, p, t) {
   p.press = approach(p.press, p.on ? 1 : p.cnt > 0 ? 0.5 : 0, 0.12);
-  const col = GATE_COL[p.link] || '#fff', x = p.x, y = p.y + p.press * 3, w = p.w;
+  const col = GATE_COL[p.link[0]] || '#fff', x = p.x, y = p.y + p.press * 3, w = p.w;
   c.fillStyle = '#2a2450'; rr(c, x - 2, p.y + p.h - 4, w + 4, 5, 2); c.fill();
   c.fillStyle = p.on ? col : lighten('#55508a', 0.1); rr(c, x, y, w, p.h, 3); c.fill();
   if (p.on) { c.globalAlpha = 0.35 + 0.2 * Math.sin(t * 6); c.fillStyle = col; c.beginPath(); c.ellipse(x + w / 2, p.y, w * 0.6, 12, 0, Math.PI, 0); c.fill(); c.globalAlpha = 1; }
@@ -1355,7 +1476,7 @@ function drawPlate(c, p, t) {
   c.fillText(`${Math.min(p.cnt, 99)}/${p.need}`, x + w / 2, by + 0.5);
 }
 function drawGate(c, g, t) {
-  const col = GATE_COL[g.link] || '#fff', h = g.h * (1 - g.open);
+  const col = GATE_COL[g.link[0]] || '#fff', h = g.h * (1 - g.open);
   c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(g.x - 2, g.y, g.w + 4, 4);
   if (h < 1) return;
   c.save(); c.beginPath(); c.rect(g.x - 6, g.y, g.w + 12, h); c.clip();
@@ -1759,7 +1880,7 @@ function loadRun(M) {
   PARTS = [];
   rebuildPlayers(true);
   updMovers(); updCam(0, true);
-  if (M.ph !== 'lobby') banner(`第 ${(M.lv | 0) + 1} 關`, def.name, '', 2300);
+  if (M.ph !== 'lobby') banner(`第 ${lvCode(M.lv | 0)} 關 · ${def.boss ? '👑 大關' : WORLDS[def.wi].name}`, def.name, '', 2300);
   updateHud(true);
 }
 function rebuildPlayers(reset) {
@@ -1811,7 +1932,10 @@ function onPhase(ph) {
   S.phSeen = ph;
   if (ph === 'clear') {
     saveProgress(S.M.lv); S.lvSel = Math.min(S.M.lv + 1, LEVELS.length - 1);
-    banner('第 ' + ((S.M.lv | 0) + 1) + ' 關', '過關！', 'sm-clear', 2800); SFX.clear();
+    const d0 = LEVELS[S.M.lv | 0] || LEVELS[0];
+    if (d0.boss && S.M.lv + 1 < LEVELS.length) banner(`${WORLDS[d0.wi].icon} ${WORLDS[d0.wi].name}`, '世界完成！', 'sm-clear', 2800);
+    else banner('第 ' + lvCode(S.M.lv | 0) + ' 關', '過關！', 'sm-clear', 2800);
+    SFX.clear();
     const d = LV.doors[0]; if (d) { fxConfetti(d.x + d.w / 2, d.y, 60); }
   } else if (ph === 'end') {
     banner('多謝合作', '全部過晒！', 'sm-clear', 4000); SFX.clear();
@@ -1990,11 +2114,11 @@ function updateHud(force) {
     }
     if (S.isHost) {
       const lv = LEVELS[S.lvSel | 0];
-      lbar.innerHTML = `<button class="sm-lvpick" data-act="pick"><span class="sm-n">${(S.lvSel | 0) + 1}</span>${esc(lv.icon)} ${esc(lv.name)} ▾</button><button class="sm-go" data-act="start">開始 ▶</button>`;
+      lbar.innerHTML = `<button class="sm-lvpick" data-act="pick"><span class="sm-n">${lvCode(S.lvSel | 0)}</span>${esc(lv.icon)} ${esc(lv.name)} ▾</button><button class="sm-go" data-act="start">開始 ▶</button>`;
     } else lbar.innerHTML = `<div class="sm-wait">等房主開始<i></i><i></i><i></i></div>`;
   } else {
     const lv = LEVELS[M.lv | 0] || LEVELS[0];
-    topc.innerHTML = `<div class="sm-lvtag"><em>${(M.lv | 0) + 1}</em>${esc(lv.name)}<span class="sm-heads"></span></div>`;
+    topc.innerHTML = `<div class="sm-lvtag"><em>${lvCode(M.lv | 0)}</em>${esc(lv.name)}<span class="sm-heads"></span></div>`;
     lbar.innerHTML = '';
   }
   fitLbar();
@@ -2043,12 +2167,23 @@ function openMenu() {
   h += `<button class="sm-pbtn sm-r" data-act="leave">🚪 離開房間</button></div>`;
   pop(h);
 }
-function openPick() {
-  const prog = progress();
-  const h = `<button class="sm-x" data-act="close">✕</button><h3>揀關</h3><div class="sm-lvgrid">` + LEVELS.map((lv, i) => {
-    const lock = i > prog, cls = (i === (S.lvSel | 0) ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
-    return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'lv-' + i}"><b>${lock ? '🔒' : esc(lv.icon)}</b><span>${i + 1}. ${esc(lv.name)}</span>${i < prog ? '<span class="sm-star">★</span>' : ''}</button>`;
-  }).join('') + `</div>`;
+// 揀關分兩步：wi < 0 ＝ 揀世界（8 個），wi ＝ 0–7 ＝ 揀嗰個世界嘅 5 關
+function openPick(wi) {
+  const prog = progress(), cur = LEVELS[S.lvSel | 0] || LEVELS[0];
+  if (wi == null) wi = cur.wi;
+  let h = `<button class="sm-x" data-act="close">✕</button>`;
+  if (wi < 0) {
+    h += `<h3>揀世界</h3><div class="sm-lvgrid">` + WORLDS.map((w, i) => {
+      const lock = i * 5 > prog, done = clamp(prog - i * 5, 0, 5), cls = (i === cur.wi ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
+      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'w-' + i}"><b>${lock ? '🔒' : w.icon}</b><span>${i + 1}. ${esc(w.name)}</span><span class="sm-star">${'★'.repeat(done)}${'☆'.repeat(5 - done)}</span></button>`;
+    }).join('') + `</div>`;
+  } else {
+    const w = WORLDS[wi];
+    h += `<button class="sm-back" data-act="w--1">◀ 世界</button><h3>${w.icon} ${esc(w.name)}</h3><div class="sm-lvgrid sm-g5">` + LEVELS.map((d, i) => [d, i]).filter(([d]) => d.wi === wi).map(([d, i]) => {
+      const lock = i > prog, cls = (i === (S.lvSel | 0) ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
+      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'lv-' + i}"><b>${lock ? '🔒' : esc(d.icon)}</b><span class="sm-code">${lvCode(i)}</span><span>${esc(d.name)}</span>${i < prog ? '<span class="sm-star">★</span>' : ''}</button>`;
+    }).join('') + `</div>`;
+  }
   pop(h);
 }
 let _code = '';
@@ -2087,7 +2222,8 @@ function openHow() {
   const rows = [
     ['◀ ▶', '行'], ['⤒', '跳'], ['🗼', '企上隊友個頭疊高'], ['📦', '箱上面個數 ＝ 要幾多人一齊推'],
     ['🔘', '踩掣：夠重量閘門先開'], ['🛗', '升降台：夠人企上去先升'], ['🔑', '拎鎖匙開門'], ['🚪', '全部人入門（⬆）就過關'],
-    ['🌀', '彈床：彈去高處'], ['🚩', '旗：跌落去喺呢度重生'],
+    ['🌀', '彈床：彈去高處'], ['☁️', '浮台：企上去搭過去，喺兩頭會停一停'], ['🚩', '旗：跌落去喺呢度重生'],
+    ['👑', '8 個世界，每個 5 關；第 5 關最長最難'],
   ];
   pop(`<button class="sm-x" data-act="close">✕</button><h3>玩法</h3><div class="sm-how">` +
     rows.map(([i, s]) => `<div><span style="font-size:28px;min-width:44px;text-align:center">${i}</span>${esc(s)}</div>`).join('') +
@@ -2119,6 +2255,7 @@ function act(a, el) {
   if (a === 'pick') { openPick(); return; }
   if (a === 'locked') { toast('過咗之前嗰關先開'); return; }
   if (a.startsWith('lv-')) { S.lvSel = +a.slice(3); closePop(); updateHud(true); return; }
+  if (a.startsWith('w-')) { openPick(+a.slice(2)); return; }
   if (a === 'start') { hostStart(S.lvSel | 0); return; }
   if (a === 'share') { shareRoom(); return; }
   if (a.startsWith('k-')) {
@@ -2260,7 +2397,7 @@ function boot() {
   } else if (r && /^\d{4}$/.test(r)) {
     needName(() => { closePop(); joinRoom(r); });
   } else setTimeout(verCheck, 1500);
-  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, parseLevel, CAM, hostStart, addLocal, KEYS, TCH };
+  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH };
 }
 boot();
 </script>
