@@ -1,0 +1,17 @@
+{
+  "name": "疊疊麻糬",
+  "short_name": "疊疊麻糬",
+  "description": "多人合作網頁遊戲：齊心先過到關。由 Bill Chiu 開發。",
+  "lang": "zh-Hant-HK",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#151633",
+  "theme_color": "#151633",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
