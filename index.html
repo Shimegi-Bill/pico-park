@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-20-02'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-21-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -66,7 +66,35 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-codecard button{height:36px;padding:0 14px;border-radius:18px;background:var(--gold);color:#4b2a00;font-weight:900;font-size:15px}
 #sm-topr{position:absolute;right:calc(var(--sar) + 12px);top:calc(var(--sat) + 12px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .sm-net{width:12px;height:12px;border-radius:50%;background:#6f6;box-shadow:0 0 8px #6f6}
+.sm-net.sm-slow{background:#fd5;box-shadow:0 0 8px #fd5}
 .sm-net.sm-bad{background:#f66;box-shadow:0 0 8px #f66;animation:sm-blink 1s infinite}
+.sm-tbtn{pointer-events:auto;width:46px;height:46px;border-radius:15px;background:rgba(20,18,60,.55);border:2px solid rgba(255,255,255,.25);font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sm-tbtn:active{transform:scale(.9)}
+.sm-stkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sm-stkb{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.16);font-weight:800;font-size:13px}
+.sm-stkb:active{transform:scale(.92)}
+.sm-stkb canvas{width:64px;height:64px}
+.sm-stkb em{position:absolute;left:7px;top:5px;font-style:normal;font-size:11px;opacity:.55}
+.sm-who{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.sm-whob{min-width:52px;height:40px;border-radius:14px;font-weight:900;font-size:15px;color:#2a1d5c;border:3px solid transparent;opacity:.6}
+.sm-whob.sm-sel{border-color:#fff;opacity:1}
+.sm-card.sm-lookc{width:min(94vw,600px)}
+.sm-lookrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sm-lookpv{display:block;width:120px;height:120px}
+.sm-lookname{text-align:center;font-weight:900;font-size:14px;white-space:nowrap}
+.sm-cgrid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;justify-items:center}
+.sm-cb{width:42px;height:42px;border-radius:50%;border:3px solid;position:relative}
+.sm-cb.sm-sel{box-shadow:0 0 0 3px #fff;transform:scale(1.1)}
+.sm-cb.sm-lock{opacity:.3}
+.sm-cb.sm-lock::after{content:'';position:absolute;left:50%;top:50%;width:70%;height:3px;background:#2a1d5c;transform:translate(-50%,-50%) rotate(-45deg);border-radius:2px}
+.sm-agrid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sm-ab{display:flex;align-items:center;justify-content:center;padding:4px;border-radius:16px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.16)}
+.sm-ab canvas{width:48px;height:48px}
+.sm-ab.sm-sel{background:rgba(255,217,138,.35);border-color:#ffd98a}
+.sm-plist{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.sm-plist div{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-weight:800;font-size:15px}
+.sm-plist i{width:14px;height:14px;border-radius:50%;flex:none}
+.sm-plist span{margin-left:auto;font-size:13px;opacity:.85}
 @keyframes sm-blink{50%{opacity:.3}}
 .sm-cnt{font-weight:900;font-size:16px;background:rgba(20,18,60,.55);padding:6px 12px;border-radius:16px}
 #sm-lbar{position:absolute;left:50%;bottom:calc(var(--sab) + 18px);transform:translateX(-50%);display:flex;gap:12px;align-items:center}
@@ -172,6 +200,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .sm-g5 .sm-lv{aspect-ratio:auto;height:96px}
   .sm-pbtn{height:44px;font-size:16px}
   .sm-menu2{gap:8px}
+  .sm-tbtn{width:40px;height:40px;font-size:20px;border-radius:13px}
+  .sm-stkb canvas{width:54px;height:54px}
+  .sm-stkgrid,.sm-agrid{gap:8px}
+  .sm-cgrid{gap:6px}
+  .sm-cb{width:34px;height:34px}
+  .sm-lookrow{margin-bottom:10px}
+  .sm-lookpv{width:92px;height:92px}
+  .sm-agrid{gap:5px}
+  .sm-ab canvas{width:40px;height:40px}
   .sm-row{margin-top:8px}
   .sm-codebox{margin:0 0 8px}
   .sm-codebox i{width:48px;height:54px;font-size:30px}
@@ -240,7 +277,19 @@ const PCOL = [
   { b: '#cdbaff', d: '#7a5ad6', n: '紫薯' },
   { b: '#a3dcff', d: '#3f8fcf', n: '梳打' },
   { b: '#ffc29a', d: '#d9733a', n: '芒果' },
+  { b: '#ff9b9b', d: '#cf4a5a', n: '士多啤梨' },
+  { b: '#9ff0dc', d: '#2aa588', n: '薄荷' },
+  { b: '#f4f1ea', d: '#a39a8a', n: '牛奶' },
+  { b: '#d8a57c', d: '#8b5a36', n: '朱古力' },
+  { b: '#a2a2b8', d: '#4a4a66', n: '芝麻' },
+  { b: '#9fb0ff', d: '#4a5ad0', n: '藍莓' },
 ];
+// 頭頂小造型（0 ＝ 葉仔，預設）
+const ACCS = ['葉仔', '蝴蝶結', '貓耳', '派對帽', '小花', '皇冠', '小角', '眼鏡'];
+const ACC_H = [3, 2, 7, 18, 2, 9, 7, 0]; // 造型高過個頭幾多：名牌、對話框要再擺高啲
+// 動態 Sticker：撳完喺頭頂彈出 STK_T 秒，塊面跟住變表情
+const STKS = ['開心', '愛心', '大笑', '喊', '嬲', '嘩', '問號', '好嘢'];
+const STK_T = 2.8;
 const GATE_COL = { a: '#6fe3ff', b: '#ff8fd8', c: '#ffd166', d: '#9dff8a' };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -323,6 +372,16 @@ const SFX = (() => {
     cp() { notes([660, 880], 'triangle', 0.1, 0.09); },
     clear() { notes([523, 659, 784, 1047, 784, 1047, 1319], 'triangle', 0.13, 0.1); notes([262, 330, 392, 523], 'sine', 0.08, 0.2); },
     tap() { tone(900, 0, 0.05, 'sine', 0.06); },
+    emo(i) {
+      if (i === 0) notes([660, 880], 'triangle', 0.1, 0.08);
+      else if (i === 1) notes([784, 988, 1319], 'sine', 0.1, 0.07);
+      else if (i === 2) notes([880, 660, 880, 660], 'square', 0.04, 0.05);
+      else if (i === 3) tone(620, 300, 0.45, 'sine', 0.1);
+      else if (i === 4) { tone(220, 140, 0.25, 'sawtooth', 0.06); noise(0.15, 0.08, 300); }
+      else if (i === 5) tone(380, 1100, 0.28, 'sine', 0.1);
+      else if (i === 6) { tone(520, 720, 0.12, 'triangle', 0.09); tone(720, 560, 0.14, 'triangle', 0.08, 0.13); }
+      else notes([523, 659, 784, 1047], 'triangle', 0.1, 0.06);
+    },
     join() { notes([440, 660], 'sine', 0.1, 0.07); },
   };
 })();
@@ -333,6 +392,7 @@ const SFX = (() => {
  *    網址加 ?mqtt=ws://localhost:xxxx/ 用本機測試伺服器。
  *    每部機一個 state（JSON），變咗先送（最快每 50 毫秒），
  *    冇變每 1.5 秒重送；6 秒收唔到當走咗。
+ *    _dm/對方/自己：私信（WebRTC 直連握手用）。
  * ============================================================ */
 const MQ_PREFIX = 'mochistk-z7q4/v1';
 const BROKERS = (() => {
@@ -353,6 +413,7 @@ const mqPacket = (first, body) => u8cat(Uint8Array.of(first), mqLen(body.length)
 function createHub(url, prefix, PEER) {
   let ws = null, conn = false, closed = false, buf = new Uint8Array(0), pid = 1, retry = 0, pingT = null, retryT = null, lastRx = 0;
   const rooms = new Map(), connL = new Set();
+  let dmFn = null;
   const setConn = (v) => { if (conn === v) return; conn = v; connL.forEach((fn) => { try { fn(v); } catch (e) { console.error(e); } }); };
   const send = (bytes) => { if (ws && ws.readyState === 1) { try { ws.send(bytes); } catch (e) { /* 略過 */ } } };
   const publish = (topic, str) => send(mqPacket(0x30, u8cat(mqStr(topic), _enc.encode(str))));
@@ -385,7 +446,7 @@ function createHub(url, prefix, PEER) {
       if (type === 2) {
         if (body[1] === 0) {
           retry = 0; setConn(true);
-          subscribe(`${prefix}/_bye/+`);
+          subscribe(`${prefix}/_bye/+`); subscribe(`${prefix}/_dm/${PEER}/+`);
           rooms.forEach((r) => { subscribe(r.filter); r.dirty = true; });
           clearInterval(pingT); pingT = setInterval(() => send(Uint8Array.of(0xc0, 0)), 15000);
         } else { try { ws.close(); } catch (e) { /* 略過 */ } }
@@ -404,27 +465,28 @@ function createHub(url, prefix, PEER) {
     const roomName = rest.slice(0, cut), peer = rest.slice(cut + 1);
     if (peer === PEER || !/^[a-z0-9]{1,16}$/.test(peer)) return;
     if (roomName === '_bye') { rooms.forEach((r) => r.gone(peer)); return; }
-    const r = rooms.get(roomName); if (!r) return;
     let obj; try { obj = JSON.parse(_dec.decode(payload)); } catch (e) { return; }
+    if (roomName === '_dm/' + PEER) { if (dmFn && obj && typeof obj === 'object') { try { dmFn(peer, obj); } catch (e) { console.error(e); } } return; }
+    const r = rooms.get(roomName); if (!r) return;
     if (obj && typeof obj === 'object') r.receive(peer, obj);
   }
   function makeRoom(name, iv) {
     const topic = `${prefix}/${name}/${PEER}`;
-    const r = { name, filter: `${prefix}/${name}/+`, mine: null, mineStr: '', dirty: false, lastPub: 0, seen: new Map(), onMsg: null, onGone: null };
+    const r = { name, iv, filter: `${prefix}/${name}/+`, mine: null, mineStr: '', dirty: false, lastPub: 0, seen: new Map(), onMsg: null, onGone: null };
     r.pub = (now) => {
       if (!conn || !r.mine) return;
       publish(topic, '{"p":' + r.mineStr + ',"t":' + Date.now() + '}');
       r.lastPub = now; r.dirty = false;
     };
     r.tick = (now) => {
-      if (r.mine && ((r.dirty && now - r.lastPub >= iv) || now - r.lastPub >= 1500)) r.pub(now);
+      if (r.mine && ((r.dirty && now - r.lastPub >= r.iv) || now - r.lastPub >= 1500)) r.pub(now);
       for (const [peer, t] of r.seen) if (now - t > 6000) r.gone(peer);
     };
     r.receive = (peer, obj) => {
       if (obj.bye) { r.gone(peer); return; }
       if (!obj.p || typeof obj.p !== 'object' || Array.isArray(obj.p)) return;
       r.seen.set(peer, Date.now());
-      if (r.onMsg) { try { r.onMsg(peer, obj.p, +obj.t || Date.now()); } catch (e) { console.error(e); } }
+      if (r.onMsg) { try { r.onMsg(peer, obj.p, +obj.t || Date.now(), 'm'); } catch (e) { console.error(e); } }
     };
     r.gone = (peer) => { if (!r.seen.delete(peer)) return; if (r.onGone) { try { r.onGone(peer); } catch (e) { console.error(e); } } };
     r.api = {
@@ -432,6 +494,7 @@ function createHub(url, prefix, PEER) {
       set(obj) { const s = JSON.stringify(obj); if (s !== r.mineStr) { r.mine = obj; r.mineStr = s; r.dirty = true; } },
       onMsg(fn) { r.onMsg = fn; },
       onGone(fn) { r.onGone = fn; },
+      setIv(v) { r.iv = v; },
       flush() { r.pub(Date.now()); },
       leave() {
         if (rooms.get(name) !== r) return;
@@ -447,6 +510,8 @@ function createHub(url, prefix, PEER) {
   const hub = {
     url, peer: PEER,
     connected: () => conn,
+    dm(to, obj) { if (conn && /^[a-z0-9]{1,16}$/.test(to)) publish(`${prefix}/_dm/${to}/${PEER}`, JSON.stringify(obj)); },
+    onDm(fn) { dmFn = fn; },
     onConnection(fn) { connL.add(fn); setTimeout(() => fn(conn), 0); return () => connL.delete(fn); },
     join(name, iv) {
       let r = rooms.get(name);
@@ -489,6 +554,99 @@ function waitConn(hub, ms) {
     const t = setTimeout(() => { if (done) return; done = true; if (off) off(); res(false); }, ms);
     off = hub.onConnection((c) => { if (c && !done) { done = true; clearTimeout(t); off(); res(true); } });
   });
+}
+
+/* ---- 3b. 點對點直連（WebRTC DataChannel）----
+ * 同房每兩個人開一條直連（最多 6 人 ＝ 15 條），id 細嘅嗰個發 offer；握手經 MQTT 私信，
+ * 一次過送晒 ICE（唔逐粒送，私信會甩）。通道唔排隊、唔重送（舊位置冇用），
+ * 連到就每格（最多每秒 60 次）送位置；連唔到（例如公司網絡）就照用 MQTT 轉送。
+ * 網址加 ?p2p=0 ＝ 唔用直連（測試轉送用）。 */
+const P2P_ON = typeof RTCPeerConnection === 'function' && QS.get('p2p') !== '0';
+const ICE_SRV = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+function createMesh(hub, onMsg) {
+  const L = new Map(); // peer → { pc, dc, id, t0, tries, nextT, open, rtt, pingT }
+  let alive = true;
+  const conn = (peer) => { let c = L.get(peer); if (!c) { c = { pc: null, dc: null, id: '', t0: 0, tries: 0, nextT: 0, open: false, rtt: 0, pingT: 0 }; L.set(peer, c); } return c; };
+  const waitIce = (pc) => new Promise((res) => {
+    if (pc.iceGatheringState === 'complete') { res(); return; }
+    const t = setTimeout(res, 1500);
+    pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
+  });
+  function kill(c) {
+    const { pc, dc } = c; c.pc = null; c.dc = null; c.open = false;
+    try { if (dc) dc.close(); } catch (e) { /* 略過 */ }
+    try { if (pc) pc.close(); } catch (e) { /* 略過 */ }
+  }
+  function send(peer, str) {
+    const c = L.get(peer);
+    if (!c || !c.open || !c.dc || c.dc.readyState !== 'open' || c.dc.bufferedAmount > 65536) return false;
+    try { c.dc.send(str); return true; } catch (e) { return false; }
+  }
+  function wire(peer, c, dc) {
+    c.dc = dc;
+    dc.onopen = () => { if (c.dc === dc) { c.open = true; c.tries = 0; c.pingT = 0; } };
+    dc.onclose = () => { if (c.dc === dc) { c.open = false; c.nextT = Date.now() + 1500; } };
+    dc.onmessage = (ev) => {
+      if (c.dc !== dc || typeof ev.data !== 'string') return;
+      let o; try { o = JSON.parse(ev.data); } catch (e) { return; }
+      if (!o || typeof o !== 'object') return;
+      if (o.pi) { send(peer, '{"po":' + (+o.pi) + '}'); return; }
+      if (o.po) { const r = Date.now() - o.po; if (r >= 0 && r < 5000) c.rtt = c.rtt ? c.rtt * 0.7 + r * 0.3 : r; return; }
+      if (o.p && typeof o.p === 'object') onMsg(peer, o.p, +o.t || Date.now(), 'd');
+    };
+  }
+  function newPc(c) {
+    kill(c);
+    const pc = new RTCPeerConnection({ iceServers: ICE_SRV });
+    c.pc = pc; c.t0 = Date.now();
+    pc.onconnectionstatechange = () => { if (c.pc === pc && (pc.connectionState === 'failed' || pc.connectionState === 'closed')) { c.open = false; c.nextT = Math.min(c.nextT, Date.now() + 2000); } };
+    return pc;
+  }
+  async function offer(peer, c) {
+    const pc = newPc(c), id = rid(6); c.id = id; c.tries++;
+    wire(peer, c, pc.createDataChannel('s', { ordered: false, maxRetransmits: 0 }));
+    try {
+      await pc.setLocalDescription(await pc.createOffer());
+      await waitIce(pc);
+      if (alive && c.pc === pc) hub.dm(peer, { rtc: 'o', id, sdp: pc.localDescription.sdp });
+    } catch (e) { /* 等下次重試 */ }
+  }
+  async function onDm(peer, o) {
+    if (!alive || !o || typeof o.sdp !== 'string' || o.sdp.length > 20000) return;
+    const c = conn(peer);
+    if (o.rtc === 'o') {
+      const pc = newPc(c); c.id = String(o.id || '');
+      pc.ondatachannel = (ev) => { if (c.pc === pc) wire(peer, c, ev.channel); };
+      try {
+        await pc.setRemoteDescription({ type: 'offer', sdp: o.sdp });
+        await pc.setLocalDescription(await pc.createAnswer());
+        await waitIce(pc);
+        if (alive && c.pc === pc) hub.dm(peer, { rtc: 'a', id: o.id, sdp: pc.localDescription.sdp });
+      } catch (e) { /* 等對方重試 */ }
+    } else if (o.rtc === 'a' && o.id === c.id && c.pc && c.pc.signalingState === 'have-local-offer') {
+      try { await c.pc.setRemoteDescription({ type: 'answer', sdp: o.sdp }); } catch (e) { /* 略過 */ }
+    }
+  }
+  return {
+    // 每 0.25 秒叫一次：同房每個人都要有直連；試 3 次都唔得就 30 秒後先再試
+    tick(peers) {
+      if (!alive) return;
+      const now = Date.now();
+      for (const peer of peers) {
+        const c = conn(peer);
+        if (c.open) { if (now - c.pingT > 2000) { c.pingT = now; send(peer, '{"pi":' + now + '}'); } continue; }
+        if (MY_PEER < peer && now >= c.nextT && (!c.pc || now - c.t0 > 5000)) {
+          c.nextT = now + (c.tries < 3 ? 5000 : 30000);
+          offer(peer, c);
+        }
+      }
+      for (const [peer, c] of L) if (!peers.includes(peer)) { kill(c); L.delete(peer); }
+    },
+    send, onDm,
+    isOpen: (peer) => { const c = L.get(peer); return !!(c && c.open && c.dc && c.dc.readyState === 'open'); },
+    rtt: (peer) => { const c = L.get(peer); return c && c.open && c.rtt ? Math.max(1, Math.round(c.rtt)) : -1; },
+    close() { alive = false; for (const c of L.values()) kill(c); L.clear(); },
+  };
 }
 
 /* ============================================================
@@ -566,9 +724,10 @@ const SEG = {
   // 鎖匙籠：「人數減一」個人踩住掣，一個入籠拎鎖匙（一個人：推箱壓掣）
   cage(B) { const lk = B.link(), f = B.f; B.gr(0, 18); B.o(2, f - 1, QBOX); B.fill(5, f, 7, f, '.'); B.o(5, f, { t: 'plate', w: 3, need: N1, link: lk }); B.fill(10, f - 2, 16, f - 2); B.o(10, f - 1, { t: 'gate', link: lk, h: 1 }); B.put(16, f - 1, '#'); B.put(14, f - 1, 'K'); B.c += 19; },
   // 升降台：全部人企上去先升
-  lift(B, o) { const up = o.up || 5; B.gr(0, 7); B.o(4, B.f - 1, { t: 'lift', w: 4, need: (n) => n, up }); if (o.hint) B.hint(1, 'lift', 5); B.f -= up; B.gr(8, 11); B.c += 12; },
+  // 升降台 6 格闊：6 個人並排都企得落
+  lift(B, o) { const up = o.up || 5; B.gr(0, 9); B.o(4, B.f - 1, { t: 'lift', w: 6, need: (n) => n, up }); if (o.hint) B.hint(1, 'lift', 5); B.f -= up; B.gr(10, 13); B.c += 14; },
   // 刺窿升降台：跳過刺落窿底升降台，全部人企齊先升
-  liftPit(B, o) { const f = B.f, rise = o.rise || 3; B.gr(0, 4); B.gr(5, 10, f + 3); B.fill(5, f + 2, 6, f + 2, '^'); B.o(7, f + 2, { t: 'lift', w: 4, need: (n) => n, up: 3 + rise }); B.f = f - rise; B.gr(11, 14); B.c += 15; },
+  liftPit(B, o) { const f = B.f, rise = o.rise || 3; B.gr(0, 4); B.gr(5, 12, f + 3); B.fill(5, f + 2, 6, f + 2, '^'); B.o(7, f + 2, { t: 'lift', w: 6, need: (n) => n, up: 3 + rise }); B.f = f - rise; B.gr(13, 16); B.c += 17; },
   // 彈床上高台
   spring(B, o) { B.gr(0, 6); B.put(4, B.f - 1, 'J'); if (o.hint) B.hint(1, 'spring', 5); B.f -= o.h || 5; B.gr(7, 9); B.c += 10; },
   // 一連串彈床過刺海
@@ -976,6 +1135,43 @@ function hostWorld(dt) {
 /* ============================================================
  * 7. 玩家
  * ============================================================ */
+/* ---- 顏色同造型 ----
+ * 連線：自己揀嘅存 LS look ＝ [顏色, 造型]（顏色 -1 ＝ 跟位置），經 lk 送俾隊友；
+ * 同一部機：每個位置一套，存 LS looks。撞色：位置細嘅優先，後面嘅轉返預設色，再唔得就第一隻冇人用嘅色 */
+const normLook = (a) => {
+  const c = Array.isArray(a) ? a[0] | 0 : -1, k = Array.isArray(a) ? a[1] | 0 : 0;
+  return [c >= -1 && c < PCOL.length ? c : -1, k >= 0 && k < ACCS.length ? k : 0];
+};
+let MYLOOK = normLook(LS.get('look', null));
+const LOOKS = (() => { const a = LS.get('looks', null); return Array.isArray(a) ? a.slice(0, MAX_SEATS) : []; })();
+function wantLook(p) {
+  if (S.mode === 'demo') return [-1, p.slot % ACCS.length];
+  if (S.mode === 'local') return normLook(LOOKS[p.slot]);
+  if (p.local) return MYLOOK;
+  const pr = S.peers.get(p.peer); return pr && pr.lk ? pr.lk : [-1, 0];
+}
+function resolveLooks() {
+  const used = new Set();
+  for (const p of PLAYERS) { // PLAYERS 已經跟位置排好
+    const w = wantLook(p), d = p.slot % 6;
+    let c = w[0] >= 0 ? w[0] : d;
+    if (used.has(c)) c = !used.has(d) ? d : PCOL.findIndex((x, i) => !used.has(i));
+    used.add(c); p.ci = c; p.acc = w[1];
+  }
+}
+const pcol = (p) => PCOL[p.ci != null && p.ci >= 0 ? p.ci : p.slot % 6];
+// Sticker：p.stk ＝ { id, t0 }（t0 用畫面時間 _rt）
+const stkAge = (p) => (p.stk ? _rt - p.stk.t0 : 99);
+function showSticker(p, id) {
+  if (!p || !(id >= 0 && id < STKS.length)) return;
+  p.stk = { id, t0: _rt };
+  if (S.mode === 'online' || S.mode === 'local') SFX.emo(id);
+}
+function sendSticker(id, p) {
+  p = p || S.locals[0]; if (!p || stkAge(p) < 0.35) return;
+  showSticker(p, id);
+  if (S.mode === 'online' && p === S.locals[0]) { S.eSeq = (S.eSeq || 1 + (Math.random() * 999 | 0)) + 1; S.eId = id; netPublish(); }
+}
 function newBody(slot, opts) {
   return Object.assign({
     k: 'p', slot, peer: null, name: '', local: false, x: 0, y: 0, w: PW, h: PH, vx: 0, vy: 0, face: 1, gr: false, gref: null,
@@ -983,11 +1179,14 @@ function newBody(slot, opts) {
     blinkT: 2 + Math.random() * 3, walkT: 0, solid: true, inp: null, buf: [], atDoor: null, src: null, shown: false,
   }, opts || {});
 }
+// 重生位：旗左右排開；人多時旁邊可能係窿、刺或者牆，要腳下有地、冇陷阱先用，唔係就試細啲嘅偏移
 function spawnPos(slot) {
-  const L = LV, base = L.cp >= 0 ? L.cps[L.cp] : L.spawn;
-  let x = base.x + OFFS[slot % OFFS.length] - PW / 2, y = base.y - PH - 1;
-  if (tileHit(x, y, PW, PH)) x = base.x - PW / 2;
-  return { x, y };
+  const L = LV, base = L.cp >= 0 ? L.cps[L.cp] : L.spawn, o = OFFS[slot % OFFS.length], y = base.y - PH - 1;
+  for (const d of [o, -o, Math.round(o / 2), -Math.round(o / 2), 0]) {
+    const x = base.x + d - PW / 2;
+    if (!tileHit(x, y, PW, PH) && tileHit(x + 3, y + PH + 2, PW - 6, 4) && !L.hz.some((h) => hitR(x, y, PW, PH + 6, h))) return { x, y };
+  }
+  return { x: base.x - PW / 2, y };
 }
 function placeAtSpawn(p) {
   const s = spawnPos(p.slot);
@@ -997,12 +1196,12 @@ function placeAtSpawn(p) {
 function kill(p) {
   if (p.dead > 0 || p.inDoor) return;
   p.dead = 0.9; p.rs++; p.solid = false; p.push = null; p.gref = null;
-  fxPoof(p.x + p.w / 2, p.y + p.h / 2, PCOL[p.slot % 6].b); SFX.die();
+  fxPoof(p.x + p.w / 2, p.y + p.h / 2, pcol(p).b); SFX.die();
 }
 function respawn(p) {
   const s = spawnPos(p.slot);
   p.x = s.x; p.y = s.y; p.vx = p.vy = 0; p.dead = 0; p.solid = true; p.sq = 0.35;
-  fxRing(p.x + p.w / 2, p.y + p.h / 2, PCOL[p.slot % 6].b); SFX.pop();
+  fxRing(p.x + p.w / 2, p.y + p.h / 2, pcol(p).b); SFX.pop();
 }
 function hazardHit(p) {
   for (const h of LV.hz) if (hitR(p.x + 3, p.y + 3, p.w - 6, p.h - 4, h)) return true;
@@ -1015,7 +1214,7 @@ function doorAt(p) {
 function enterDoor(p, d) {
   p.inDoor = true; p.solid = false; p.vx = p.vy = 0; p.push = null; p.gref = null;
   p.x = d.x + d.w / 2 - p.w / 2; p.y = d.y + d.h - p.h;
-  fxSparkle(d.x + d.w / 2, d.y + d.h / 2, PCOL[p.slot % 6].b, 10); SFX.enter();
+  fxSparkle(d.x + d.w / 2, d.y + d.h / 2, pcol(p).b, 10); SFX.enter();
 }
 function exitDoor(p) {
   if (!freeAt(p, p.x, p.y, null)) return;
@@ -1079,14 +1278,31 @@ function stepPlayer(p, dt) {
 }
 
 /* ============================================================
- * 8. 網絡同步：自己身體自己計（快），其他人用 110 毫秒前嘅位置平滑播放；
+ * 8. 網絡同步：自己身體自己計（快），其他人用少少之前嘅位置平滑播放；
+ *    等幾耐（pr.ip）每個人自己計：直連大約 30–50 毫秒，經 MQTT 大約 80–150 毫秒；
  *    企喺人／箱／台上面就送相對位置，個個畫面都對得齊
  * ============================================================ */
 const S = {
   mode: null, isHost: false, M: null, run: 0, code: null, room: null, hostPeer: null, hostLast: 0,
-  peers: new Map(), locals: [], lvSel: 0, wbuf: [], clearShown: 0, endT: 0, phSeen: '', lastMetaStr: '',
+  peers: new Map(), locals: [], lvSel: 0, wbuf: [], clearShown: 0, endT: 0, phSeen: '', lastMetaStr: '', mesh: null,
 };
 function hostOff() { const pr = S.peers.get(S.hostPeer); return pr && pr.off > -1e14 ? pr.off : 0; }
+function hostIp() { const pr = S.peers.get(S.hostPeer); return pr ? pr.ip : INTERP; }
+// 時間差：off ＝ 對方時鐘 − 我時鐘 − 最快嗰次嘅路程（慢慢減少，跟到時鐘漂移）；
+// 每個包遲過最快嗰次幾多（e）攞最近嘅高位，加埋送嘅間隔，就係要等幾耐先播（ipT）
+function netTiming(pr, t, now, primary) {
+  const a = t - now, dt = Math.max(0, now - pr.offT);
+  pr.off = Math.max(pr.off - dt * 0.002, a); pr.offT = now;
+  if (!primary) return;
+  const e = pr.off - a, since = pr.rxT ? now - pr.rxT : 0;
+  pr.jpk = Math.max(e, pr.jpk * Math.pow(0.5, since / 1500));
+  if (pr.rxT && since < 150) pr.gap = pr.gap * 0.9 + since * 0.1; // 企定唔郁嗰陣 MQTT 送得疏，唔計
+  pr.rxT = now;
+  pr.ipT = clamp(pr.gap * 1.2 + pr.jpk + 10, 28, 220);
+}
+function tickIp(dt) {
+  for (const pr of S.peers.values()) pr.ip = approach(pr.ip, pr.ipT, (pr.ipT > pr.ip ? 120 : 40) * dt);
+}
 function refKind(o) { return !o ? 0 : o.k === 'p' ? 1 : o.k === 'b' ? 2 : o.k === 'l' ? 3 : o.k === 'm' ? 4 : 0; }
 function refId(o) { return o.k === 'p' ? o.slot : o.id; }
 function resolveRef(k, i) {
@@ -1113,7 +1329,7 @@ function renderRemote(p, now, stamp) {
   if (p.rstamp === stamp) return; p.rstamp = stamp;
   const buf = p.buf; if (!buf.length) { p.solid = false; p.shown = false; return; }
   const pr = S.peers.get(p.peer), off = pr && pr.off > -1e14 ? pr.off : 0;
-  const rt = now + off - INTERP;
+  const rt = now + off - (pr ? pr.ip : INTERP);
   let a = buf[0], b = null, f = 0;
   for (let i = buf.length - 1; i >= 0; i--) if (buf[i].t <= rt) { a = buf[i]; b = buf[i + 1] || null; break; }
   let x, y, vx, vy, s;
@@ -1134,9 +1350,9 @@ function renderRemote(p, now, stamp) {
   p.gref = s.gk ? resolveRef(s.gk, s.gi) : null;
   p.push = s.pk ? resolveRef(s.pk === 1 ? 1 : 2, s.pi) : null; p.pdir = p.push ? p.face : 0;
   p.rs = s.rs; p.solid = !p.dead && !p.inDoor;
-  if (p.dead && !wasDead) { fxPoof(x + p.w / 2, y + p.h / 2, PCOL[p.slot % 6].b); SFX.die(); }
-  if (!p.dead && wasDead) fxRing(x + p.w / 2, y + p.h / 2, PCOL[p.slot % 6].b);
-  if (p.inDoor && !wasIn) { const d = doorAt(p) || LV.doors[0]; if (d) fxSparkle(d.x + d.w / 2, d.y + d.h / 2, PCOL[p.slot % 6].b, 8); }
+  if (p.dead && !wasDead) { fxPoof(x + p.w / 2, y + p.h / 2, pcol(p).b); SFX.die(); }
+  if (!p.dead && wasDead) fxRing(x + p.w / 2, y + p.h / 2, pcol(p).b);
+  if (p.inDoor && !wasIn) { const d = doorAt(p) || LV.doors[0]; if (d) fxSparkle(d.x + d.w / 2, d.y + d.h / 2, pcol(p).b, 8); }
   if (Math.abs(p.mdx) > 0) p.walkT += Math.abs(p.mdx);
 }
 function packWorld() {
@@ -1169,7 +1385,7 @@ function addWorldSnap(t, w) {
 }
 function interpWorld(now) {
   const wb = S.wbuf; if (!wb.length) return;
-  const rt = now + hostOff() - INTERP;
+  const rt = now + hostOff() - hostIp();
   let a = wb[0], b = null, f = 0;
   for (let i = wb.length - 1; i >= 0; i--) if (wb[i].t <= rt) { a = wb[i]; b = wb[i + 1] || null; break; }
   if (b) f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1);
@@ -1249,8 +1465,9 @@ function drawMochi(c, x, y, w, h, col, face, sq, o) {
   const cx = x + w / 2, by = y + h;
   const sx = 1 + sq * 0.6, sy = 1 - sq;
   c.save(); c.translate(cx, by); c.scale(sx, sy);
-  const W2 = w / 2 + 1.5, HH = h + 1;
+  const W2 = w / 2 + 1.5, HH = h + 1, acc = o.acc | 0, md = o.mood == null ? -1 : o.mood, tt = o.t || 0;
   c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0, 1, W2 * 0.95, 3, 0, 0, 6.283); c.fill();
+  if (acc === 2 || acc === 6) accBack(c, acc, W2, HH, col, face);
   c.beginPath();
   c.moveTo(-W2, -7);
   c.bezierCurveTo(-W2, -HH * 0.8, -W2 * 0.62, -HH, 0, -HH);
@@ -1259,13 +1476,11 @@ function drawMochi(c, x, y, w, h, col, face, sq, o) {
   const gr = c.createLinearGradient(0, -HH, 0, 0); gr.addColorStop(0, lighten(col.b, 0.45)); gr.addColorStop(1, col.b);
   c.fillStyle = gr; c.fill(); c.lineWidth = 2; c.strokeStyle = col.d; c.stroke();
   c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(-W2 * 0.45, -HH * 0.74, 3.6, 2.1, -0.6, 0, 6.283); c.fill();
-  // 葉
-  c.save(); c.translate(2 + face * 1.5, -HH + 1); c.rotate(-0.5 + face * 0.15 + Math.sin((o.t || 0) * 3) * 0.08);
-  c.fillStyle = '#5cc36a'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(5, -8, 12, -5); c.quadraticCurveTo(6, 1, 0, 0); c.fill();
-  c.strokeStyle = '#2f8a43'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 0); c.lineTo(9, -4); c.stroke(); c.restore();
+  if (acc !== 2 && acc !== 6 && acc !== 7) accFront(c, acc, W2, HH, face, tt);
   const ex = face * 2.8, ey = -HH * 0.5;
   c.fillStyle = '#2a1d3a'; c.strokeStyle = '#2a1d3a';
-  if (o.push) {
+  if (md >= 0 && !o.push) mochiMood(c, md, ex, ey, tt, W2, HH);
+  else if (o.push) {
     c.lineWidth = 2; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-7 + ex, ey - 2.6); c.lineTo(-3.4 + ex, ey); c.lineTo(-7 + ex, ey + 2.6); c.moveTo(7 + ex, ey - 2.6); c.lineTo(3.4 + ex, ey); c.lineTo(7 + ex, ey + 2.6); c.stroke();
   } else if (o.blink) {
@@ -1275,10 +1490,205 @@ function drawMochi(c, x, y, w, h, col, face, sq, o) {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(-4.3 + ex, ey - 1.3, 0.9, 0, 6.283); c.arc(5.7 + ex, ey - 1.3, 0.9, 0, 6.283); c.fill();
   }
   c.fillStyle = 'rgba(255,105,150,.45)'; c.beginPath(); c.ellipse(-9 + ex * 0.6, ey + 4.5, 3.2, 2, 0, 0, 6.283); c.ellipse(9 + ex * 0.6, ey + 4.5, 3.2, 2, 0, 0, 6.283); c.fill();
-  c.strokeStyle = '#2a1d3a'; c.lineWidth = 1.4; c.lineCap = 'round'; c.beginPath();
-  if (o.air) c.ellipse(ex, ey + 5, 1.6, 2, 0, 0, 6.283); else { c.moveTo(ex - 2.2, ey + 4); c.quadraticCurveTo(ex, ey + 6.2, ex + 2.2, ey + 4); }
-  c.stroke();
+  if (md < 0 || o.push) {
+    c.strokeStyle = '#2a1d3a'; c.lineWidth = 1.4; c.lineCap = 'round'; c.beginPath();
+    if (o.air) c.ellipse(ex, ey + 5, 1.6, 2, 0, 0, 6.283); else { c.moveTo(ex - 2.2, ey + 4); c.quadraticCurveTo(ex, ey + 6.2, ex + 2.2, ey + 4); }
+    c.stroke();
+  }
+  if (acc === 7) accFront(c, acc, W2, HH, face, tt, ex, ey);
   c.restore();
+}
+// 頭頂造型：貓耳、小角喺身後先畫（俾身遮住耳根）；其他喺身前
+function accBack(c, acc, W2, HH, col, face) {
+  c.lineJoin = 'round';
+  for (const sd of [-1, 1]) {
+    const bx = sd * W2 * 0.52 + face * 1.2;
+    if (acc === 2) { // 貓耳
+      c.fillStyle = col.b; c.strokeStyle = col.d; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(bx - sd * 6, -HH + 3); c.lineTo(bx + sd * 3.5, -HH - 7.5); c.lineTo(bx + sd * 7, -HH + 6); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#ff9fc0'; c.beginPath(); c.moveTo(bx - sd * 2.5, -HH + 2.5); c.lineTo(bx + sd * 3.2, -HH - 3.5); c.lineTo(bx + sd * 4.6, -HH + 4); c.closePath(); c.fill();
+    } else { // 小角
+      c.fillStyle = '#fff1d0'; c.strokeStyle = '#b8955a'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(bx - sd * 3.5, -HH + 4); c.quadraticCurveTo(bx - sd * 1, -HH - 6, bx + sd * 4.5, -HH - 8); c.quadraticCurveTo(bx + sd * 2.5, -HH - 2, bx + sd * 4, -HH + 4.5); c.closePath(); c.fill(); c.stroke();
+    }
+  }
+}
+function accFront(c, acc, W2, HH, face, t, ex, ey) {
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  if (acc === 0) { // 葉
+    c.save(); c.translate(2 + face * 1.5, -HH + 1); c.rotate(-0.5 + face * 0.15 + Math.sin(t * 3) * 0.08);
+    c.fillStyle = '#5cc36a'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(5, -8, 12, -5); c.quadraticCurveTo(6, 1, 0, 0); c.fill();
+    c.strokeStyle = '#2f8a43'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 0); c.lineTo(9, -4); c.stroke(); c.restore();
+  } else if (acc === 1) { // 蝴蝶結
+    c.save(); c.translate(-6 + face * 1.5, -HH + 3); c.rotate(-0.25 + Math.sin(t * 3) * 0.06);
+    c.fillStyle = '#ff5c8a'; c.strokeStyle = '#b81d55'; c.lineWidth = 1.4;
+    for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(sd * 5, -7, sd * 8, -3.5); c.quadraticCurveTo(sd * 9, 3, 0, 0); c.fill(); c.stroke(); }
+    c.fillStyle = '#ff8fb3'; c.beginPath(); c.arc(0, -0.5, 2.3, 0, 6.283); c.fill(); c.stroke(); c.restore();
+  } else if (acc === 3) { // 派對帽
+    c.save(); c.translate(1 + face * 2, -HH + 2); c.rotate(0.18 * face + Math.sin(t * 3) * 0.05);
+    c.beginPath(); c.moveTo(-7, 0); c.lineTo(0, -17); c.lineTo(7, 0); c.closePath();
+    c.fillStyle = '#6fd3ff'; c.fill(); c.save(); c.clip();
+    c.fillStyle = '#ff7ab8'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-9, -2 - i * 6); c.lineTo(9, -6 - i * 6); c.lineTo(9, -3.5 - i * 6); c.lineTo(-9, 0.5 - i * 6); c.fill(); }
+    c.restore(); c.beginPath(); c.moveTo(-7, 0); c.lineTo(0, -17); c.lineTo(7, 0); c.closePath(); c.strokeStyle = '#2f6fa8'; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = '#ffe066'; c.strokeStyle = '#c99a1c'; c.beginPath(); c.arc(0, -17.5, 2.8, 0, 6.283); c.fill(); c.stroke(); c.restore();
+  } else if (acc === 4) { // 小花
+    c.save(); c.translate(-7 + face * 1.5, -HH + 4); c.rotate(t * 0.8);
+    c.fillStyle = '#ffffff'; c.strokeStyle = '#e48ab0'; c.lineWidth = 1;
+    for (let i = 0; i < 5; i++) { const a = i * 1.2566; c.beginPath(); c.ellipse(Math.cos(a) * 4, Math.sin(a) * 4, 3.2, 2.3, a, 0, 6.283); c.fill(); c.stroke(); }
+    c.fillStyle = '#ffd84d'; c.beginPath(); c.arc(0, 0, 2.4, 0, 6.283); c.fill(); c.restore();
+  } else if (acc === 5) { // 皇冠
+    c.save(); c.translate(face * 1.5, -HH + 2.5);
+    c.beginPath(); c.moveTo(-8, 0); c.lineTo(-8, -9); c.lineTo(-4, -4.5); c.lineTo(0, -11); c.lineTo(4, -4.5); c.lineTo(8, -9); c.lineTo(8, 0); c.closePath();
+    const g = c.createLinearGradient(0, -11, 0, 0); g.addColorStop(0, '#fff2a8'); g.addColorStop(1, '#f2b81a');
+    c.fillStyle = g; c.fill(); c.strokeStyle = '#a8740a'; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = '#ff5c8a'; c.beginPath(); c.arc(0, -3.5, 1.8, 0, 6.283); c.fill();
+    c.fillStyle = '#6fd3ff'; c.beginPath(); c.arc(-5, -2.5, 1.3, 0, 6.283); c.arc(5, -2.5, 1.3, 0, 6.283); c.fill();
+    const sp = (Math.sin(t * 4) + 1) / 2; c.globalAlpha = sp; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -11, 1.4, 0, 6.283); c.fill(); c.globalAlpha = 1; c.restore();
+  } else if (acc === 7) { // 眼鏡
+    c.strokeStyle = '#3a2a5c'; c.lineWidth = 1.6; c.fillStyle = 'rgba(200,235,255,.28)';
+    c.beginPath(); c.arc(-5 + ex, ey, 4.6, 0, 6.283); c.fill(); c.stroke();
+    c.beginPath(); c.arc(5 + ex, ey, 4.6, 0, 6.283); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-0.6 + ex, ey - 0.5); c.quadraticCurveTo(ex, ey - 1.8, 0.6 + ex, ey - 0.5); c.stroke();
+    c.beginPath(); c.moveTo(-9.6 + ex, ey - 1); c.lineTo(-W2 + 1, ey - 2); c.moveTo(9.6 + ex, ey - 1); c.lineTo(W2 - 1, ey - 2); c.stroke();
+  }
+}
+// Sticker 嘅表情（眼同口），蓋過平時塊面
+function mochiMood(c, md, ex, ey, t, W2, HH) {
+  const K = '#2a1d3a';
+  c.strokeStyle = K; c.fillStyle = K; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 2;
+  const happyEyes = () => { c.beginPath(); c.arc(-5 + ex, ey + 1.5, 2.8, Math.PI * 1.1, Math.PI * 1.9); c.moveTo(5 + ex + 2.8 * Math.cos(Math.PI * 1.1), ey + 1.5 + 2.8 * Math.sin(Math.PI * 1.1)); c.arc(5 + ex, ey + 1.5, 2.8, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); };
+  const openMouth = (w, h) => { c.fillStyle = '#7a2236'; c.beginPath(); c.moveTo(ex - w, ey + 3.5); c.quadraticCurveTo(ex, ey + 3.5 + h * 2, ex + w, ey + 3.5); c.closePath(); c.fill(); c.lineWidth = 1.2; c.stroke(); c.fillStyle = K; };
+  if (md === 0) { happyEyes(); c.lineWidth = 1.5; c.beginPath(); c.arc(ex, ey + 3, 3.2, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
+  else if (md === 1) {
+    const b = 1 + 0.15 * Math.max(0, Math.sin(t * 9));
+    c.fillStyle = '#ff3d7a'; for (const sd of [-1, 1]) heartPath(c, sd * 5 + ex, ey, 0.33 * b), c.fill();
+    c.strokeStyle = K; c.lineWidth = 1.5; c.beginPath(); c.arc(ex, ey + 3.5, 2.6, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (md === 2) {
+    c.beginPath(); c.moveTo(-8 + ex, ey - 2.5); c.lineTo(-3.5 + ex, ey); c.lineTo(-8 + ex, ey + 2.5); c.moveTo(8 + ex, ey - 2.5); c.lineTo(3.5 + ex, ey); c.lineTo(8 + ex, ey + 2.5); c.stroke();
+    openMouth(4, 3.6 + Math.abs(Math.sin(t * 16)) * 1.2);
+  } else if (md === 3) {
+    c.lineWidth = 1.8; c.beginPath(); c.moveTo(-7.5 + ex, ey - 0.5); c.lineTo(-2.8 + ex, ey - 0.5); c.moveTo(2.8 + ex, ey - 0.5); c.lineTo(7.5 + ex, ey - 0.5); c.stroke();
+    c.beginPath(); c.moveTo(-8 + ex, ey - 4.5); c.lineTo(-3 + ex, ey - 6); c.moveTo(8 + ex, ey - 4.5); c.lineTo(3 + ex, ey - 6); c.stroke();
+    c.fillStyle = '#5ab4ff';
+    for (const sd of [-1, 1]) for (let k = 0; k < 2; k++) { const ph = (t * 1.6 + k * 0.5 + (sd > 0 ? 0.25 : 0)) % 1; c.globalAlpha = 1 - ph * 0.7; stkDrop(c, sd * 5.2 + ex, ey + 2 + ph * 9, 1.4); }
+    c.globalAlpha = 1; c.strokeStyle = K; c.lineWidth = 1.4; c.beginPath(); c.arc(ex, ey + 8.5, 2.6, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+  } else if (md === 4) {
+    c.lineWidth = 2.2; c.beginPath(); c.moveTo(-8.5 + ex, ey - 5.5); c.lineTo(-3 + ex, ey - 3); c.moveTo(8.5 + ex, ey - 5.5); c.lineTo(3 + ex, ey - 3); c.stroke();
+    c.beginPath(); c.arc(-5 + ex, ey + 0.5, 1.9, 0, 6.283); c.arc(5 + ex, ey + 0.5, 1.9, 0, 6.283); c.fill();
+    c.lineWidth = 1.5; c.beginPath(); c.arc(ex, ey + 7.5, 2.8, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+  } else if (md === 5) {
+    c.fillStyle = '#fff'; c.lineWidth = 1.3;
+    for (const sd of [-1, 1]) { c.beginPath(); c.arc(sd * 5 + ex, ey - 0.5, 3.6, 0, 6.283); c.fill(); c.stroke(); }
+    c.fillStyle = K; c.beginPath(); c.arc(-5 + ex, ey, 1.8, 0, 6.283); c.arc(5 + ex, ey, 1.8, 0, 6.283); c.fill();
+    c.beginPath(); c.ellipse(ex, ey + 6, 1.9, 2.6 + Math.sin(t * 10) * 0.3, 0, 0, 6.283); c.fill();
+  } else if (md === 6) {
+    c.beginPath(); c.ellipse(-5 + ex, ey, 2.1, 3, 0, 0, 6.283); c.ellipse(5 + ex, ey - 0.5, 2.1, 3, 0, 0, 6.283); c.fill();
+    c.lineWidth = 1.6; c.beginPath(); c.moveTo(2.5 + ex, ey - 6.5); c.quadraticCurveTo(5 + ex, ey - 8.5, 8 + ex, ey - 6.5); c.moveTo(-8 + ex, ey - 5); c.lineTo(-2.5 + ex, ey - 5); c.stroke();
+    c.lineWidth = 1.4; c.beginPath(); c.moveTo(ex - 2.2, ey + 5); c.lineTo(ex + 2.2, ey + 4.4); c.stroke();
+  } else { happyEyes(); openMouth(3.6, 3.4); }
+}
+function heartPath(c, x, y, s) {
+  c.beginPath(); c.moveTo(x, y + 12 * s);
+  c.bezierCurveTo(x - 17 * s, y + s, x - 11 * s, y - 14 * s, x, y - 5 * s);
+  c.bezierCurveTo(x + 11 * s, y - 14 * s, x + 17 * s, y + s, x, y + 12 * s); c.closePath();
+}
+function stkDrop(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r * 2); c.quadraticCurveTo(x + r * 1.3, y - r * 0.2, x, y + r); c.quadraticCurveTo(x - r * 1.3, y - r * 0.2, x, y - r * 2); c.fill(); }
+function stkFace(c, b, d) {
+  const g = c.createRadialGradient(-4, -6, 2, 0, 0, 16); g.addColorStop(0, lighten(b, 0.55)); g.addColorStop(1, b);
+  c.fillStyle = g; c.strokeStyle = d; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 15, 0, 6.283); c.fill(); c.stroke();
+}
+// 8 款動態 Sticker（中心 0,0，大約 36×36；t ＝ 出咗幾多秒）
+function drawSticker(c, id, t) {
+  const K = '#2a1d3a', Y = '#ffd84d', YD = '#c99a1c';
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const upEye = (x, y, r) => { c.beginPath(); c.arc(x, y + 1.5, r || 3.2, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); };
+  const blush = () => { c.fillStyle = 'rgba(255,105,150,.5)'; c.beginPath(); c.ellipse(-9.5, 3.5, 3, 2, 0, 0, 6.283); c.ellipse(9.5, 3.5, 3, 2, 0, 0, 6.283); c.fill(); };
+  if (id === 0) { // 開心：彈下彈下
+    const b = Math.abs(Math.sin(t * 6)); c.translate(0, 2 - b * 4); c.scale(1 + b * 0.04, 1 - b * 0.04);
+    stkFace(c, Y, YD); blush(); c.strokeStyle = K; c.lineWidth = 2.2; upEye(-5.5, -3); upEye(5.5, -3);
+    c.beginPath(); c.arc(0, 2, 7, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  } else if (id === 1) { // 愛心：跳動，細心心飄上去
+    for (let i = 0; i < 2; i++) { const ph = (t * 0.9 + i * 0.5) % 1; c.globalAlpha = 1 - ph; c.fillStyle = '#ff8fb3'; heartPath(c, (i ? 12 : -12) + Math.sin(ph * 9) * 2, -2 - ph * 16, 0.32); c.fill(); }
+    c.globalAlpha = 1; const b = 1 + 0.16 * Math.max(0, Math.sin(t * 9)); c.scale(b, b);
+    const g = c.createLinearGradient(0, -12, 0, 12); g.addColorStop(0, '#ff9fc0'); g.addColorStop(1, '#ff3d7a');
+    c.fillStyle = g; heartPath(c, 0, 1, 1.05); c.fill(); c.strokeStyle = '#b81d55'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(-6, -4, 3, 1.8, -0.6, 0, 6.283); c.fill();
+  } else if (id === 2) { // 大笑：震，眼淚飛出嚟
+    c.rotate(Math.sin(t * 18) * 0.12);
+    for (const sd of [-1, 1]) { const ph = (t * 2.2 + (sd > 0 ? 0.5 : 0)) % 1; c.globalAlpha = 1 - ph; c.fillStyle = '#6cc8ff'; stkDrop(c, sd * (15 + ph * 6), -5 + ph * ph * 10, 2.2); }
+    c.globalAlpha = 1; stkFace(c, Y, YD); c.strokeStyle = K; c.lineWidth = 2.2;
+    c.beginPath(); c.moveTo(-9, -7); c.lineTo(-3.5, -4); c.lineTo(-9, -1); c.moveTo(9, -7); c.lineTo(3.5, -4); c.lineTo(9, -1); c.stroke();
+    c.fillStyle = '#7a2236'; c.beginPath(); c.moveTo(-8.5, 2); c.quadraticCurveTo(0, 17, 8.5, 2); c.closePath(); c.fill(); c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = '#ff8fa8'; c.beginPath(); c.ellipse(0, 8.5, 3.6, 2.2, 0, 0, 6.283); c.fill();
+  } else if (id === 3) { // 喊：兩行眼淚流落嚟
+    stkFace(c, '#c4e4ff', '#4f8fcf');
+    for (const sd of [-1, 1]) {
+      c.strokeStyle = 'rgba(100,185,255,.9)'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(sd * 5.5, -3); c.lineTo(sd * 6, 13); c.stroke();
+      c.fillStyle = '#3d9cff'; for (let k = 0; k < 2; k++) { const ph = (t * 1.8 + k * 0.5 + (sd > 0 ? 0.25 : 0)) % 1; stkDrop(c, sd * (5.6 + ph * 0.5), ph * 14, 1.8); }
+    }
+    c.strokeStyle = K; c.lineWidth = 2.2;
+    c.beginPath(); c.moveTo(-9, -4); c.lineTo(-2.5, -4); c.moveTo(2.5, -4); c.lineTo(9, -4); c.stroke();
+    c.lineWidth = 1.8; c.beginPath(); c.moveTo(-10, -8); c.lineTo(-3.5, -10.5); c.moveTo(10, -8); c.lineTo(3.5, -10.5); c.stroke();
+    c.beginPath(); c.arc(0, 11 + Math.sin(t * 12) * 0.7, 4.5, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+  } else if (id === 4) { // 嬲：震、頭頂出煙
+    c.translate(Math.sin(t * 40) * 1.2, 0);
+    for (const sd of [-1, 1]) { const ph = (t * 1.4 + (sd > 0 ? 0.5 : 0)) % 1; c.globalAlpha = (1 - ph) * 0.9; c.fillStyle = '#fff'; c.strokeStyle = '#b9b9cc'; c.lineWidth = 1; c.beginPath(); c.arc(sd * (10 + ph * 7), -12 - ph * 9, 2.5 + ph * 3.5, 0, 6.283); c.fill(); c.stroke(); }
+    c.globalAlpha = 1; stkFace(c, '#ff7a6a', '#c2332a'); c.strokeStyle = K; c.fillStyle = K;
+    c.lineWidth = 2.8; c.beginPath(); c.moveTo(-10, -9); c.lineTo(-3, -5.5); c.moveTo(10, -9); c.lineTo(3, -5.5); c.stroke();
+    c.beginPath(); c.arc(-5.5, -1.5, 2.1, 0, 6.283); c.arc(5.5, -1.5, 2.1, 0, 6.283); c.fill();
+    c.fillStyle = '#fff'; rr(c, -6.5, 4, 13, 6, 2.5); c.fill(); c.lineWidth = 1.5; c.stroke();
+    c.beginPath(); c.moveTo(-2.2, 4); c.lineTo(-2.2, 10); c.moveTo(2.2, 4); c.lineTo(2.2, 10); c.moveTo(-6.5, 7); c.lineTo(6.5, 7); c.stroke();
+  } else if (id === 5) { // 嘩：放光
+    const pl = 0.5 + 0.5 * Math.sin(t * 8);
+    c.save(); c.rotate(t * 0.8); c.strokeStyle = '#ffb13d'; c.lineWidth = 2.2; c.globalAlpha = 0.55 + pl * 0.45;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(Math.cos(a) * 16.5, Math.sin(a) * 16.5); c.lineTo(Math.cos(a) * (19.5 + pl * 2.5), Math.sin(a) * (19.5 + pl * 2.5)); c.stroke(); }
+    c.restore(); c.globalAlpha = 1; const sc = 1 + 0.05 * Math.sin(t * 10); c.scale(sc, sc);
+    stkFace(c, Y, YD); c.strokeStyle = K; c.fillStyle = '#fff'; c.lineWidth = 1.5;
+    for (const sd of [-1, 1]) { c.beginPath(); c.arc(sd * 5.5, -3, 4.3, 0, 6.283); c.fill(); c.stroke(); }
+    c.fillStyle = K; c.beginPath(); c.arc(-5.5, -2.5, 2.1, 0, 6.283); c.arc(5.5, -2.5, 2.1, 0, 6.283); c.fill();
+    c.lineWidth = 1.8; c.beginPath(); c.arc(-5.5, -7, 4.5, 1.25 * Math.PI, 1.75 * Math.PI); c.stroke(); c.beginPath(); c.arc(5.5, -7, 4.5, 1.25 * Math.PI, 1.75 * Math.PI); c.stroke();
+    c.fillStyle = '#7a2236'; c.beginPath(); c.ellipse(0, 7.5, 3.2, 4.2, 0, 0, 6.283); c.fill(); c.lineWidth = 1.4; c.stroke();
+  } else if (id === 6) { // 問號：搖嚟搖去
+    for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i / 3) % 1, a = Math.sin(ph * Math.PI); c.globalAlpha = a; c.fillStyle = '#ffd84d'; const x = [-14, 14, -11][i], y = [-10, -4, 10][i]; c.beginPath(); c.moveTo(x, y - 3 * a); c.lineTo(x + 1, y - 1); c.lineTo(x + 3 * a, y); c.lineTo(x + 1, y + 1); c.lineTo(x, y + 3 * a); c.lineTo(x - 1, y + 1); c.lineTo(x - 3 * a, y); c.lineTo(x - 1, y - 1); c.closePath(); c.fill(); }
+    c.globalAlpha = 1; c.translate(0, 13); c.rotate(Math.sin(t * 3.2) * 0.22); c.translate(0, -13 - Math.abs(Math.sin(t * 6.4)) * 2);
+    c.font = '900 34px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 5; c.strokeStyle = '#3b2a7a'; c.strokeText('?', 0, 1);
+    const g = c.createLinearGradient(0, -14, 0, 14); g.addColorStop(0, '#d2bbff'); g.addColorStop(1, '#7a4dff'); c.fillStyle = g; c.fillText('?', 0, 1);
+  } else { // 好嘢：星星轉、彩紙
+    const cols = ['#ff6b9a', '#6fd3ff', '#9dff8a', '#ffd84d', '#c39bff', '#ffa94d'];
+    for (let i = 0; i < 6; i++) { const ph = (t * 0.7 + i / 6) % 1, a = i * 1.047 + t * 1.5, r = 13 + ph * 7; c.save(); c.translate(Math.cos(a) * r, Math.sin(a) * r + ph * 3); c.rotate(t * 6 + i); c.globalAlpha = 1 - ph * 0.6; c.fillStyle = cols[i]; c.fillRect(-2.2, -1.2, 4.4, 2.4); c.restore(); }
+    c.globalAlpha = 1; const sc = 1 + 0.14 * Math.max(0, Math.sin(t * 7)); c.rotate(Math.sin(t * 2.5) * 0.18); c.scale(sc, sc);
+    c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 7.4 : 15.5, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r + 1); } c.closePath();
+    const g = c.createLinearGradient(0, -15, 0, 12); g.addColorStop(0, '#fff2a8'); g.addColorStop(1, '#ffc21a'); c.fillStyle = g; c.fill(); c.strokeStyle = YD; c.lineWidth = 2; c.stroke();
+    c.strokeStyle = K; c.lineWidth = 1.6; upEye(-3.4, -0.5, 1.9); upEye(3.4, -0.5, 1.9);
+    c.beginPath(); c.arc(0, 3, 2.6, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  }
+  c.restore();
+}
+// 頭頂對話框（屏幕座標，唔跟鏡頭縮放，細 mon 都睇得清）；有人企喺頭頂就擺側邊
+function drawStkBubbles(c, z, ox, oy) {
+  const B = Math.min(VW, VH) < 430 ? 40 : 46, h = B / 2, r = 13;
+  for (const p of PLAYERS) {
+    const a = stkAge(p); if (a >= STK_T || p.dead > 0 || !(p.local || p.shown)) continue;
+    const sx = (p.x + p.w / 2) * z + ox, sy = p.y * z + oy;
+    if (sx < -20 || sx > VW + 20 || sy < -40 || sy > VH + 40) continue; // 出咗畫面：邊位箭咀入面畫
+    const side = !p.inDoor && PLAYERS.some((q) => q !== p && q.gr && q.gref === p && !q.inDoor);
+    const tx = side ? sx + p.w * z / 2 + 2 : sx, ty = side ? sy + p.h * z * 0.4 : sy - (17 + Math.max(0, ACC_H[p.acc | 0] - 4)) * z - Math.min(a, 1) * 4;
+    const k = Math.min(1, a / 0.28), s = k < 1 ? 1 + 2.70158 * Math.pow(k - 1, 3) + 1.70158 * Math.pow(k - 1, 2) : 1;
+    const al = a > STK_T - 0.3 ? Math.max(0, (STK_T - a) / 0.3) : 1;
+    c.save(); c.globalAlpha = al; c.translate(tx, ty); c.scale(s, s); c.translate(side ? 8 + h : 0, side ? 0 : -8 - h);
+    const path = () => {
+      c.beginPath(); c.moveTo(-h + r, -h); c.arcTo(h, -h, h, h, r); c.arcTo(h, h, -h, h, r);
+      if (!side) { c.lineTo(6, h); c.lineTo(0, h + 8); c.lineTo(-6, h); }
+      c.arcTo(-h, h, -h, -h, r);
+      if (side) { c.lineTo(-h, 6); c.lineTo(-h - 8, 0); c.lineTo(-h, -6); }
+      c.arcTo(-h, -h, h, -h, r); c.closePath();
+    };
+    c.save(); c.translate(1.5, 3); path(); c.fillStyle = 'rgba(10,6,40,.28)'; c.fill(); c.restore();
+    path(); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = pcol(p).d; c.stroke();
+    c.scale(B / 46, B / 46); drawSticker(c, p.stk.id, a);
+    c.restore();
+  }
 }
 
 /* ---- 背景 ---- */
@@ -1550,7 +1960,7 @@ function drawDoor(c, d, t, inside) {
     const n = inside.length;
     for (let i = 0; i < n; i++) {
       const px = x + r + (i - (n - 1) / 2) * 13, py = y - 10 - Math.abs(Math.sin(t * 4 + i)) * 3;
-      const col = PCOL[inside[i] % 6];
+      const col = inside[i];
       c.fillStyle = col.b; c.strokeStyle = col.d; c.lineWidth = 1.5; c.beginPath(); c.ellipse(px, py, 6, 5, 0, 0, 6.283); c.fill(); c.stroke();
       c.fillStyle = '#2a1d3a'; c.fillRect(px - 3, py - 1, 1.6, 2.4); c.fillRect(px + 1.5, py - 1, 1.6, 2.4);
     }
@@ -1664,13 +2074,14 @@ function render(dt) {
   const th = THEMES[(L && L.def.theme) || 0];
   drawBg(c, th, t);
   if (!L) return;
+  resolveLooks(); // 隊友改色、改造型隨時會到
   const z = CAM.z, sh = CAM.shake > 0 ? (Math.random() - 0.5) * CAM.shake * 6 : 0;
   const ox = VW / 2 - CAM.x * z + sh, oy = VH / 2 - CAM.y * z;
   c.setTransform(DPR * z, 0, 0, DPR * z, DPR * ox, DPR * oy);
   const x0 = CAM.x - VW / 2 / z - TILE, x1 = CAM.x + VW / 2 / z + TILE, y0 = CAM.y - VH / 2 / z - TILE, y1 = CAM.y + VH / 2 / z + TILE;
   const vis = (o, m) => o.x + o.w > x0 - (m || 0) && o.x < x1 + (m || 0) && o.y + (o.h || 0) > y0 - (m || 0) && o.y < y1 + (m || 0);
   for (const f of L.cps) { f.on = f.id <= L.cp; if (f.x > x0 - 40 && f.x < x1 + 40) drawFlag(c, f, t); }
-  const inside = L.doors.length ? PLAYERS.filter((p) => p.inDoor).map((p) => p.slot) : [];
+  const inside = L.doors.length ? PLAYERS.filter((p) => p.inDoor).map(pcol) : [];
   for (const d of L.doors) if (vis(d, 80)) drawDoor(c, d, t, inside);
   for (const l of L.lifts) drawLift(c, l, t);
   for (const g of L.gates) if (vis(g, 20)) drawGate(c, g, t);
@@ -1697,12 +2108,12 @@ function render(dt) {
     p.blinkT -= dt; const blink = p.blinkT < 0.12; if (p.blinkT < 0) p.blinkT = 2 + Math.random() * 4;
     if (p.local || p.sqRemote) { p.sq = approach(p.sq, 0, dt * 2.4); } else { const want = !p.gr && Math.abs(p.vy) > 80 ? -0.12 : 0; p.sq = approach(p.sq || 0, want, dt * 2); }
     const bob = p.gr && Math.abs(p.mdx) > 0.2 ? Math.abs(Math.sin(p.walkT * 0.18)) * 1.6 : 0;
-    drawMochi(c, p.x, p.y - bob, p.w, p.h, PCOL[p.slot % 6], p.face, p.sq + (bob ? 0.03 : 0), { blink, push: !!p.push, air: !p.gr, t });
+    drawMochi(c, p.x, p.y - bob, p.w, p.h, pcol(p), p.face, p.sq + (bob ? 0.03 : 0), { blink, push: !!p.push, air: !p.gr, t, acc: p.acc, mood: stkAge(p) < STK_T ? p.stk.id : -1 });
   }
   for (const p of order) {
     if (order.some((q) => q !== p && q.gr && q.gref === p)) continue; // 有人企喺頭頂：唔畫名，唔好遮住人哋塊面
     const label = S.mode === 'local' ? `${p.slot + 1}P` : p.name;
-    if (label) outText(c, label, p.x + p.w / 2, p.y - 11, 10, PCOL[p.slot % 6].b);
+    if (label) outText(c, label, p.x + p.w / 2, p.y - 11 - Math.max(0, ACC_H[p.acc | 0] - 4), 10, pcol(p).b);
   }
   // 教學提示
   if (L.def.tut) {
@@ -1710,7 +2121,7 @@ function render(dt) {
     if (k && !k.holder && !k.used) drawFinger(c, k.dx + 12, k.dy - 6, t);
     else if (d && !d.open && k && k.holder) drawFinger(c, d.x + d.w / 2, d.y - 8, t);
   }
-  for (const p of PLAYERS) if (p.local && p.atDoor && !p.inDoor) drawArrowUp(c, p.x + p.w / 2, p.y - 26, t, PCOL[p.slot % 6].b);
+  for (const p of PLAYERS) if (p.local && p.atDoor && !p.inDoor) drawArrowUp(c, p.x + p.w / 2, p.y - 26, t, pcol(p).b);
   drawParts(c);
   // 出咗畫面嘅隊友：邊位畫箭咀
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1719,12 +2130,14 @@ function render(dt) {
     const sx = (p.x + p.w / 2) * z + ox, sy = (p.y + p.h / 2) * z + oy;
     if (sx > -10 && sx < VW + 10 && sy > -10 && sy < VH + 10) continue;
     const ex = clamp(sx, 28, VW - 28), ey = clamp(sy, 70, VH - 28), a = Math.atan2(sy - ey, sx - ex);
-    c.save(); c.translate(ex, ey); c.fillStyle = PCOL[p.slot % 6].b; c.strokeStyle = '#2a1d5c'; c.lineWidth = 2;
+    c.save(); c.translate(ex, ey); c.fillStyle = pcol(p).b; c.strokeStyle = '#2a1d5c'; c.lineWidth = 2;
     c.beginPath(); c.arc(0, 0, 13, 0, 6.283); c.fill(); c.stroke();
     c.rotate(a); c.beginPath(); c.moveTo(22, 0); c.lineTo(13, -7); c.lineTo(13, 7); c.closePath(); c.fill(); c.stroke();
     c.restore();
-    c.fillStyle = '#2a1d3a'; c.fillRect(ex - 4, ey - 2, 2, 3); c.fillRect(ex + 2, ey - 2, 2, 3);
+    if (stkAge(p) < STK_T) { c.save(); c.translate(ex, ey); c.scale(0.62, 0.62); drawSticker(c, p.stk.id, stkAge(p)); c.restore(); }
+    else { c.fillStyle = '#2a1d3a'; c.fillRect(ex - 4, ey - 2, 2, 3); c.fillRect(ex + 2, ey - 2, 2, 3); }
   }
+  drawStkBubbles(c, z, ox, oy);
 }
 
 /* ============================================================
@@ -1781,6 +2194,8 @@ addEventListener('keydown', (e) => {
   if (S.mode === 'online' || S.mode === 'local') {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (e.code === 'Escape') { if ($('#sm-pop').classList.contains('sm-on')) closePop(); else openMenu(); }
+    const dg = /^(Digit|Numpad)([1-8])$/.exec(e.code);
+    if (dg && !$('.sm-codebox')) { sendSticker(+dg[2] - 1, $('.sm-stkgrid') ? _stkP : S.locals[0]); if ($('.sm-stkgrid')) closePop(); }
   }
 });
 addEventListener('keyup', (e) => KEYS.delete(e.code));
@@ -1821,6 +2236,7 @@ function botThink(dt) {
     if (b.hold > 0) { b.hold -= dt; if (b.hold <= 0) b.jump = false; }
     if (b.dir && Math.abs(p.mdx) < 0.05 && p.gr && Math.random() < 0.05) { b.jumpP = true; b.jump = true; b.hold = 0.3; }
     b.l = b.dir < 0; b.r = b.dir > 0;
+    if (Math.random() < dt * 0.07) showSticker(p, (Math.random() * STKS.length) | 0);
   }
 }
 function startDemo() {
@@ -1828,7 +2244,7 @@ function startDemo() {
   S.M = { ph: 'lobby', run: 0, n: 4, ls: Date.now(), seats: {} };
   LV = parseLevel(DEMO, 4); LV.ls = Date.now();
   S.locals = [0, 1, 2, 3].map((i) => newBody(i, { local: true, inp: botInput() }));
-  PLAYERS = S.locals.slice();
+  PLAYERS = S.locals.slice(); resolveLooks();
   PLAYERS.forEach((p, i) => { placeAtSpawn(p); p.x += (i - 1.5) * 90; });
   PARTS = [];
 }
@@ -1902,6 +2318,7 @@ function rebuildPlayers(reset) {
   PLAYERS = want;
   if (reset && LV) for (const p of PLAYERS) { placeAtSpawn(p); if (!p.local) p.shown = false; }
   S.seatKey = PLAYERS.map((p) => p.slot + ':' + (p.peer || p.src)).join(',');
+  resolveLooks();
 }
 function newMeta(ph, lv) { return { ph, lv: lv | 0, n: Math.max(1, seatCount()), ls: Date.now(), run: ((S.M && S.M.run) | 0) + 1, seats: (S.M && S.M.seats) || {} }; }
 function hostStart(lv) {
@@ -1951,12 +2368,22 @@ function onHostMeta(m) {
   if (!prev || key !== JSON.stringify(prev.seats || {})) { rebuildPlayers(false); updateHud(true); }
   if (m.ph !== S.phSeen) onPhase(m.ph);
 }
-function onNetMsg(peer, p, t) {
+function onNetMsg(peer, p, t, via) {
   const now = Date.now();
   let pr = S.peers.get(peer);
-  if (!pr) { pr = { off: -1e15, name: '', last: now, v: '' }; S.peers.set(peer, pr); }
-  pr.last = now; pr.name = cleanName(p.n) || '麻糬'; pr.v = String(p.v || ''); pr.k = p.k;
-  const off = t - now; if (off > pr.off) pr.off = off;
+  if (!pr) { pr = { off: -1e15, offT: now, name: '', last: now, v: '', lastT: 0, jpk: 0, gap: 50, rxT: 0, ip: INTERP, ipT: INTERP, eSeq: Array.isArray(p.e) ? p.e[0] | 0 : 0 }; S.peers.set(peer, pr); }
+  pr.last = now;
+  // 直連同 MQTT 兩條路都會收到：舊過已經處理咗嘅唔要（否則房主狀態會倒退）
+  if (t <= pr.lastT && t > pr.lastT - 5000) return;
+  pr.lastT = t;
+  if (p.n != null) pr.name = cleanName(p.n) || '麻糬';
+  if (p.v != null) pr.v = String(p.v);
+  if (p.k) pr.k = p.k;
+  if (Array.isArray(p.lk)) pr.lk = normLook(p.lk);
+  if (Array.isArray(p.e) && (p.e[0] | 0) !== pr.eSeq) { // 新 Sticker（啱入房嗰陣嘅舊 Sticker 唔播）
+    pr.eSeq = p.e[0] | 0; const b = PLAYERS.find((x) => x.peer === peer && !x.local); if (b) showSticker(b, p.e[1] | 0);
+  }
+  netTiming(pr, t, now, via === 'd' || !(S.mesh && S.mesh.isOpen(peer)));
   if (S.isHost) {
     if (p.k === 'p') hostSeat(peer);
   } else if (p.k === 'h') {
@@ -1985,17 +2412,53 @@ function hostSeat(peer) {
 }
 function netPublish() {
   if (S.mode !== 'online' || !S.room) return;
-  const o = { k: S.isHost ? 'h' : 'p', n: myName(), v: VER, r: S.run };
+  const o = { k: S.isHost ? 'h' : 'p', n: myName(), v: VER, r: S.run, lk: MYLOOK };
+  if (S.eSeq) o.e = [S.eSeq, S.eId];
   const me = S.locals[0];
   if (me && LV && PLAYERS.includes(me)) o.pl = packMe(me);
   if (S.isHost) { o.m = S.M; if (LV) o.w = packWorld(); }
   S.room.set(o);
+  fastSend(o);
+}
+// 直連：每格都送（最多每秒 60 次，冇變都送，對方先計得準要等幾耐）。
+// 房主狀態（m）變咗連送 5 次（通道唔重送），之後每秒一次；名同版本每秒一次
+const _fs = { t: 0, mStr: '', mLeft: 0, nT: 0 };
+function fastSend(o) {
+  if (!S.mesh) return;
+  const now = Date.now();
+  if (now - _fs.t < 15) return;
+  const f = { k: o.k, r: o.r };
+  for (const key of ['pl', 'w', 'e', 'lk']) if (o[key] != null) f[key] = o[key];
+  const ms = o.m ? JSON.stringify(o.m) : '';
+  if (ms !== _fs.mStr) { _fs.mStr = ms; _fs.mLeft = 5; }
+  if (now - _fs.nT > 1000) { _fs.nT = now; _fs.mLeft = Math.max(_fs.mLeft, 1); f.n = o.n; f.v = o.v; }
+  if (_fs.mLeft > 0 && o.m) { f.m = o.m; _fs.mLeft--; }
+  _fs.t = now;
+  const msg = '{"p":' + JSON.stringify(f) + ',"t":' + now + '}';
+  for (const peer of S.peers.keys()) S.mesh.send(peer, msg);
+}
+// 每 0.25 秒：同房每個人開直連；全部都直連到，MQTT 就慢落嚟（每秒一次，俾新入房嘅人見到）
+function meshTick() {
+  if (S.mode !== 'online' || !S.mesh || !S.room) return;
+  const now = Date.now();
+  if (now - (S.meshT || 0) < 250) return;
+  S.meshT = now;
+  const act = []; for (const [peer, pr] of S.peers) if (now - pr.last < 6000) act.push(peer);
+  S.mesh.tick(act);
+  S.room.setIv(act.length && act.every((peer) => S.mesh.isOpen(peer)) ? 1000 : 50);
+}
+function netState() { // 'p2p' 全部直連／'mix' 有啲經伺服器／'relay' 全部經伺服器
+  if (!S.mesh) return 'relay';
+  const now = Date.now(), act = []; for (const [peer, pr] of S.peers) if (now - pr.last < 6000) act.push(peer);
+  const k = act.filter((peer) => S.mesh.isOpen(peer)).length;
+  return !act.length ? 'p2p' : k === act.length ? 'p2p' : k ? 'mix' : 'relay';
 }
 function saveSess() {
   if (S.mode !== 'online') return;
   SS.set('sess', { code: S.code, host: S.isHost, at: Date.now(), M: S.isHost ? S.M : null });
 }
 function resetSession() {
+  if (S.mesh) { S.mesh.close(); S.mesh = null; }
   S.mode = null; S.isHost = false; S.M = null; S.run = 0; S.code = null; S.room = null; S.hostPeer = null; S.hostLast = 0;
   S.peers = new Map(); S.locals = []; S.wbuf.length = 0; S.phSeen = '';
 }
@@ -2004,6 +2467,9 @@ async function enterOnline(code, asHost, M) {
   S.mode = 'online'; S.isHost = asHost; S.code = code; S.peers = new Map(); S.run = 0; LV = null; PLAYERS = []; S.locals = [];
   S.room = hub.join('r' + code, 50);
   S.room.onMsg(onNetMsg); S.room.onGone(onNetGone);
+  if (S.mesh) S.mesh.close();
+  S.mesh = P2P_ON ? createMesh(hub, onNetMsg) : null;
+  hub.onDm((peer, o) => { if (S.mesh && o.rtc) S.mesh.onDm(peer, o); });
   S.joinAt = Date.now(); S.hostLast = Date.now();
   show('sm-hud'); updateHud(true); wakeLock(true);
   if (asHost) { S.M = M; loadRun(S.M); saveSess(); }
@@ -2071,7 +2537,7 @@ function addLocal(src) {
   const b = newBody(slot, { local: true, src, inp: poll(src) });
   S.locals.push(b); S.locals.sort((a, c) => a.slot - c.slot);
   rebuildPlayers(false);
-  if (LV) { placeAtSpawn(b); fxRing(b.x + b.w / 2, b.y + b.h / 2, PCOL[slot].b); }
+  if (LV) { resolveLooks(); placeAtSpawn(b); fxRing(b.x + b.w / 2, b.y + b.h / 2, pcol(b).b); }
   SFX.join(); updateHud(true);
 }
 function localJoinCheck() {
@@ -2099,7 +2565,7 @@ function endSession(msg) {
 let _hudKey = '', _headKey = '', _netKey = '', _upKey = '';
 function updateHud(force) {
   const M = S.M || {}, inRoom = S.mode === 'online' || S.mode === 'local';
-  const key = [S.mode, S.isHost, M.ph, M.lv, S.code, S.lvSel, S.seatKey, progress(), seatCount()].join('|');
+  const key = [S.mode, S.isHost, M.ph, M.lv, S.code, S.lvSel, S.seatKey, progress(), seatCount(), PLAYERS.map((p) => p.ci).join('.')].join('|');
   if (!force && key === _hudKey) return;
   _hudKey = key; _headKey = '';
   const topc = $('#sm-topc'), topr = $('#sm-topr'), lbar = $('#sm-lbar');
@@ -2108,7 +2574,7 @@ function updateHud(force) {
   if (M.ph === 'lobby' || !M.ph) {
     if (S.mode === 'online') topc.innerHTML = `<div class="sm-codecard">房號<b>${esc(S.code || '----')}</b><button data-act="share">分享</button></div>`;
     else {
-      const slots = S.locals.map((p) => `<div class="sm-slot sm-taken" style="background:${PCOL[p.slot].b}"><b>${p.slot + 1}P</b>${srcLabel(p.src)}</div>`).join('');
+      const slots = S.locals.map((p) => `<div class="sm-slot sm-taken" style="background:${pcol(p).b}"><b>${p.slot + 1}P</b>${srcLabel(p.src)}</div>`).join('');
       const more = S.locals.length < MAX_SEATS && !IS_TOUCH ? `<div class="sm-slot sm-add"><b>＋</b>W ↑ 🎮</div>` : '';
       topc.innerHTML = `<div class="sm-joinrow">${slots}${more}</div>`;
     }
@@ -2122,7 +2588,9 @@ function updateHud(force) {
     lbar.innerHTML = '';
   }
   fitLbar();
-  topr.innerHTML = S.mode === 'online' ? `<span class="sm-cnt">👥 ${seatCount()}</span><span class="sm-net"></span>` : '';
+  const inLobby = M.ph === 'lobby' || !M.ph;
+  topr.innerHTML = (S.mode === 'online' ? `<span class="sm-cnt">👥 ${seatCount()}</span><span class="sm-net"></span>` : '') +
+    (inLobby ? '<button class="sm-tbtn" data-act="look">🎨</button>' : '') + '<button class="sm-tbtn" data-act="stk">😄</button>';
   _netKey = '';
 }
 // 觸控機：等候區條放喺兩邊觸控掣中間；位唔夠就升高
@@ -2133,19 +2601,20 @@ function fitLbar() {
 addEventListener('resize', () => setTimeout(fitLbar, 60));
 function srcLabel(s) { return s === 'k1' ? 'WASD' : s === 'k2' ? '方向鍵' : s === 'touch' ? '觸控' : s && s.startsWith('pad') ? '🎮' + (+s.slice(3) + 1) : ''; }
 function uiTick() {
-  updateHud(false);
+  updateHud(false); meshTick();
   const M = S.M || {};
   if (M.ph && M.ph !== 'lobby') {
-    const hk = PLAYERS.map((p) => p.slot + (p.inDoor ? 'i' : 'o')).join();
+    const hk = PLAYERS.map((p) => p.slot + (p.inDoor ? 'i' : 'o') + p.ci).join();
     if (hk !== _headKey) {
       _headKey = hk; const el = $('.sm-heads');
-      if (el) el.innerHTML = PLAYERS.map((p) => `<i class="${p.inDoor ? 'sm-in' : ''}" style="background:${PCOL[p.slot % 6].b}"></i>`).join('');
+      if (el) el.innerHTML = PLAYERS.map((p) => `<i class="${p.inDoor ? 'sm-in' : ''}" style="background:${pcol(p).b}"></i>`).join('');
     }
   }
   if (S.mode === 'online') {
     const bad = !(_hub && _hub.connected()) || (!S.isHost && Date.now() - S.hostLast > 4000);
-    const nk = bad ? 'b' : 'g';
-    if (nk !== _netKey) { _netKey = nk; const el = $('.sm-net'); if (el) el.classList.toggle('sm-bad', bad); }
+    const nk = bad ? 'b' : netState() === 'p2p' ? 'g' : 's';
+    if (nk !== _netKey) { _netKey = nk; const el = $('.sm-net'); if (el) { el.classList.toggle('sm-bad', nk === 'b'); el.classList.toggle('sm-slow', nk === 's'); } }
+    if (Date.now() - (S.plT || 0) > 1000) { S.plT = Date.now(); const pl = $('.sm-plist'); if (pl) pl.innerHTML = peerRows(); }
     if (!S.isHost && Date.now() - S.hostLast > 25000 && Date.now() - S.joinAt > 25000) endSession('連唔到房主');
     if (!S.isHost && S.M && Date.now() - S.joinAt > 5000 && S.M.seats && S.M.seats[MY_PEER] == null && Object.keys(S.M.seats).length >= MAX_SEATS) endSession('間房滿咗');
     if (Date.now() - (S.sessT || 0) > 5000) { S.sessT = Date.now(); saveSess(); }
@@ -2158,10 +2627,77 @@ function uiTick() {
 }
 
 /* ---- 彈出視窗內容 ---- */
+// ☰ 入面每個隊友：🟢 直連 xx ms／🟡 經伺服器
+function peerRows() {
+  const now = Date.now(), seats = (S.M && S.M.seats) || {}, rows = [];
+  for (const [peer, pr] of S.peers) {
+    if (now - pr.last > 6000 || seats[peer] == null) continue;
+    const p2p = S.mesh && S.mesh.isOpen(peer), rtt = p2p ? S.mesh.rtt(peer) : -1;
+    const b = PLAYERS.find((x) => x.peer === peer), col = b ? pcol(b).b : PCOL[seats[peer] % 6].b;
+    rows.push(`<div><i style="background:${col}"></i>${esc(pr.name || '麻糬')}<span>${p2p ? '🟢 直連' + (rtt >= 0 ? ' ' + Math.round(rtt / 2) + ' ms' : '') : '🟡 經伺服器'}</span></div>`);
+  }
+  return rows.join('') || '<div style="opacity:.7">未有隊友</div>';
+}
+// Sticker：同一部機幾個人就揀邊個出
+let _stkP = null, _lookP = null, _popRaf = 0;
+const whoRow = (sel, pre) => S.locals.length > 1 ? `<div class="sm-who">${S.locals.map((p) => `<button class="sm-whob${p === sel ? ' sm-sel' : ''}" data-act="${pre}-${p.slot}" style="background:${pcol(p).b}">${p.slot + 1}P</button>`).join('')}</div>` : '';
+function openStk() {
+  if (!S.locals.length) { toast(S.mode === 'online' ? '等緊入座，等一陣' : '撳跳掣加入先'); return; }
+  if (!S.locals.includes(_stkP)) _stkP = S.locals[0];
+  pop(`<button class="sm-x" data-act="close">✕</button><h3>😄</h3>${whoRow(_stkP, 'sw')}<div class="sm-stkgrid">` +
+    STKS.map((n, i) => `<button class="sm-stkb" data-act="st-${i}">${IS_TOUCH ? '' : `<em>${i + 1}</em>`}<canvas data-stk="${i}" data-w="64" width="128" height="128"></canvas>${esc(n)}</button>`).join('') + `</div>`);
+  startPopAnim();
+}
+function openLook() {
+  if (!S.locals.length) { toast(S.mode === 'online' ? '等緊入座，等一陣' : '撳跳掣加入先'); return; }
+  if (!S.locals.includes(_lookP)) _lookP = S.locals[0];
+  pop(`<button class="sm-x" data-act="close">✕</button><h3>🎨</h3>${whoRow(_lookP, 'lw')}<div class="sm-lookrow"><div><canvas class="sm-lookpv" data-look="1" data-w="120" width="240" height="240"></canvas><div class="sm-lookname"></div></div>` +
+    `<div class="sm-cgrid">${PCOL.map((c, i) => `<button class="sm-cb" data-act="lc-${i}" style="background:${c.b};border-color:${c.d}"></button>`).join('')}</div></div>` +
+    `<div class="sm-agrid">${ACCS.map((n, i) => `<button class="sm-ab" data-act="la-${i}"><canvas data-acc="${i}" data-w="48" width="96" height="96"></canvas></button>`).join('')}</div>`, 'sm-lookc');
+  refreshLook(); startPopAnim();
+}
+// 就地更新（WEB-39：唔好成個視窗重建）
+function refreshLook() {
+  const p = _lookP; if (!p || !$('.sm-cgrid')) return;
+  resolveLooks();
+  const taken = new Set(PLAYERS.filter((q) => q !== p).map((q) => q.ci));
+  $$('.sm-cb').forEach((b, i) => { b.classList.toggle('sm-sel', p.ci === i); b.classList.toggle('sm-lock', taken.has(i)); });
+  $$('.sm-ab').forEach((b, i) => b.classList.toggle('sm-sel', p.acc === i));
+  $$('.sm-whob').forEach((b) => { const q = S.locals.find((x) => x.slot === +b.dataset.act.slice(3)); if (q) { b.classList.toggle('sm-sel', q === p); b.style.background = pcol(q).b; } });
+  const nm = $('.sm-lookname'); if (nm) nm.textContent = pcol(p).n + ' · ' + ACCS[p.acc | 0];
+}
+function setLook(p, ci, acc) {
+  if (!p) return;
+  if (ci != null && PLAYERS.some((q) => q !== p && q.ci === ci)) { toast('有人用緊呢隻色'); return; }
+  const w = wantLook(p).slice();
+  if (ci != null) w[0] = ci; if (acc != null) w[1] = acc;
+  if (S.mode === 'local') { LOOKS[p.slot] = w; LS.set('looks', LOOKS); } else { MYLOOK = w; LS.set('look', w); netPublish(); }
+  resolveLooks(); refreshLook(); updateHud(true);
+  if (LV) fxRing(p.x + p.w / 2, p.y + p.h / 2, pcol(p).b);
+}
+// 彈出視窗入面嘅 canvas 動畫：Sticker 預覽、造型預覽；視窗閂咗就停
+function startPopAnim() { if (!_popRaf) _popRaf = requestAnimationFrame(popAnim); }
+function popAnim() {
+  const cvs = $$('#sm-pop canvas[data-w]');
+  if (!cvs.length) { _popRaf = 0; return; }
+  const t = performance.now() / 1000, lp = _lookP;
+  for (const el of cvs) {
+    const g = el.getContext('2d'), d = el.width / (+el.dataset.w);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, el.width, el.height);
+    if (el.dataset.stk != null) { g.setTransform(d * 1.22, 0, 0, d * 1.22, el.width / 2, el.height / 2); drawSticker(g, +el.dataset.stk, t + +el.dataset.stk * 0.37); continue; }
+    if (!lp) continue;
+    // 細格：成粒麻糬連帽（大約 48 高）擺得落；大預覽再多位俾佢跳
+    const big = el.dataset.look != null, k = d * (big ? 2 : 0.92), b = big ? Math.abs(Math.sin(t * 3)) : 0;
+    g.setTransform(k, 0, 0, k, el.width / 2, el.height / 2 + (big ? 26 : 21) * k);
+    drawMochi(g, -PW / 2, -PH - b * 4, PW, PH, pcol(lp), big ? (Math.sin(t * 0.7) > 0 ? 1 : -1) : 1, big ? (b < 0.15 ? 0.06 : 0) : 0, { t, acc: big ? lp.acc : +el.dataset.acc, blink: big && (t % 3.2) < 0.12, air: big && b > 0.3 });
+  }
+  _popRaf = requestAnimationFrame(popAnim);
+}
 function openMenu() {
   if (!(S.mode === 'online' || S.mode === 'local')) return;
   const M = S.M || {}, inPlay = M.ph && M.ph !== 'lobby';
   let h = `<button class="sm-x" data-act="close">✕</button><h3>☰</h3><div class="sm-menu2">`;
+  if (S.mode === 'online') h += `<div class="sm-plist">${peerRows()}</div>`;
   if (S.isHost && inPlay) h += `<button class="sm-pbtn sm-y" data-act="restart">🔁 重新開始呢關</button><button class="sm-pbtn" data-act="tolobby">🏠 返等候區揀關</button>`;
   h += `<button class="sm-pbtn" data-act="snd">${OPT.snd ? '🔊 聲音：開' : '🔈 聲音：關'}</button>`;
   h += `<button class="sm-pbtn sm-r" data-act="leave">🚪 離開房間</button></div>`;
@@ -2224,17 +2760,25 @@ function openHow() {
     ['🔘', '踩掣：夠重量閘門先開'], ['🛗', '升降台：夠人企上去先升'], ['🔑', '拎鎖匙開門'], ['🚪', '全部人入門（⬆）就過關'],
     ['🌀', '彈床：彈去高處'], ['☁️', '浮台：企上去搭過去，喺兩頭會停一停'], ['🚩', '旗：跌落去喺呢度重生'],
     ['👑', '8 個世界，每個 5 關；第 5 關最長最難'],
+    ['😄', '右上角撳一下出 Sticker，話俾隊友知你心情'], ['🎨', '等候區揀自己嘅顏色同頭頂造型'],
   ];
   pop(`<button class="sm-x" data-act="close">✕</button><h3>玩法</h3><div class="sm-how">` +
     rows.map(([i, s]) => `<div><span style="font-size:28px;min-width:44px;text-align:center">${i}</span>${esc(s)}</div>`).join('') +
     `</div><div style="margin-top:14px;font-size:14px;line-height:1.7;opacity:.9">
-    ⌨️ 電腦：← → 或 A D 行，↑ W Space 跳，喺門口撳 ↑ 入門，↓ 出門<br>
+    ⌨️ 電腦：← → 或 A D 行，↑ W Space 跳，喺門口撳 ↑ 入門，↓ 出門，數字 1–8 出 Sticker<br>
     🎮 同一部機：1P 用 WASD＋Space，2P 用方向鍵＋Enter，手掣撳 A 加入<br>
     📱 手機：打橫玩，左邊撳住行，右邊大掣跳，門口出 ⬆ 掣<br>
     👥 開房得 4 位數房號，朋友撳「入房」輸入，或者打開分享連結（最多 ${MAX_SEATS} 人）</div>`);
 }
 function act(a, el) {
   if (a === 'close') { closePop(); return; }
+  if (a === 'stk') { openStk(); return; }
+  if (a === 'look') { openLook(); return; }
+  if (a.startsWith('st-')) { sendSticker(+a.slice(3), _stkP); closePop(); return; }
+  if (a.startsWith('sw-')) { _stkP = S.locals.find((p) => p.slot === +a.slice(3)) || _stkP; $$('.sm-whob').forEach((b) => b.classList.toggle('sm-sel', b === el)); return; }
+  if (a.startsWith('lw-')) { _lookP = S.locals.find((p) => p.slot === +a.slice(3)) || _lookP; refreshLook(); return; }
+  if (a.startsWith('lc-')) { setLook(_lookP, +a.slice(3), null); return; }
+  if (a.startsWith('la-')) { setLook(_lookP, null, +a.slice(3)); return; }
   if (a === 'create') { needName(() => { closePop(); createRoom(); }); return; }
   if (a === 'join') { needName(() => openJoin()); return; }
   if (a === 'local') { startLocal(); return; }
@@ -2359,7 +2903,7 @@ function step(dt) {
   if (!LV) return;
   const now = Date.now(), stamp = ++_stamp;
   if (_trkRun !== S.run + (S.mode || '')) { _trkRun = S.run + (S.mode || ''); resetTrack(); }
-  updMovers();
+  updMovers(); tickIp(dt);
   if (S.isHost) hostWorld(dt); else interpWorld(now);
   for (const p of PLAYERS) if (!p.local) { renderRemote(p, now, stamp); const pr = S.peers.get(p.peer); if (pr) p.name = pr.name; }
   if (S.mode === 'demo') botThink(dt);
@@ -2397,7 +2941,7 @@ function boot() {
   } else if (r && /^\d{4}$/.test(r)) {
     needName(() => { closePop(); joinRoom(r); });
   } else setTimeout(verCheck, 1500);
-  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH };
+  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH, netState, setLook, showSticker, rt: () => _rt };
 }
 boot();
 </script>
