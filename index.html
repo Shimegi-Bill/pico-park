@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-22-02'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-22-03'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -175,13 +175,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-lv b{font-size:28px;line-height:1}
 .sm-lv span{font-size:13px;opacity:.85}
 .sm-lv.sm-sel{background:linear-gradient(180deg,#ffd98a,#ffb24d);color:#5a2a00;border-color:#fff}
-.sm-lv.sm-lock{opacity:.35}
+.sm-lv.sm-lock{opacity:.45}
+.sm-lkp{text-align:center;font-size:16px;line-height:1.6;opacity:.9;margin:4px 0 6px}
 .sm-lv .sm-star{font-size:14px;color:var(--gold)}
 .sm-lvgrid.sm-g5{grid-template-columns:repeat(5,1fr)}
 .sm-g5 .sm-lv{aspect-ratio:3/4}
 .sm-lv em{font-style:normal}
 .sm-lv .sm-code{font-size:15px;opacity:1;color:var(--gold)}
-.sm-lv.sm-sel .sm-code{color:#5a2a00}
+.sm-lv.sm-sel .sm-code,.sm-lv.sm-sel .sm-star{color:#5a2a00}
 .sm-back{position:absolute;left:12px;top:12px;height:40px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.12);font-size:16px;font-weight:900}
 .sm-lvpick .sm-n{width:auto;min-width:38px;padding:0 7px}
 .sm-how{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -3313,9 +3314,29 @@ function show(id) { for (const s of $$('.sm-scr')) s.classList.toggle('sm-on', s
 
 /* ---- 進度 ---- */
 const ALL_LV = QS.get('all') === '1';
-function progress() { return ALL_LV ? LEVELS.length : clamp(LS.get('prog', 0) | 0, 0, LEVELS.length); }
-function unlocked(i) { return i <= progress(); }
-function saveProgress(lv) { if (lv + 1 > (LS.get('prog', 0) | 0)) LS.set('prog', lv + 1); }
+// 玩到邊關永遠記住：只會升，唔會跌。lv ＝ 開咗去到第幾關；done ＝ 自己過咗邊幾關（計星用）。
+// localStorage 為主，IndexedDB 抄多份（同一個網址嘅其他遊戲塞滿 localStorage 都唔會冇咗），開 App 兩份取最遠嗰個。
+const PROG = { lv: 0, done: new Set() };
+function mergeProg(lv, done) {
+  let up = false; lv = clamp(lv | 0, 0, LEVELS.length);
+  if (lv > PROG.lv) { PROG.lv = lv; up = true; }
+  if (Array.isArray(done)) for (const i of done) if (Number.isInteger(i) && i >= 0 && i < LEVELS.length && !PROG.done.has(i)) { PROG.done.add(i); up = true; }
+  return up;
+}
+function readProg() { // 舊版得 prog 冇 done：之前嘅關當過咗
+  const lv = clamp(LS.get('prog', 0) | 0, 0, LEVELS.length), d = LS.get('done', null);
+  return mergeProg(lv, Array.isArray(d) ? d : LEVELS.map((_, i) => i).slice(0, lv));
+}
+const bkDb = () => new Promise((res, rej) => { const q = indexedDB.open('sm_save', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+async function bkPut(v) { try { const db = await bkDb(); db.transaction('kv', 'readwrite').objectStore('kv').put(v, 'prog'); db.close(); } catch (e) { /* 冇得抄就算 */ } }
+async function bkGet() { try { const db = await bkDb(); return await new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get('prog'); q.onsuccess = () => { res(q.result); db.close(); }; q.onerror = () => { res(null); db.close(); }; }); } catch (e) { return null; } }
+function writeProg() { readProg(); const done = [...PROG.done].sort((a, b) => a - b); LS.set('done', done); LS.set('prog', PROG.lv); bkPut({ lv: PROG.lv, done }); }
+async function loadProg() { readProg(); const b = await bkGet(); if (b) mergeProg(b.lv, b.done); if (PROG.lv) { writeProg(); updateHud(); } }
+function keepSave() { try { const g = navigator.storage; if (g && g.persist && !/firefox/i.test(navigator.userAgent)) g.persisted().then((ok) => ok || g.persist()).catch(() => { /* 略過 */ }); } catch (e) { /* 略過 */ } } // 叫瀏覽器唔好自動清走（Firefox 會彈視窗問，唔叫：WEB-08）
+const curLv = () => Math.min(PROG.lv, LEVELS.length - 1); // 玩到嗰關：開房就由佢開始
+function progress() { return ALL_LV ? LEVELS.length : PROG.lv; }
+function reach(lv, done) { if (mergeProg(lv, done)) { writeProg(); return true; } return false; }
+function saveProgress(lv) { reach(lv + 1, [lv]); }
 
 /* ---- 房間：開、入、離開 ---- */
 function seatCount() { return S.mode === 'local' ? S.locals.length : Object.keys((S.M && S.M.seats) || {}).length; }
@@ -3327,7 +3348,7 @@ function loadRun(M) {
   rebuildPlayers(true);
   updMovers(); updCam(0, true);
   if (M.ph !== 'lobby') banner(`第 ${lvCode(M.lv | 0)} 關 · ${def.boss ? '👑 大關' : WORLDS[def.wi].name}`, def.name, '', 2300);
-  if (M.ph === 'play') SFX.start();
+  if (M.ph === 'play') { SFX.start(); if (S.mode === 'online' || S.mode === 'local') reach(M.lv | 0); }
   updateHud(true);
 }
 function rebuildPlayers(reset) {
@@ -3351,7 +3372,7 @@ function rebuildPlayers(reset) {
   S.seatKey = PLAYERS.map((p) => p.slot + ':' + (p.peer || p.src)).join(',');
   resolveLooks();
 }
-function newMeta(ph, lv) { return { ph, lv: lv | 0, n: Math.max(1, seatCount()), ls: Date.now(), run: ((S.M && S.M.run) | 0) + 1, seats: (S.M && S.M.seats) || {} }; }
+function newMeta(ph, lv) { return { ph, lv: lv | 0, n: Math.max(1, seatCount()), ls: Date.now(), run: ((S.M && S.M.run) | 0) + 1, seats: (S.M && S.M.seats) || {}, pg: PROG.lv }; }
 function hostStart(lv) {
   if (!S.isHost) return;
   if (S.mode === 'local' && !S.locals.length) { toast('撳跳掣加入先'); return; }
@@ -3399,6 +3420,7 @@ function onPhase(ph) {
 function onHostMeta(m) {
   if (!m || typeof m !== 'object' || typeof m.run !== 'number') return;
   const prev = S.M; S.M = m;
+  if (m.pg) reach(m.pg | 0); // 房主玩到邊關，同房嘅人都開到嗰度
   if (m.run !== S.run) { loadRun(m); return; }
   const key = JSON.stringify(m.seats || {});
   if (!prev || key !== JSON.stringify(prev.seats || {})) { rebuildPlayers(false); updateHud(true); }
@@ -3541,6 +3563,7 @@ async function createRoom(resume) {
     let M;
     if (resume && resume.M && typeof resume.M.run === 'number') M = Object.assign({}, resume.M, { run: resume.M.run + 1, ls: Date.now(), ph: resume.M.ph === 'lobby' ? 'lobby' : 'play' });
     else M = { ph: 'lobby', lv: S.lvSel | 0, n: 1, ls: Date.now(), run: 1, seats: {} };
+    M.pg = PROG.lv; S.lvSel = M.ph === 'lobby' ? curLv() : M.lv | 0;
     M.seats = Object.assign({}, M.seats, { [MY_PEER]: (M.seats && M.seats[MY_PEER] != null) ? M.seats[MY_PEER] : 0 });
     const used = new Set(); for (const [p, s] of Object.entries(M.seats)) { if (used.has(s)) delete M.seats[p]; else used.add(s); }
     S.code = code;
@@ -3550,7 +3573,7 @@ async function createRoom(resume) {
 }
 async function joinRoom(code) {
   if (S.busy) return; S.busy = true;
-  toast('連緊伺服器…', 7000);
+  toast('連緊伺服器…', 7000); const pg0 = PROG.lv;
   try {
     const hub = getHub(brokerOf(code));
     if (!(await waitConn(hub, 6000))) { toast('連唔到伺服器，遲啲再試'); dropHub(); return; }
@@ -3561,12 +3584,13 @@ async function joinRoom(code) {
     $('#sm-toast').classList.remove('sm-on');
     const pr = S.peers.get(S.hostPeer);
     if (pr && pr.v && pr.v !== VER) toast('房主同你嘅版本唔同，有問題就重新開過', 4000);
+    else if (PROG.lv > pg0) toast(`🔓 跟房主開到 ${lvCode(curLv())}`, 3000);
     saveSess(); SFX.join();
   } finally { S.busy = false; }
 }
 function startLocal() {
   resetSession();
-  S.mode = 'local'; S.isHost = true; S.locals = [];
+  S.mode = 'local'; S.isHost = true; S.locals = []; S.lvSel = curLv();
   S.M = { ph: 'lobby', lv: S.lvSel | 0, n: 1, ls: Date.now(), run: 1, seats: {} };
   if (IS_TOUCH) addLocal('touch');
   show('sm-hud'); loadRun(S.M); wakeLock(true);
@@ -3760,17 +3784,27 @@ function openPick(wi) {
   let h = `<button class="sm-x" data-act="close">✕</button>`;
   if (wi < 0) {
     h += `<h3>揀世界</h3><div class="sm-lvgrid sm-wg">` + WORLDS.map((w, i) => {
-      const lock = i * 5 > prog, done = clamp(prog - i * 5, 0, 5), cls = (i === cur.wi ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
-      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'w-' + i}"><b>${lock ? '🔒' : w.icon}</b><span><em>${i + 1}.</em> ${esc(w.name)}</span><span class="sm-star">${'★'.repeat(done)}${'☆'.repeat(5 - done)}</span></button>`;
+      const lock = i * 5 > prog, done = [0, 1, 2, 3, 4].filter((k) => PROG.done.has(i * 5 + k)).length, cls = (i === cur.wi ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
+      return `<button class="sm-lv${cls}" data-act="w-${i}"><b>${lock ? '🔒' : w.icon}</b><span><em>${i + 1}.</em> ${esc(w.name)}</span><span class="sm-star">${'★'.repeat(done)}${'☆'.repeat(5 - done)}</span></button>`;
     }).join('') + `</div>`;
   } else {
     const w = WORLDS[wi];
     h += `<button class="sm-back" data-act="w--1">◀ 世界</button><h3>${w.icon} ${esc(w.name)}</h3><div class="sm-lvgrid sm-g5">` + LEVELS.map((d, i) => [d, i]).filter(([d]) => d.wi === wi).map(([d, i]) => {
       const lock = i > prog, cls = (i === (S.lvSel | 0) ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
-      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'lv-' + i}"><b>${lock ? '🔒' : esc(d.icon)}</b><span class="sm-code">${lvCode(i)}</span><span>${esc(d.name)}</span>${i < prog ? '<span class="sm-star">★</span>' : ''}</button>`;
+      return `<button class="sm-lv${cls}" data-act="${lock ? 'lk-' : 'lv-'}${i}"><b>${lock ? '🔒' : esc(d.icon)}</b><span class="sm-code">${lvCode(i)}</span><span>${esc(d.name)}</span>${PROG.done.has(i) ? '<span class="sm-star">★</span>' : i === curLv() ? '<span class="sm-star">▶ 玩到呢度</span>' : ''}</button>`;
     }).join('') + `</div>`;
   }
   pop(h, wi < 0 ? 'sm-wcard' : '');
+}
+// 鎖住嘅關：換咗機、冇咗記憶都可以直接開（之前嘅關一齊開返）
+function openLocked(i) {
+  const d = LEVELS[i]; if (!d) return;
+  pop(`<button class="sm-back" data-act="w-${d.wi}">◀ ${WORLDS[d.wi].icon}</button><h3>🔒 ${lvCode(i)} ${esc(d.name)}</h3><p class="sm-lkp">之前玩到過？可以直接開返，前面嘅關都會一齊開。</p><div class="sm-row"><button class="sm-pbtn sm-y" data-act="op-${i}">🔓 直接開呢關</button></div>`);
+}
+function openLevel(i) {
+  if (!LEVELS[i]) return;
+  reach(i); S.lvSel = i; if (S.isHost && S.M) S.M = Object.assign({}, S.M, { pg: PROG.lv });
+  closePop(); updateHud(true); toast(`🔓 ${lvCode(i)} 開咗`);
 }
 let _code = '';
 function openJoin(pre) {
@@ -3819,6 +3853,7 @@ function openHow() {
     ['🎨', '有樣嘅掣、有色嘅磚：只有嗰個人用得'], ['🔔', '跳高頂鐘：一齊頂，或者跟住佢示範嘅次序頂'], ['⚖️', '「＝2」：要啱啱好 2 個人，多咗都唔得'], ['🔮', '傳送門：分頭試，搵啱嗰道'],
     ['💡', '掣上面嘅點 ＝ 會轉邊幾盞燈；全部着晒先開門'], ['🌬️', '有人踩掣就有風，吹隊友飛上去'], ['⏺️', '分身機：錄低你 4 秒動作，分身會照做'],
     ['👑', '16 個世界，每個 5 關；第 9 個世界開始要合作解謎，答案每次都唔同'],
+    ['🔓', '玩到邊關會記住，同房嘅人一齊開到；鎖住嘅關撳一下都可以直接開'],
     ['😄', '右上角撳一下出 Sticker，話俾隊友知你心情'], ['🎨', '等候區揀自己嘅顏色同頭頂造型'],
   ];
   pop(`<button class="sm-x" data-act="close">✕</button><h3>玩法</h3><div class="sm-how">` +
@@ -3838,6 +3873,7 @@ function act(a, el) {
   if (a.startsWith('lw-')) { _lookP = S.locals.find((p) => p.slot === +a.slice(3)) || _lookP; refreshLook(); return; }
   if (a.startsWith('lc-')) { setLook(_lookP, +a.slice(3), null); return; }
   if (a.startsWith('la-')) { setLook(_lookP, null, +a.slice(3)); return; }
+  if (a === 'create' || a === 'join' || a === 'local') keepSave();
   if (a === 'create') { needName(() => { closePop(); createRoom(); }); return; }
   if (a === 'join') { needName(() => openJoin()); return; }
   if (a === 'local') { startLocal(); return; }
@@ -3858,7 +3894,8 @@ function act(a, el) {
   if (a === 'restart') { closePop(); hostStart(S.M.lv | 0); return; }
   if (a === 'tolobby') { closePop(); hostToLobby(); return; }
   if (a === 'pick') { openPick(); return; }
-  if (a === 'locked') { toast('過咗之前嗰關先開'); return; }
+  if (a.startsWith('lk-')) { openLocked(+a.slice(3)); return; }
+  if (a.startsWith('op-')) { openLevel(+a.slice(3)); return; }
   if (a.startsWith('lv-')) { S.lvSel = +a.slice(3); closePop(); updateHud(true); return; }
   if (a.startsWith('w-')) { openPick(+a.slice(2)); return; }
   if (a === 'start') { hostStart(S.lvSel | 0); return; }
@@ -4041,7 +4078,7 @@ function frame(ts) {
 /* ---- 開機 ---- */
 function boot() {
   $$('[data-ver]').forEach((el) => { el.textContent = VER; });
-  fixAppH();
+  fixAppH(); loadProg();
   show('sm-home'); startDemo(); demoCam();
   requestAnimationFrame(frame);
   const sess = SS.get('sess', null), r = QS.get('r');
@@ -4050,7 +4087,7 @@ function boot() {
   } else if (r && /^\d{4}$/.test(r)) {
     needName(() => { closePop(); joinRoom(r); });
   } else setTimeout(verCheck, 1500);
-  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH, netState, setLook, showSticker, SFX, rt: () => _rt, q: () => ({ qi: _qi, DPR, per: PACE.per, chunks: CKS.m.size, sprites: SPR.size }) };
+  window.__SM = { S, PROG, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH, netState, setLook, showSticker, SFX, rt: () => _rt, q: () => ({ qi: _qi, DPR, per: PACE.per, chunks: CKS.m.size, sprites: SPR.size }) };
 }
 boot();
 </script>
