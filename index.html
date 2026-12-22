@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-21-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-22-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -47,16 +47,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-big:active,.sm-big.sm-press{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.3)}
 .sm-big .sm-ic{font-size:32px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .sm-foot{position:absolute;right:calc(var(--sar) + 14px);top:calc(var(--sat) + 12px);display:flex;gap:10px}
-.sm-chip{height:44px;min-width:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22);font-weight:800;font-size:17px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sm-chip{height:44px;min-width:44px;padding:0 16px;border-radius:22px;background:rgba(70,64,130,.72);border:2px solid rgba(255,255,255,.22);font-weight:800;font-size:17px}
 .sm-chip:active{transform:scale(.94)}
 .sm-credit{position:absolute;left:calc(var(--sal) + 14px);bottom:calc(var(--sab) + 10px);font-size:12px;color:rgba(255,255,255,.6);font-weight:700;pointer-events:none}
 
 /* ---- 遊戲畫面上面嘅掣 ---- */
-.sm-rbtn{position:absolute;width:48px;height:48px;border-radius:16px;background:rgba(20,18,60,.55);border:2px solid rgba(255,255,255,.25);font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sm-rbtn{position:absolute;width:48px;height:48px;border-radius:16px;background:rgba(20,18,60,.72);border:2px solid rgba(255,255,255,.25);font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .sm-rbtn:active{transform:scale(.92)}
 #sm-mbtn{left:calc(var(--sal) + 12px);top:calc(var(--sat) + 10px)}
 #sm-topc{position:absolute;left:50%;top:calc(var(--sat) + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;pointer-events:none}
-.sm-lvtag{height:44px;padding:0 18px;border-radius:22px;background:rgba(20,18,60,.55);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;white-space:nowrap}
+.sm-lvtag{height:44px;padding:0 18px;border-radius:22px;background:rgba(20,18,60,.72);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;white-space:nowrap}
 .sm-lvtag em{font-style:normal;color:var(--gold)}
 .sm-heads{display:flex;gap:3px}
 .sm-heads i{width:16px;height:14px;border-radius:9px 9px 5px 5px;opacity:.35;transition:opacity .2s,transform .2s;display:block}
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-net{width:12px;height:12px;border-radius:50%;background:#6f6;box-shadow:0 0 8px #6f6}
 .sm-net.sm-slow{background:#fd5;box-shadow:0 0 8px #fd5}
 .sm-net.sm-bad{background:#f66;box-shadow:0 0 8px #f66;animation:sm-blink 1s infinite}
-.sm-tbtn{pointer-events:auto;width:46px;height:46px;border-radius:15px;background:rgba(20,18,60,.55);border:2px solid rgba(255,255,255,.25);font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sm-tbtn{pointer-events:auto;width:46px;height:46px;border-radius:15px;background:rgba(20,18,60,.72);border:2px solid rgba(255,255,255,.25);font-size:24px;display:flex;align-items:center;justify-content:center}
 .sm-tbtn:active{transform:scale(.9)}
 .sm-stkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .sm-stkb{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.16);font-weight:800;font-size:13px}
@@ -96,7 +96,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-plist i{width:14px;height:14px;border-radius:50%;flex:none}
 .sm-plist span{margin-left:auto;font-size:13px;opacity:.85}
 @keyframes sm-blink{50%{opacity:.3}}
-.sm-cnt{font-weight:900;font-size:16px;background:rgba(20,18,60,.55);padding:6px 12px;border-radius:16px}
+.sm-cnt{font-weight:900;font-size:16px;background:rgba(20,18,60,.72);padding:6px 12px;border-radius:16px}
 #sm-lbar{position:absolute;left:50%;bottom:calc(var(--sab) + 18px);transform:translateX(-50%);display:flex;gap:12px;align-items:center}
 .sm-lvpick{height:60px;min-width:150px;padding:0 16px;border-radius:20px;background:rgba(20,18,60,.7);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
 .sm-lvpick .sm-n{width:38px;height:38px;border-radius:12px;background:var(--violet);display:flex;align-items:center;justify-content:center;font-size:20px}
@@ -115,15 +115,29 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* ---- 觸控 ---- */
 #sm-touch{position:absolute;inset:0;pointer-events:none;display:none}
 #sm-touch.sm-on{display:block}
-#sm-tpad{position:absolute;left:calc(var(--sal) + 18px);bottom:calc(var(--sab) + 18px);width:210px;height:104px;border-radius:52px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);pointer-events:auto;touch-action:none;display:flex}
-#sm-tpad i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:38px;opacity:.75;border-radius:50px;transition:background .06s}
+#sm-tpad{position:absolute;left:calc(var(--sal) + 18px);bottom:calc(var(--sab) + 18px);width:210px;height:104px;border-radius:999px;font-size:38px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);pointer-events:auto;touch-action:none;display:flex}
+#sm-tpad i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:inherit;opacity:.75;border-radius:999px;transition:background .06s}
 #sm-tpad i.sm-hold{background:rgba(255,255,255,.22);opacity:1}
 .sm-tb{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900}
 .sm-tb.sm-hold{background:rgba(255,255,255,.3);transform:scale(.94)}
 #sm-tjump{right:calc(var(--sar) + 22px);bottom:calc(var(--sab) + 20px);width:104px;height:104px}
-#sm-tup{right:calc(var(--sar) + 136px);bottom:calc(var(--sab) + 34px);width:76px;height:76px;font-size:30px;display:none;background:rgba(255,214,102,.3);border-color:rgba(255,214,102,.8);animation:sm-pulse 1s infinite}
+#sm-tup{right:calc(var(--sar) + 136px);bottom:calc(var(--sab) + 34px);width:76px;height:76px;font-size:30px;display:none;background:rgba(255,214,102,.3);border-color:rgba(255,214,102,.8)}
+#sm-tup::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:4px solid rgba(255,214,102,.8);animation:sm-pulse 1s infinite;pointer-events:none}
 #sm-tup.sm-show{display:flex}
-@keyframes sm-pulse{50%{box-shadow:0 0 0 10px rgba(255,214,102,0)}0%{box-shadow:0 0 0 0 rgba(255,214,102,.6)}}
+@keyframes sm-pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.28);opacity:0}}
+
+/* ---- 調校觸控掣（拖位、改大細）---- */
+#sm-safe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;padding:var(--sat) var(--sar) var(--sab) var(--sal)}
+#sm-ted{position:absolute;inset:0;display:none;z-index:35;background:rgba(10,8,40,.86) radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 2px) 0 0/32px 32px;touch-action:none}
+#sm-ted.sm-on{display:block}
+.sm-te{position:absolute;border-radius:999px;background:rgba(255,255,255,.14);border:3px dashed rgba(255,255,255,.55);display:flex;align-items:center;justify-content:space-around;font-weight:900;touch-action:none;color:#fff}
+.sm-te.sm-sel{border:3px solid var(--gold);background:rgba(255,209,102,.24)}
+.sm-tedp{position:absolute;left:50%;top:calc(var(--sat) + 10px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(40,35,96,.94);border:2px solid rgba(255,255,255,.22);border-radius:22px;padding:10px 14px;white-space:nowrap}
+.sm-tedp>div{display:flex;align-items:center;gap:8px}
+.sm-tedp b{min-width:64px;text-align:center;font-size:18px;color:var(--gold)}
+.sm-tedp small{font-size:13px;font-weight:700;opacity:.8}
+.sm-tedp .sm-pbtn{height:44px;padding:0 16px;font-size:17px}
+.sm-tedp .sm-sq{width:48px;padding:0;font-size:24px}
 
 /* ---- 橫額同提示 ---- */
 #sm-banner{position:absolute;left:0;right:0;top:34%;height:0;pointer-events:none;z-index:20}
@@ -136,7 +150,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #sm-toast.sm-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* ---- 彈出視窗 ---- */
-#sm-pop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,6,30,.6);z-index:30;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#sm-pop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,6,30,.72);z-index:30}
 #sm-pop.sm-on{display:flex}
 .sm-card{position:relative;width:min(92vw,520px);max-height:calc(var(--app-h) - 40px);overflow:auto;background:linear-gradient(180deg,#2c2766,#1d1a4a);border:2px solid rgba(255,255,255,.2);border-radius:28px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:sm-popin .28s cubic-bezier(.2,1.4,.4,1)}
 @keyframes sm-popin{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
@@ -176,6 +190,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-tog{width:64px;height:36px;border-radius:18px;background:rgba(255,255,255,.2);position:relative;transition:background .2s}
 .sm-tog::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s}
 .sm-tog.sm-onn{background:#4fd1a6}.sm-tog.sm-onn::after{transform:translateX(28px)}
+.sm-vol{display:flex;gap:4px;align-items:flex-end}
+.sm-vol button{width:36px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:flex-end;justify-content:center;padding:5px;font-size:18px}
+.sm-vol button:first-child{align-items:center;padding:0;margin-right:4px}
+.sm-vol i{display:block;width:100%;border-radius:4px;background:rgba(255,255,255,.22)}
+.sm-vol .sm-onn i{background:#4fd1a6}
 .sm-menu2{display:flex;flex-direction:column;gap:10px}
 .sm-menu2 .sm-pbtn{width:100%}
 
@@ -252,6 +271,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </div>
   <div id="sm-banner"></div>
   <div id="sm-pop"></div>
+  <div id="sm-ted"></div>
+  <div id="sm-safe"></div>
   <div id="sm-toast"></div>
   <div id="sm-rot"><div class="sm-phone"></div><b>↻</b></div>
 </div>
@@ -266,7 +287,7 @@ const VER = window.__SM_VER || 'dev';
 const TILE = 32, PW = 26, PH = 28;
 const GRAV = 2000, MAXFALL = 760, SPEED = 165, JUMP_V = 576, SPRING_V = 990;
 const ACC_G = 2000, ACC_A = 1350, DEC_G = 2600, DEC_A = 1000;
-const COYOTE = 0.09, JBUF = 0.13, JCUT = 0.45;
+const COYOTE = 0.12, JBUF = 0.15, JCUT = 0.45;
 const BOX_SPEED = 82, LIFT_SPEED = 78, LIFT_HOLD = 1.2, GATE_SPEED = 2.6;
 const MAX_SEATS = 6, INTERP = 110, STEP = 1 / 60, EPS = 0.01;
 const OFFS = [0, 30, -30, 60, -60, 90];
@@ -311,79 +332,209 @@ const SS = {
 };
 const QS = new URLSearchParams(location.search);
 const IS_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-const OPT = { snd: LS.get('snd', true), hq: LS.get('hq', true), name: LS.get('name', '') };
+const OPT = { vm: LS.get('vm', 3), vs: LS.get('vs', 4), hq: LS.get('hq', true), name: LS.get('name', '') };
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 8);
 function myName() { return cleanName(OPT.name) || '麻糬' + (1 + (hash2(PEER_SEED, 7) * 98 | 0)); }
 const PEER_SEED = Math.random() * 1e6 | 0;
 
 /* ============================================================
- * 2. 聲音：WebAudio 即場合成（第一下撳畫面先開，WEB-01／WEB-24）
+ * 2. 聲音：音效同音樂全部用 WebAudio 自己合成（冇音樂檔）
+ *   iPhone 冇聲嘅三個關口：
+ *   a) 要喺「放手／click」嗰下開聲（觸控嘅 pointerdown 唔算手勢，WEB-01）→ touchend、pointerup、click、鍵盤都試
+ *   b) 側邊靜音掣會熄咗 WebAudio → audioSession 設做 playback（WEB-02）；舊 iOS 冇呢樣就循環播無聲 WAV
+ *   c) 由背景返嚟 AudioContext 會死 → 下一下手勢重新整過（WEB-24／WEB-36）
+ *   音樂：每首 16 小節，入場嗰陣用 OfflineAudioContext 一次過畫好做一段聲再循環，玩緊完全唔使計（唔會拖慢畫面）
  * ============================================================ */
+const VOL = [0, 0.14, 0.32, 0.55, 0.8, 1.1]; // 音量 0–5 格
+// 旋律：一格 ＝ 半拍；1–9、a–e ＝ 音階第幾級，z y x w ＝ 低音 7 6 5 4，. 休止，- 延長；ch ＝ 每小節和弦
+const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], LYD = [0, 2, 4, 6, 7, 9, 11];
+const SONGS = [
+  { k: 60, sc: MAJ, bpm: 104, lead: 'bell', dr: 'soft', ch: '16251645', m: '3.5.6.5.3.1.y.1.2.4.6.4.5--.z.2.3.5.8.6.5.3.1.3.4.6.5.4.2-5-1---' }, // 主頁、等候區
+  { k: 55, sc: MAJ, bpm: 122, lead: 'sq', dr: 'pop', ch: '14156451', m: '5.5365.34.4254--3.3143.12-3-2-x-6.6576.46-5-4-2-z.2.5.4.3-1-1---' }, // 草原
+  { k: 62, sc: DOR, bpm: 112, lead: 'horn', dr: 'march', ch: '17141751', m: '1--15--47--64--.1--15--78-7-6-4-8--75--47--64--25.4.2.4.1---1---' }, // 疊羅漢塔
+  { k: 52, sc: MIN, bpm: 118, lead: 'pluck', dr: 'mech', ch: '11671145', m: '8.8.a.8.c.b.a.8.d.d.8.d.7.6.5.4.8.8.a.c.8.7.5.3.4.6.8.6.5-7-5---' }, // 推箱工場
+  { k: 57, sc: MIN, bpm: 126, lead: 'sq', dr: 'pop', ch: '14736451', m: '1..35..34..68..67..57..53---5---6..86..34..64..25.7.5.4.3-2-1---' }, // 機關閘
+  { k: 54, sc: DOR, bpm: 98, lead: 'bell', dr: 'soft', pad: 1, ch: '14143471', m: '8---c---d-c-b---a---c-a-b---..9.a-b-c-7-8---6---7-5-4-2-8-----..' }, // 升降礦坑
+  { k: 58, sc: LYD, bpm: 134, lead: 'tri', dr: 'pop', ch: '12126225', m: '1358..532469..641358..859.8.6.4.6.8.a.8.9.6.4.2.4.6.8.6.5-.5.5..' }, // 彈彈森林
+  { k: 63, sc: MAJ, bpm: 94, lead: 'flute', dr: 'soft', pad: 1, ch: '13456341', m: '5---8---7-5-3---6---8-6-5------.a---8---7-5-7-8-6-4-6-5-5---1---' }, // 浮雲天空
+  { k: 60, sc: MAJ, bpm: 138, lead: 'sq', dr: 'drive', pad: 1, ch: '64156455', m: '6.6.8.6.4.4.6.8.5.5.3.5.9.8.7.5.a.a.8.6.8.6.4.6.7.8.9.7.5---z-2-' }, // 大合作城
+];
 const SFX = (() => {
-  let ac = null, master = null, bad = false;
-  function ensure() {
-    if (!OPT.snd) return null;
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ac = null, sBus = null, mBus = null, bad = false, nbuf = null, pend = null, wav = null;
+  const last = {}; // 同一種聲最密幾耐響一次（用 performance.now，WEB-36）
+  const on = () => OPT.vs > 0 || OPT.vm > 0, run = () => !!ac && ac.state === 'running';
+  function session(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) { /* 略過 */ } }
+  function shut() {
+    const o = ac; ac = null; cur = null; if (o) { o.onstatechange = null; try { o.close(); } catch (e) { /* 略過 */ } }
+    if (wav) { wav.pause(); wav = null; }
+  }
+  function build() {
+    shut(); bad = false; nbuf = null;
+    const me = ac = new (window.AudioContext || window.webkitAudioContext)();
+    const cp = me.createDynamicsCompressor(); cp.threshold.value = -12; cp.ratio.value = 6; cp.attack.value = 0.003; cp.release.value = 0.15; cp.connect(me.destination);
+    sBus = me.createGain(); sBus.gain.value = VOL[OPT.vs]; sBus.connect(cp);
+    mBus = me.createGain(); mBus.gain.value = VOL[OPT.vm]; mBus.connect(cp);
+    me.onstatechange = () => { if (me !== ac) return; if (run()) awake(); else if (!document.hidden) bad = true; };
+  }
+  function awake() { playMusic(); if (pend) { const [f, t] = pend; pend = null; if (performance.now() - t < 700) f(); } }
+  function silentWav() { // 舊 iOS：播住一段無聲檔，靜音掣先唔會熄埋遊戲聲
+    if (!IOS || navigator.audioSession || wav) return;
+    const n = 4000, u = new Uint8Array(44 + n), d = new DataView(u.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) u[o + i] = t.charCodeAt(i); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true); u.fill(128, 44);
+    wav = new Audio('data:audio/wav;base64,' + btoa(String.fromCharCode(...u))); wav.loop = true; wav.setAttribute('playsinline', ''); wav.play().catch(() => { wav = null; });
+  }
+  // 每下手勢都叫；聲已經開咗就即刻返
+  function unlock(e) {
+    if (!on()) return;
+    const hard = !e || e.type !== 'pointerdown' || e.pointerType === 'mouse'; // 觸控嘅 pointerdown 唔算手勢，唔好喺嗰陣重整
+    if (hard) silentWav();
+    if (run() && !bad) return;
     try {
-      if (!ac || bad || ac.state === 'closed') {
-        if (ac) { try { ac.close(); } catch (e) { /* 略過 */ } }
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        master = ac.createGain(); master.gain.value = 0.45; master.connect(ac.destination); bad = false;
-      }
-      if (ac.state === 'suspended') ac.resume();
-    } catch (e) { return null; }
-    return ac;
+      session('playback');
+      if (!ac || ac.state === 'closed' || (bad && hard)) build();
+      if (!hard) return;
+      silentWav(); // build() 會閂咗舊嗰段
+      const me = ac; if (!run()) { const r = me.resume(); if (r && r.catch) r.catch(() => { /* 等下一下手勢 */ }); }
+      setTimeout(() => { if (me === ac && !run() && !document.hidden) bad = true; }, 600);
+    } catch (x) { ac = null; }
   }
   function tone(f0, f1, dur, type, vol, delay) {
-    const a = ac && ac.state === 'running' ? ac : null; if (!a || !OPT.snd) return;
-    const t = a.currentTime + (delay || 0);
-    const o = a.createOscillator(), g = a.createGain();
+    const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
     o.type = type || 'square'; o.frequency.setValueAtTime(f0, t);
     if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol || 0.1, t + 0.008);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime((vol || 0.1) * 3.4, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
+    o.connect(g); g.connect(sBus); o.start(t); o.stop(t + dur + 0.03);
   }
   function noise(dur, vol, freq, delay) {
-    const a = ac && ac.state === 'running' ? ac : null; if (!a || !OPT.snd) return;
-    const t = a.currentTime + (delay || 0), n = Math.floor(a.sampleRate * dur);
-    const buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-    const s = a.createBufferSource(); s.buffer = buf;
-    const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 900; f.Q.value = 0.8;
-    const g = a.createGain(); g.gain.value = vol || 0.2;
-    s.connect(f); f.connect(g); g.connect(master); s.start(t);
+    if (!nbuf) { nbuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const t = ac.currentTime + (delay || 0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = nbuf; f.type = 'bandpass'; f.frequency.value = freq || 900; f.Q.value = 0.8;
+    g.gain.setValueAtTime((vol || 0.2) * 5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(sBus); s.start(t, Math.random() * 0.4, dur + 0.02);
   }
-  const notes = (arr, type, vol, gap) => arr.forEach((f, i) => tone(f, 0, 0.16, type || 'triangle', vol || 0.12, i * (gap || 0.08)));
-  return {
-    unlock: ensure,
-    markBad() { bad = true; },
-    jump() { tone(330, 660, 0.11, 'square', 0.05); },
-    land() { noise(0.06, 0.12, 500); },
-    spring() { tone(220, 880, 0.22, 'sine', 0.13); tone(440, 1320, 0.18, 'triangle', 0.05, 0.03); },
-    key() { notes([784, 988, 1175, 1568], 'triangle', 0.12, 0.06); },
-    unlockDoor() { notes([523, 659, 784, 1047], 'square', 0.06, 0.07); noise(0.15, 0.1, 2500, 0.05); },
-    enter() { tone(523, 1047, 0.18, 'triangle', 0.1); },
+  const notes = (arr, type, vol, gap) => arr.forEach((f, i) => tone(f, 0, 0.18, type || 'triangle', vol || 0.12, i * (gap || 0.08)));
+
+  /* ---- 音樂 ---- */
+  let cur = null, want = 0, rate = 1; const cache = new Map();
+  const deg = (S, d) => S.k + 12 * Math.floor((d - 1) / 7) + S.sc[((d - 1) % 7 + 7) % 7], hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const chD = (c) => (c >= '1' && c <= '9' ? +c : c >= 'a' && c <= 'e' ? c.charCodeAt(0) - 87 : c >= 'w' && c <= 'z' ? c.charCodeAt(0) - 122 : null);
+  function renderSong(S) {
+    const st = 30 / S.bpm, len = st * 128, SR = 32000, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    let oc; try { oc = new OC(1, Math.ceil((len + 1.2) * SR), SR); } catch (e) { oc = new OC(1, Math.ceil((len + 1.2) * 44100), 44100); }
+    const nb = oc.createBuffer(1, 8000, oc.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < 8000; i++) nd[i] = Math.random() * 2 - 1;
+    const v = (type, f, t, d, vol, o) => { // 一粒音
+      o = o || {}; const os = oc.createOscillator(), g = oc.createGain(); os.type = type; os.frequency.setValueAtTime(f, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + d);
+      const at = o.at || 0.008; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + at);
+      if (o.sus) { g.gain.setValueAtTime(vol, t + Math.max(at, d * 0.7)); g.gain.linearRampToValueAtTime(0.0001, t + d); } else g.gain.exponentialRampToValueAtTime(0.0004, t + d);
+      if (o.lp) { const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(o.lp, t); if (o.lp2) lp.frequency.exponentialRampToValueAtTime(o.lp2, t + d); os.connect(lp); lp.connect(g); } else os.connect(g);
+      g.connect(oc.destination); os.start(t); os.stop(t + d + 0.02);
+    };
+    const nz = (t, d, vol, f, q) => { const n = oc.createBufferSource(), b = oc.createBiquadFilter(), g = oc.createGain(); n.buffer = nb; b.type = q ? 'bandpass' : 'highpass'; b.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0004, t + d); n.connect(b); b.connect(g); g.connect(oc.destination); n.start(t); n.stop(t + d + 0.01); };
+    const LEAD = {
+      sq: (f, t, d) => v('square', f, t, d * 0.95, 0.1, { lp: 2600, lp2: 900 }), tri: (f, t, d) => v('triangle', f, t, d, 0.24),
+      bell: (f, t, d) => { v('sine', f, t, d + 0.5, 0.2); v('sine', f * 3, t, 0.18, 0.05); }, horn: (f, t, d) => v('sawtooth', f, t, d, 0.11, { at: 0.03, sus: 1, lp: 1500 }),
+      pluck: (f, t, d) => v('sawtooth', f, t, Math.min(d, 0.35), 0.14, { lp: 3200, lp2: 500 }), flute: (f, t, d) => { v('sine', f, t, d, 0.2, { at: 0.05, sus: 1 }); v('triangle', f * 2, t, d, 0.03, { at: 0.06, sus: 1 }); },
+    }[S.lead];
+    const hi = S.k > 58 ? 12 : 12 + (S.k < 55 ? 12 : 0);
+    for (let i = 0; i < 128; i++) {
+      const t = i * st, k = i % 64, pass = i >> 6, bar = k >> 3, b8 = i % 8, c = S.m[k], root = +S.ch[bar];
+      // 主旋律：第二遍高八度、輕手啲，中間有幾小節淨伴奏
+      if (c !== '.' && c !== '-') { let l = 1; while (S.m[k + l] === '-' && (k + l) % 64) l++; const f = hz(deg(S, chD(c)) + hi - (S.lead === 'horn' || S.lead === 'pluck' ? 12 : 0)); if (!pass) LEAD(f, t, l * st); else if (bar < 4) v('triangle', f * (f < 700 ? 2 : 1), t, l * st + 0.1, 0.13); else LEAD(f, t, l * st); }
+      const tri = [root, root + 2, root + 4, root + 7]; // 和弦
+      if (S.pad && b8 === 0) for (const d of tri.slice(0, 3)) v('sawtooth', hz(deg(S, d)), t, st * 8.2, 0.026, { at: 0.35, sus: 1, lp: 750 });
+      const ar = tri[[0, 2, 1, 2, 3, 2, 1, 2][b8]]; if (S.dr !== 'soft' || b8 % 2 === 0) v('triangle', hz(deg(S, ar) + (S.k < 55 ? 12 : 0)), t, st * 0.9, 0.06);
+      const bs = { soft: '1...1...', pop: '1..1.1..', march: '1...3...', mech: '1.1.1.1.', drive: '11111111' }[S.dr][b8]; if (bs !== '.') v('triangle', hz(deg(S, root + (bs === '3' ? 4 : 0)) - (S.k > 58 ? 24 : 12)), t, st * (S.dr === 'drive' ? 0.8 : 1.7), 0.24);
+      if (S.dr === 'soft') { if (pass && b8 % 2) nz(t, 0.03, 0.025, 7000); if (b8 === 0) v('sine', 110, t, 0.14, 0.2, { to: 48 }); } else {
+        if (b8 === 0 || b8 === 4 || (S.dr === 'pop' && b8 === 3 && bar % 2)) v('sine', 150, t, 0.16, 0.36, { to: 45 });
+        if (S.dr === 'drive' && (b8 === 2 || b8 === 6)) v('sine', 150, t, 0.13, 0.26, { to: 45 });
+        if (b8 === 2 || b8 === 6) { nz(t, 0.11, S.dr === 'march' ? 0.13 : 0.16, 1900, 1); if (S.dr === 'mech') v('square', 880, t, 0.03, 0.05); }
+        if (S.dr === 'march' && b8 === 7) nz(t, 0.06, 0.07, 1900, 1);
+        if (b8 % 2 || S.dr === 'drive') nz(t, 0.035, 0.045, 7500);
+      }
+    }
+    return new Promise((res) => { oc.oncomplete = (e) => res(e.renderedBuffer); const p = oc.startRendering(); if (p && p.then) p.then(res); }).then((buf) => {
+      const d = buf.getChannelData(0), n = Math.round(len * buf.sampleRate); let sq = 0, pk = 0;
+      for (let i = n; i < d.length; i++) d[i - n] += d[i]; // 尾音接返落開頭，循環冇縫
+      for (let i = 0; i < n; i++) { const a = Math.abs(d[i]); sq += a * a; if (a > pk) pk = a; }
+      const g = Math.min(0.13 / Math.sqrt(sq / n), 0.95 / pk); for (let i = 0; i < n; i++) d[i] *= g;
+      return { buf, len: n / buf.sampleRate };
+    });
+  }
+  function playMusic() {
+    if (!run() || OPT.vm <= 0 || want == null) return;
+    if (cur && cur.id === want && cur.rate === rate) return;
+    const id = want; let c = cache.get(id);
+    if (!c) { c = { p: null, r: null }; cache.set(id, c); if (cache.size > 3) for (const k of cache.keys()) if (k !== id && !(cur && cur.id === k)) { cache.delete(k); break; } c.p = renderSong(SONGS[id]).then((r) => { c.r = r; playMusic(); }).catch(() => cache.delete(id)); return; }
+    if (!c.r) return;
+    const t = ac.currentTime; stopCur(0.5);
+    const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = c.r.buf; src.loop = true; src.loopStart = 0; src.loopEnd = c.r.len; src.playbackRate.value = rate;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.5); src.connect(g); g.connect(mBus); src.start(t); cur = { id, rate, src, g };
+  }
+  function stopCur(f) { if (!cur || !ac) { cur = null; return; } const t = ac.currentTime, { src, g } = cur; cur = null; try { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0.0001, t + f); src.stop(t + f + 0.05); } catch (e) { /* 略過 */ } }
+
+  const F = {
+    jump(v) { const k = v || 1; tone(330, 680, 0.13, 'square', 0.045 * k); tone(660, 1100, 0.09, 'sine', 0.05 * k, 0.015); },
+    land(v) { const k = v || 1; noise(0.08, 0.1 * k, 480); tone(150, 80, 0.08, 'sine', 0.08 * k); },
+    head() { tone(520, 760, 0.07, 'sine', 0.09); tone(760, 560, 0.09, 'sine', 0.07, 0.06); }, // 企上隊友個頭
+    step() { noise(0.035, 0.022, 1300); },
+    spring() { tone(220, 880, 0.24, 'sine', 0.13); tone(440, 1320, 0.2, 'triangle', 0.06, 0.03); },
+    key() { notes([784, 988, 1175, 1568], 'triangle', 0.11, 0.06); },
+    unlockDoor() { notes([523, 659, 784, 1047], 'square', 0.05, 0.07); noise(0.15, 0.08, 2500, 0.05); },
+    enter() { tone(523, 1047, 0.18, 'triangle', 0.1); tone(784, 1568, 0.18, 'sine', 0.05, 0.05); },
     exit() { tone(800, 400, 0.14, 'triangle', 0.08); },
-    die() { tone(500, 90, 0.35, 'sawtooth', 0.07); noise(0.2, 0.12, 400); },
+    die() { tone(500, 90, 0.35, 'sawtooth', 0.06); noise(0.2, 0.1, 400); },
     pop() { tone(300, 900, 0.1, 'sine', 0.1); },
-    plate() { tone(660, 0, 0.08, 'square', 0.05); },
-    gate() { tone(180, 260, 0.25, 'sawtooth', 0.04); },
-    push() { noise(0.08, 0.05, 300); },
-    cp() { notes([660, 880], 'triangle', 0.1, 0.09); },
-    clear() { notes([523, 659, 784, 1047, 784, 1047, 1319], 'triangle', 0.13, 0.1); notes([262, 330, 392, 523], 'sine', 0.08, 0.2); },
-    tap() { tone(900, 0, 0.05, 'sine', 0.06); },
+    plate() { tone(660, 0, 0.09, 'square', 0.045); tone(990, 0, 0.12, 'triangle', 0.07, 0.05); },
+    unplate() { tone(495, 0, 0.09, 'square', 0.035); },
+    gate() { tone(160, 280, 0.3, 'sawtooth', 0.045); noise(0.25, 0.05, 700); },
+    shut() { tone(220, 120, 0.22, 'sawtooth', 0.045); noise(0.12, 0.08, 350, 0.18); },
+    push() { noise(0.1, 0.05, 260); },
+    thud(v) { noise(0.16, 0.16 * (v || 1), 180); tone(110, 50, 0.18, 'sine', 0.16 * (v || 1)); },
+    lift() { tone(196, 294, 0.3, 'triangle', 0.08); },
+    start() { notes([392, 523, 659, 784], 'square', 0.045, 0.09); },
+    cp() { notes([660, 880, 1100], 'triangle', 0.1, 0.08); },
+    clear() { duck(3); notes([523, 659, 784, 1047, 784, 1047, 1319], 'triangle', 0.12, 0.1); notes([262, 330, 392, 523], 'sine', 0.09, 0.2); noise(0.5, 0.04, 5000, 0.6); },
+    tap() { tone(900, 1200, 0.06, 'sine', 0.07); },
+    join() { notes([440, 660], 'sine', 0.1, 0.07); },
+    leave() { notes([523, 392], 'sine', 0.09, 0.09); },
     emo(i) {
       if (i === 0) notes([660, 880], 'triangle', 0.1, 0.08);
       else if (i === 1) notes([784, 988, 1319], 'sine', 0.1, 0.07);
-      else if (i === 2) notes([880, 660, 880, 660], 'square', 0.04, 0.05);
+      else if (i === 2) notes([880, 660, 880, 660], 'square', 0.035, 0.05);
       else if (i === 3) tone(620, 300, 0.45, 'sine', 0.1);
       else if (i === 4) { tone(220, 140, 0.25, 'sawtooth', 0.06); noise(0.15, 0.08, 300); }
       else if (i === 5) tone(380, 1100, 0.28, 'sine', 0.1);
       else if (i === 6) { tone(520, 720, 0.12, 'triangle', 0.09); tone(720, 560, 0.14, 'triangle', 0.08, 0.13); }
       else notes([523, 659, 784, 1047], 'triangle', 0.1, 0.06);
     },
-    join() { notes([440, 660], 'sine', 0.1, 0.07); },
   };
+  function duck(sec) { if (!run()) return; const t = ac.currentTime, v = VOL[OPT.vm], g = mBus.gain; g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.linearRampToValueAtTime(v * 0.25, t + 0.12); g.setValueAtTime(v * 0.25, t + sec - 0.6); g.linearRampToValueAtTime(v, t + sec); }
+  const api = {
+    unlock,
+    markBad() { if (IOS) bad = true; },
+    sleep() { if (ac && run()) ac.suspend().catch(() => { /* 略過 */ }); if (wav) { wav.pause(); wav = null; } }, // 去咗背景：停音樂
+    wake() { if (ac && !run() && !IOS) ac.resume().catch(() => { bad = true; }); },
+    prep(id) { if (run() && OPT.vm > 0 && cur && !cache.has(id) && ![...cache.values()].some((c) => !c.r)) { const c = { p: null, r: null }; cache.set(id, c); if (cache.size > 3) for (const k of cache.keys()) if (k !== id && k !== cur.id) { cache.delete(k); break; } renderSong(SONGS[id]).then((r) => { c.r = r; playMusic(); }).catch(() => cache.delete(id)); } },
+    song(id, r) { if (want === id && rate === r) return; want = id; rate = r; playMusic(); },
+    // 改音量即刻有效；兩樣都關就成個閂咗佢（WEB-37）
+    vol() {
+      if (!on()) { shut(); session('auto'); return; }
+      unlock(); if (!ac) return; const t = ac.currentTime; sBus.gain.setTargetAtTime(VOL[OPT.vs], t, 0.02); mBus.gain.cancelScheduledValues(t); mBus.gain.setTargetAtTime(VOL[OPT.vm], t, 0.05);
+      if (OPT.vm <= 0) stopCur(0.2); else playMusic();
+    },
+    info: () => ({ st: ac ? ac.state : 'none', bad, want, rate, playing: cur ? cur.id : null, cached: [...cache.keys()] }),
+    render: renderSong, ctx: () => ({ ac, sBus, mBus }),
+  };
+  const GAP = { step: 110, land: 60, push: 160, thud: 80 };
+  for (const [k, f] of Object.entries(F)) api[k] = (v) => {
+    if (OPT.vs <= 0) return;
+    const n = performance.now(); if (n - (last[k] || -1e9) < (GAP[k] || 35)) return; last[k] = n;
+    if (run()) { try { f(v); } catch (e) { /* 略過 */ } } else if (ac) pend = [() => f(v), n]; // 第一下撳：等聲開咗即刻補返
+  };
+  for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, unlock, { capture: true, passive: true });
+  return api;
 })();
 
 /* ============================================================
@@ -556,17 +707,29 @@ function waitConn(hub, ms) {
   });
 }
 
+// 開房：幾個伺服器一齊連，最快連到嗰個（＝離你最近）就用佢；房號會話俾隊友知用邊個
+function raceBroker(ms) {
+  if (_hub && _hub.connected()) return Promise.resolve(Math.max(0, BROKERS.findIndex((b) => b.url === _hub.url)));
+  dropHub(); if (BROKERS.length < 2) return Promise.resolve(0);
+  return new Promise((res) => {
+    const hs = BROKERS.map((b) => createHub(b.url, MQ_PREFIX, MY_PEER)); let done = false;
+    const end = (i) => { if (done) return; done = true; clearTimeout(t); hs.forEach((h, j) => { if (j === i) _hub = h; else h.close(); }); res(Math.max(0, i)); };
+    const t = setTimeout(() => end(-1), ms);
+    hs.forEach((h, i) => { if (h.connected()) end(i); else h.onConnection((c) => { if (c) end(i); }); });
+  });
+}
+
 /* ---- 3b. 點對點直連（WebRTC DataChannel）----
  * 同房每兩個人開一條直連（最多 6 人 ＝ 15 條），id 細嘅嗰個發 offer；握手經 MQTT 私信，
  * 一次過送晒 ICE（唔逐粒送，私信會甩）。通道唔排隊、唔重送（舊位置冇用），
- * 連到就每格（最多每秒 60 次）送位置；連唔到（例如公司網絡）就照用 MQTT 轉送。
+ * 連到就每秒送 30–60 次；兩個隊友之間連唔到就請房主轉送，連房主都唔得就用 MQTT。
  * 網址加 ?p2p=0 ＝ 唔用直連（測試轉送用）。 */
 const P2P_ON = typeof RTCPeerConnection === 'function' && QS.get('p2p') !== '0';
 const ICE_SRV = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 function createMesh(hub, onMsg) {
   const L = new Map(); // peer → { pc, dc, id, t0, tries, nextT, open, rtt, pingT }
   let alive = true;
-  const conn = (peer) => { let c = L.get(peer); if (!c) { c = { pc: null, dc: null, id: '', t0: 0, tries: 0, nextT: 0, open: false, rtt: 0, pingT: 0 }; L.set(peer, c); } return c; };
+  const conn = (peer) => { let c = L.get(peer); if (!c) { c = { pc: null, dc: null, id: '', t0: 0, tries: 0, nextT: 0, open: false, rs: [], pingT: 0 }; L.set(peer, c); } return c; };
   const waitIce = (pc) => new Promise((res) => {
     if (pc.iceGatheringState === 'complete') { res(); return; }
     const t = setTimeout(res, 1500);
@@ -584,17 +747,25 @@ function createMesh(hub, onMsg) {
   }
   function wire(peer, c, dc) {
     c.dc = dc;
-    dc.onopen = () => { if (c.dc === dc) { c.open = true; c.tries = 0; c.pingT = 0; } };
+    dc.onopen = () => { if (c.dc === dc) { c.open = true; c.tries = 0; c.pingT = 0; c.rs = []; } };
     dc.onclose = () => { if (c.dc === dc) { c.open = false; c.nextT = Date.now() + 1500; } };
     dc.onmessage = (ev) => {
       if (c.dc !== dc || typeof ev.data !== 'string') return;
       let o; try { o = JSON.parse(ev.data); } catch (e) { return; }
       if (!o || typeof o !== 'object') return;
       if (o.pi) { send(peer, '{"po":' + (+o.pi) + '}'); return; }
-      if (o.po) { const r = Date.now() - o.po; if (r >= 0 && r < 5000) c.rtt = c.rtt ? c.rtt * 0.7 + r * 0.3 : r; return; }
-      if (o.p && typeof o.p === 'object') onMsg(peer, o.p, +o.t || Date.now(), 'd');
+      if (o.po) { const r = performance.now() - o.po; if (r >= 0 && r < 5000) { c.rs.push(r); if (c.rs.length > 6) c.rs.shift(); } return; }
+      if (!o.p || typeof o.p !== 'object') return;
+      if (o.to) { if (S.isHost && o.to !== MY_PEER) send(String(o.to), JSON.stringify({ fr: peer, ow: half(peer), p: o.p, t: o.t })); return; } // 房主幫連唔到對方嘅隊友轉送
+      if (o.fr) {
+        const q = S.peers.get(o.fr); if (S.isHost || peer !== S.hostPeer || !q || o.p.k !== 'p') return;
+        q.viaT = Date.now(); q.viaOw = clamp(+o.ow || 0, 0, 500); onMsg(o.fr, o.p, +o.t || Date.now(), 'r'); return;
+      }
+      onMsg(peer, o.p, +o.t || Date.now(), 'd');
     };
   }
+  // 單程幾耐（毫秒）：攞最近 6 次來回最快嗰次嘅一半（最快嗰次先冇排隊）；未量到 ＝ 0
+  const half = (peer) => { const c = L.get(peer); return c && c.open && c.rs.length ? Math.max(0.5, Math.min(...c.rs) / 2) : 0; };
   function newPc(c) {
     kill(c);
     const pc = new RTCPeerConnection({ iceServers: ICE_SRV });
@@ -634,7 +805,7 @@ function createMesh(hub, onMsg) {
       const now = Date.now();
       for (const peer of peers) {
         const c = conn(peer);
-        if (c.open) { if (now - c.pingT > 2000) { c.pingT = now; send(peer, '{"pi":' + now + '}'); } continue; }
+        if (c.open) { if (now - c.pingT > (c.rs.length < 4 ? 200 : 1000)) { c.pingT = now; send(peer, '{"pi":' + performance.now().toFixed(1) + '}'); } continue; }
         if (MY_PEER < peer && now >= c.nextT && (!c.pc || now - c.t0 > 5000)) {
           c.nextT = now + (c.tries < 3 ? 5000 : 30000);
           offer(peer, c);
@@ -644,7 +815,7 @@ function createMesh(hub, onMsg) {
     },
     send, onDm,
     isOpen: (peer) => { const c = L.get(peer); return !!(c && c.open && c.dc && c.dc.readyState === 'open'); },
-    rtt: (peer) => { const c = L.get(peer); return c && c.open && c.rtt ? Math.max(1, Math.round(c.rtt)) : -1; },
+    half,
     close() { alive = false; for (const c of L.values()) kill(c); L.clear(); },
   };
 }
@@ -873,13 +1044,20 @@ function parseLevel(def, n) {
     else if (ch >= '2' && ch <= '6') { if (n >= +ch) L.grid[i] = 2; }
     else if (ch === 'x') { if (n < 2) L.grid[i] = 4; }
     else if (ch === '-') L.grid[i] = 3;
-    else if (ch === '^') L.hz.push({ x: c * TILE + 3, y: r * TILE + 17, w: TILE - 6, h: 15, up: 1 });
-    else if (ch === 'v') L.hz.push({ x: c * TILE + 3, y: r * TILE, w: TILE - 6, h: 15, up: 0 });
+    else if (ch === '^' || ch === 'v') { // 連住嘅刺當一排
+      const up = ch === '^' ? 1 : 0, z = L.hz[L.hz.length - 1];
+      if (z && z.r === r && z.c1 === c - 1 && z.up === up) z.c1 = c; else L.hz.push({ r, c0: c, c1: c, x: 0, y: r * TILE + (up ? 17 : 0), w: 0, h: 15, up });
+    }
     else if (ch === 'J') L.springs.push({ k: 's', x: c * TILE + 2, y: (r + 1) * TILE - 18, w: TILE - 4, h: 18, t: 0 });
     else if (ch !== '.') pend.push([ch, c, r]);
   }
   if (def._objs) for (const o of def._objs) pend.push(o);
   const solidAt = (c, r) => { if (c < 0 || c >= W || r >= H) return true; if (r < 0) return false; const t = L.grid[r * W + c]; return t > 0; };
+  // 刺嘅兩頭：貼牆（窿底）就去到盡，開揚嘅一邊縮入，唔使跳到盡都過到（助跑起跳位要有大約 0.25 秒闊）
+  for (const h of L.hz) {
+    const cut = h.c0 === h.c1 ? 6 : 18, a = solidAt(h.c0 - 1, h.r) ? 2 : cut, b = solidAt(h.c1 + 1, h.r) ? 2 : cut;
+    h.x = h.c0 * TILE + a; h.w = (h.c1 + 1) * TILE - b - h.x;
+  }
   const settle = (c, r) => { let rr = r; while (rr + 1 < H && !solidAt(c, rr + 1)) rr++; return (rr + 1) * TILE; };
   for (const [ch, c, r] of pend) {
     if (ch === 'S') { L.spawn = { x: c * TILE + 16, y: settle(c, r) }; continue; }
@@ -1032,10 +1210,11 @@ function depen(p) {
  * 6. 房主世界：踩掣、閘、升降台、箱、鎖匙、旗、過關
  *    （房主部機計，送俾其他人；浮台按時間計，每部機自己計）
  * ============================================================ */
+let SIMT = Date.now(); // 物理行到嘅時間（毫秒；每步啱啱好多 1/60 秒，唔會似 Date.now() 咁跳）
 function levelTime() {
   if (!LV) return 0;
-  const off = S.isHost ? 0 : hostOff();
-  return Math.max(0, (Date.now() + off - LV.ls) / 1000);
+  const off = S.isHost ? 0 : hostOff() + Math.max(0, -hostIp()); // 直連：浮台都畫喺房主而家嗰個位
+  return Math.max(0, (SIMT + off - LV.ls) / 1000);
 }
 // 浮台位置（0 ＝ 起點、1 ＝ 終點）；dw ＝ 兩頭停一陣嘅比例，方便上落
 function moverS(m, t) {
@@ -1204,7 +1383,7 @@ function respawn(p) {
   fxRing(p.x + p.w / 2, p.y + p.h / 2, pcol(p).b); SFX.pop();
 }
 function hazardHit(p) {
-  for (const h of LV.hz) if (hitR(p.x + 3, p.y + 3, p.w - 6, p.h - 4, h)) return true;
+  for (const h of LV.hz) if (hitR(p.x + 5, p.y + 4, p.w - 10, p.h - 8, h)) return true; // 掂到少少邊、刺尖唔算
   return false;
 }
 function doorAt(p) {
@@ -1267,19 +1446,22 @@ function stepPlayer(p, dt) {
       if (hy.k === 's') { p.vy = -SPRING_V; p.nocut = true; hy.t = 1; p.sq = -0.32; SFX.spring(); fxDust(p.x + p.w / 2, p.y + p.h, 6); }
       else {
         p.gr = true; p.gref = hy.k === 'b' || hy.k === 'l' || hy.k === 'm' || hy.k === 'p' ? hy : null;
-        if (!wasGr && vyb > 300) { p.sq = Math.min(0.34, vyb / 2000); fxDust(p.x + p.w / 2, p.y + p.h, 5); SFX.land(); }
+        if (!wasGr && vyb > 300) { p.sq = Math.min(0.34, vyb / 2000); fxDust(p.x + p.w / 2, p.y + p.h, 5); if (p.gref && p.gref.k === 'p') SFX.head(); else SFX.land(); }
         p.vy = 0; p.nocut = false;
       }
     } else p.vy = 0;
   }
   if (hazardHit(p) || p.y > LV.H * TILE + 80) kill(p);
   p.mdx = p.x - ox; p.mdy = p.y - oy;
-  p.walkT += Math.abs(p.mdx);
+  const w0 = p.walkT; p.walkT += Math.abs(p.mdx);
+  if (p.gr && S.mode !== 'demo' && ax && ((w0 / 34) | 0) !== ((p.walkT / 34) | 0)) { if (p.push && p.push.k === 'b') SFX.push(); else SFX.step(); }
 }
 
 /* ============================================================
- * 8. 網絡同步：自己身體自己計（快），其他人用少少之前嘅位置平滑播放；
- *    等幾耐（pr.ip）每個人自己計：直連大約 30–50 毫秒，經 MQTT 大約 80–150 毫秒；
+ * 8. 網絡同步：自己身體自己計（快）；其他人都畫喺「佢而家」嘅位置：
+ *    pr.ip ＝ 畫幾耐之前嘅佢（毫秒）。直連 → 負數（＝ −單程時間）：用最新位置＋佢撳緊嘅掣，
+ *    行返同一套物理推到而家（ghostStep）；估錯咗就用大約 0.1 秒順返去（ex／ey），唔會跳格。
+ *    經 MQTT 路程長又唔知幾耐 → 正數，照舊等一等先平滑播放。
  *    企喺人／箱／台上面就送相對位置，個個畫面都對得齊
  * ============================================================ */
 const S = {
@@ -1288,20 +1470,23 @@ const S = {
 };
 function hostOff() { const pr = S.peers.get(S.hostPeer); return pr && pr.off > -1e14 ? pr.off : 0; }
 function hostIp() { const pr = S.peers.get(S.hostPeer); return pr ? pr.ip : INTERP; }
-// 時間差：off ＝ 對方時鐘 − 我時鐘 − 最快嗰次嘅路程（慢慢減少，跟到時鐘漂移）；
-// 每個包遲過最快嗰次幾多（e）攞最近嘅高位，加埋送嘅間隔，就係要等幾耐先播（ipT）
-function netTiming(pr, t, now, primary) {
+// 時間差：off ＝ 對方時鐘 − 我時鐘 − 最快嗰次嘅路程（慢慢減少，跟到時鐘漂移）。
+// 知道單程時間（直連、經房主）→ ipT ＝ −單程（now + off + 單程 ＝ 對方而家）；
+// 唔知（MQTT）→ 每個包遲過最快嗰次幾多（e）攞最近嘅高位，加埋送嘅間隔，就係要等幾耐先播
+const LEAD_MAX = 100, GHOST_MAX = 160;
+function netTiming(peer, pr, t, now, via) {
   const a = t - now, dt = Math.max(0, now - pr.offT);
   pr.off = Math.max(pr.off - dt * 0.002, a); pr.offT = now;
-  if (!primary) return;
+  if (!via && S.mesh && S.mesh.isOpen(peer)) return;
   const e = pr.off - a, since = pr.rxT ? now - pr.rxT : 0;
   pr.jpk = Math.max(e, pr.jpk * Math.pow(0.5, since / 1500));
   if (pr.rxT && since < 150) pr.gap = pr.gap * 0.9 + since * 0.1; // 企定唔郁嗰陣 MQTT 送得疏，唔計
   pr.rxT = now;
-  pr.ipT = clamp(pr.gap * 1.2 + pr.jpk + 10, 28, 220);
+  const hh = via && S.mesh ? S.mesh.half(via === 'r' ? S.hostPeer : peer) : 0, ow = !hh ? 0 : via === 'r' ? (pr.viaOw ? hh + pr.viaOw : 0) : hh;
+  pr.ipT = ow ? -Math.min(ow, LEAD_MAX) : clamp(pr.gap * 1.2 + pr.jpk + 10, 28, 220);
 }
 function tickIp(dt) {
-  for (const pr of S.peers.values()) pr.ip = approach(pr.ip, pr.ipT, (pr.ipT > pr.ip ? 120 : 40) * dt);
+  for (const pr of S.peers.values()) pr.ip = approach(pr.ip, pr.ipT, (pr.ipT > pr.ip || pr.ip > 0 ? 120 : 40) * dt);
 }
 function refKind(o) { return !o ? 0 : o.k === 'p' ? 1 : o.k === 'b' ? 2 : o.k === 'l' ? 3 : o.k === 'm' ? 4 : 0; }
 function refId(o) { return o.k === 'p' ? o.slot : o.id; }
@@ -1314,7 +1499,8 @@ function resolveRef(k, i) {
 }
 function packMe(p) {
   const g = p.gr ? p.gref : null, gk = refKind(g);
-  const f = (p.face > 0 ? 1 : 0) | (p.gr ? 2 : 0) | (p.inDoor ? 4 : 0) | (p.dead > 0 ? 8 : 0) | (p.nocut ? 16 : 0);
+  const f = (p.face > 0 ? 1 : 0) | (p.gr ? 2 : 0) | (p.inDoor ? 4 : 0) | (p.dead > 0 ? 8 : 0) | (p.nocut ? 16 : 0) |
+    (p.inp && p.inp.l ? 32 : 0) | (p.inp && p.inp.r ? 64 : 0) | (p.jh ? 128 : 0) | 256; // 撳緊咩掣：對方用嚟推算
   const pk = refKind(p.push);
   return [r1(p.x), r1(p.y), r1(p.vx), r1(p.vy), f, gk, gk ? refId(g) : 0, gk ? r1(p.x - g.x) : 0, pk, pk ? refId(p.push) : 0, p.rs];
 }
@@ -1325,6 +1511,36 @@ function addSnap(p, t, a) {
   buf.push({ t, x: +a[0] || 0, y: +a[1] || 0, vx: +a[2] || 0, vy: +a[3] || 0, f: a[4] | 0, gk: a[5] | 0, gi: a[6] | 0, rx: +a[7] || 0, pk: a[8] | 0, pi: a[9] | 0, rs: a[10] | 0 });
   if (buf.length > 40) buf.shift();
 }
+// 隊友嘅「影子」：由最新一個包嘅狀態開始，用同自己一樣嘅物理行到而家
+function ghostFrom(p, s) {
+  const g = p.gs || (p.gs = { k: 'p', w: p.w, h: p.h }), h = s.f & 256;
+  g.s = s; g.t = s.t; g.vx = s.vx; g.vy = s.vy; g.gr = !!(s.f & 2); g.nocut = !!(s.f & 16); g.jh = h ? !!(s.f & 128) : true;
+  g.ax = h ? ((s.f & 64) ? 1 : 0) - ((s.f & 32) ? 1 : 0) : Math.abs(s.vx) > 20 ? Math.sign(s.vx) : 0;
+  const ref = s.gk ? resolveRef(s.gk, s.gi) : null; g.gref = ref && ref !== p ? ref : null;
+  g.x = g.gref ? g.gref.x + s.rx : s.x; g.y = g.gref ? g.gref.y - p.h : s.y; g.rx = s.rx;
+  return g;
+}
+function ghostStep(g, dt) {
+  const acc = g.gr ? (g.ax ? ACC_G : DEC_G) : (g.ax ? ACC_A : DEC_A);
+  if (g.ax && g.vx * g.ax < 0) g.vx = approach(g.vx, 0, DEC_G * dt);
+  g.vx = approach(g.vx, g.ax * SPEED, acc * dt);
+  if (!g.jh && !g.nocut && g.vy < -JUMP_V * JCUT) g.vy = -JUMP_V * JCUT;
+  g.vy = Math.min(MAXFALL, g.vy + GRAV * dt);
+  if (moveX(g, g.vx * dt)) g.vx = 0;
+  if (dt < 0.004 && g.gr) { g.vy = 0; g.rx = g.gref ? g.x - g.gref.x : 0; return; } // 時間太短，跌嗰少少掂唔到地：當仲企住
+  g.gr = false; g.gref = null;
+  const hy = moveY(g, g.vy * dt);
+  if (hy) {
+    if (g.vy > 0 && hy.k === 's') { g.vy = -SPRING_V; g.nocut = true; }
+    else { if (g.vy > 0) { g.gr = true; g.nocut = false; g.gref = hy.k === 'b' || hy.k === 'l' || hy.k === 'm' || hy.k === 'p' ? hy : null; } g.vy = 0; }
+  }
+  g.rx = g.gref ? g.x - g.gref.x : 0;
+}
+function ghostTo(p, g, rt) {
+  const end = Math.min(rt, g.s.t + GHOST_MAX), so = p.solid; p.solid = false; // 唔好撞到自己
+  for (let n = 0; n < 12 && end - g.t > 0.5; n++) { const d = Math.min(1000 / 60, end - g.t); g.t += d; ghostStep(g, d / 1000); }
+  p.solid = so;
+}
 function renderRemote(p, now, stamp) {
   if (p.rstamp === stamp) return; p.rstamp = stamp;
   const buf = p.buf; if (!buf.length) { p.solid = false; p.shown = false; return; }
@@ -1332,22 +1548,35 @@ function renderRemote(p, now, stamp) {
   const rt = now + off - (pr ? pr.ip : INTERP);
   let a = buf[0], b = null, f = 0;
   for (let i = buf.length - 1; i >= 0; i--) if (buf[i].t <= rt) { a = buf[i]; b = buf[i + 1] || null; break; }
-  let x, y, vx, vy, s;
-  if (b) { f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1); x = lerp(a.x, b.x, f); y = lerp(a.y, b.y, f); vx = lerp(a.vx, b.vx, f); vy = lerp(a.vy, b.vy, f); s = f < 0.5 ? a : b; }
-  else { const e = clamp((rt - a.t) / 1000, 0, 0.08); x = a.x + a.vx * e; y = a.y + ((a.f & 2) ? 0 : a.vy * e); vx = a.vx; vy = a.vy; s = a; }
-  if (s.gk) {
-    const ref = resolveRef(s.gk, s.gi);
-    if (ref && ref !== p) {
-      if (ref.k === 'p' && !ref.local) renderRemote(ref, now, stamp);
-      const rx = b && b.gk === a.gk && b.gi === a.gi ? lerp(a.rx, b.rx, f) : s.rx;
-      x = ref.x + rx; y = ref.y - p.h;
-    }
+  let x, y, vx, vy, s, gr = null, gref = null;
+  if (b) { f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1); s = f < 0.5 ? a : b; } else s = a;
+  const ref = s.gk ? resolveRef(s.gk, s.gi) : null;
+  if (ref && ref !== p && ref.k === 'p' && !ref.local) renderRemote(ref, now, stamp);
+  // 舊影子行多一步 ＝「如果冇新消息，佢應該喺邊」；同新計出嚟嘅差就慢慢順返
+  const g0 = p.gs && p.gs.on ? p.gs : null; let ox = 0, oy = 0;
+  if (g0) { if (g0.gref) { if (g0.gref.k === 'p' && !g0.gref.local) renderRemote(g0.gref, now, stamp); g0.x = g0.gref.x + g0.rx; g0.y = g0.gref.y - p.h; } ghostTo(p, g0, rt); ox = g0.x; oy = g0.y; }
+  const still = (s.f & 12) !== 0; // 死咗或者入咗門：原地
+  if (b || still || rt <= s.t) {
+    if (b) { x = lerp(a.x, b.x, f); y = lerp(a.y, b.y, f); vx = lerp(a.vx, b.vx, f); vy = lerp(a.vy, b.vy, f); } else { x = s.x; y = s.y; vx = s.vx; vy = s.vy; }
+    if (ref && ref !== p) { x = ref.x + (b && b.gk === a.gk && b.gi === a.gi ? lerp(a.rx, b.rx, f) : s.rx); y = ref.y - p.h; }
+    if (p.gs) p.gs.on = false;
+  } else {
+    let g = g0; if (!g || g.s !== s) { g = ghostFrom(p, s); ghostTo(p, g, rt); }
+    g.on = true; x = g.x; y = g.y; vx = g.vx; vy = g.vy; gr = g.gr; gref = g.gref;
+  }
+  if (g0) { p.ex = (p.ex || 0) + ox - x; p.ey = (p.ey || 0) + oy - y; } else if (!p.shown) p.ex = p.ey = 0;
+  const kd = clamp(0.62 + (pr ? Math.max(0, -pr.ip) : 0) * 0.003, 0.62, 0.8); // 越遠估錯越多，順返慢少少
+  p.ex = (p.ex || 0) * kd; p.ey = (p.ey || 0) * kd;
+  if (still || s.rs !== p.rs || Math.abs(p.ex) + Math.abs(p.ey) > 72) p.ex = p.ey = 0;
+  if (p.ex || p.ey) { // 順返途中唔好插入自己人個身
+    for (const q of PLAYERS) if (q.local && q.solid && hitR(x + p.ex, y + p.ey, p.w, p.h, q) && !hitR(x, y, p.w, p.h, q)) { p.ex = p.ey = 0; break; }
+    x += p.ex; y += p.ey;
   }
   const wasDead = p.dead > 0, wasIn = p.inDoor;
   p.mdx = p.shown ? x - p.x : 0; p.mdy = p.shown ? y - p.y : 0;
   p.x = x; p.y = y; p.vx = vx; p.vy = vy; p.shown = true;
-  p.face = (s.f & 1) ? 1 : -1; p.gr = !!(s.f & 2); p.inDoor = !!(s.f & 4); p.dead = (s.f & 8) ? 1 : 0; p.nocut = !!(s.f & 16);
-  p.gref = s.gk ? resolveRef(s.gk, s.gi) : null;
+  p.face = (s.f & 1) ? 1 : -1; p.gr = gr == null ? !!(s.f & 2) : gr; p.inDoor = !!(s.f & 4); p.dead = (s.f & 8) ? 1 : 0; p.nocut = !!(s.f & 16);
+  p.gref = gr == null ? ref : gref;
   p.push = s.pk ? resolveRef(s.pk === 1 ? 1 : 2, s.pi) : null; p.pdir = p.push ? p.face : 0;
   p.rs = s.rs; p.solid = !p.dead && !p.inDoor;
   if (p.dead && !wasDead) { fxPoof(x + p.w / 2, y + p.h / 2, pcol(p).b); SFX.die(); }
@@ -1389,19 +1618,48 @@ function interpWorld(now) {
   let a = wb[0], b = null, f = 0;
   for (let i = wb.length - 1; i >= 0; i--) if (wb[i].t <= rt) { a = wb[i]; b = wb[i + 1] || null; break; }
   if (b) f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1);
-  const A = a.w, B = b ? b.w : a.w, L = LV;
+  // 冇更新嘅包：用最近大約 50 毫秒嘅速度推到而家（最多 0.1 秒；箱撞牆、台到盡頭就停）
+  let c = null; const h = b ? 0 : clamp(rt - a.t, 0, LEAD_MAX);
+  if (h > 0) for (let i = wb.length - 2; i >= 0 && a.t - wb[i].t < 200; i--) { c = wb[i]; if (a.t - c.t >= 45) break; }
+  const A = a.w, B = b ? b.w : a.w, C = c ? c.w : null, L = LV;
   const lp = (arr1, arr2, i, d) => { const v1 = arr1 && arr1[i], v2 = arr2 && arr2[i]; if (typeof v1 !== 'number') return d; return typeof v2 === 'number' ? lerp(v1, v2, f) : v1; };
-  L.boxes.forEach((o, i) => { const x = lp(A.b, B.b, i * 4, o.x), y = lp(A.b, B.b, i * 4 + 1, o.y); o.mdx = x - o.x; o.mdy = y - o.y; o.x = x; o.y = y; });
-  L.lifts.forEach((o, i) => { const y = lp(A.l, B.l, i * 2, o.y); o.mdx = 0; o.mdy = y - o.y; o.y = y; });
-  L.gates.forEach((g, i) => { g.open = lp(A.g, B.g, i, g.open * 100) / 100; updGate(g); });
+  const ve = (arr1, arr0, i) => { if (!C || !arr1 || !arr0 || typeof arr0[i] !== 'number') return 0; const d = arr1[i] - arr0[i]; return Math.abs(d) > 60 ? 0 : d / (a.t - c.t) * h; };
+  L.boxes.forEach((o, i) => {
+    let x = lp(A.b, B.b, i * 4, o.x), y = lp(A.b, B.b, i * 4 + 1, o.y);
+    if (C) {
+      const ex = ve(A.b, C.b, i * 4); if (ex && !tileHit(x + ex, y, o.w, o.h)) x += ex;
+      const ey = ve(A.b, C.b, i * 4 + 1), k = clamp(2 - Math.abs(ey) / h * 1000 / 130, 0, 1); if (ey && k && !tileHit(x, y + ey * k, o.w, o.h)) y += ey * k; // 跌得快就唔估，費事穿地
+    }
+    o.mdx = x - o.x; o.mdy = y - o.y; o.x = x; o.y = y;
+  });
+  L.lifts.forEach((o, i) => { let y = lp(A.l, B.l, i * 2, o.y); if (C) y = clamp(y + ve(A.l, C.l, i * 2), Math.min(o.y0, o.y1), Math.max(o.y0, o.y1)); o.mdx = 0; o.mdy = y - o.y; o.y = y; });
+  L.gates.forEach((g, i) => { g.open = clamp(lp(A.g, B.g, i, g.open * 100) + (C ? ve(A.g, C.g, i) : 0), 0, 100) / 100; updGate(g); });
 }
 
 /* ============================================================
  * 9. 畫圖（Canvas 2D）
  * ============================================================ */
-const cv = $('#sm-cv'), ctx = cv.getContext('2d');
+const cv = $('#sm-cv'), ctx = cv.getContext('2d', { alpha: false });
 let VW = 800, VH = 450, DPR = 1;
+const QK = [1, 0.8, 0.62]; let _qi = 0; // 自動降質：部機追唔切就降一級（見 autoQ）
 const CAM = { x: 0, y: 0, z: 1, sx: 0, sy: 0, shake: 0 };
+/* ---- 畫圖快取（GAME-07）：唔變嘅嘢（背景、地、刺、角色、字）預先畫好，每格淨係貼圖 ----
+ *   TS ＝ 快取圖每一格世界單位有幾多點（＝鏡頭最近嗰陣嘅大細，拉遠就縮細貼） */
+let TS = 2;
+const SPR = new Map();
+function mkCv(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+// 細圖：key 一樣就用返；(ax, ay) ＝ 原點喺圖入面邊度；最多留 160 張
+function spr(key, w, h, ax, ay, draw) {
+  let s = SPR.get(key);
+  if (!s) {
+    const im = mkCv(w * TS, h * TS), g = im.getContext('2d'); g.scale(TS, TS); g.translate(ax, ay); draw(g);
+    s = { im, w: im.width / TS, h: im.height / TS, ax, ay };
+    if (SPR.size >= 160) { const k0 = SPR.keys().next().value; SPR.get(k0).im.width = 1; SPR.delete(k0); }
+    SPR.set(key, s);
+  }
+  return s;
+}
+const dspr = (c, s, x, y) => c.drawImage(s.im, x - s.ax, y - s.ay, s.w, s.h);
 // 每個世界一套顏色同背景（deco：遠景剪影）
 const THEMES = [
   { sky: ['#0d1033', '#24205e', '#433070'], hill: ['#181a4a', '#221f57'], base: '#363c88', dark: '#2a2f70', edge: '#4a52a8', cap: '#8af0c8', capD: '#48b892', team: '#8068e6', teamD: '#5d48bf', star: 1, moon: '#fff4c8', deco: '' },
@@ -1415,7 +1673,7 @@ const THEMES = [
 ];
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: hash2(i, 1), y: hash2(i, 2) * 0.75, r: 0.6 + hash2(i, 3) * 1.5, p: hash2(i, 4) * 6.28 }));
 let PARTS = [];
-const MAXP = () => (OPT.hq ? 380 : 160);
+const MAXP = () => (OPT.hq && !_qi ? 300 : 120);
 function addP(o) { if (PARTS.length >= MAXP()) PARTS.shift(); PARTS.push(o); }
 function fxDust(x, y, n) { for (let i = 0; i < n; i++) addP({ x: x + (Math.random() - 0.5) * 16, y: y - 2, vx: (Math.random() - 0.5) * 90, vy: -20 - Math.random() * 50, g: 60, life: 0.45, max: 0.45, s: 3 + Math.random() * 3, c: 'rgba(255,255,255,0.75)', t: 'c' }); }
 function fxPoof(x, y, col) { for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.28; addP({ x, y, vx: Math.cos(a) * (90 + Math.random() * 60), vy: Math.sin(a) * (90 + Math.random() * 60), g: 0, drag: 3, life: 0.6, max: 0.6, s: 5 + Math.random() * 4, c: col, t: 'c' }); } }
@@ -1449,7 +1707,21 @@ function lighten(hex, k) {
   return (_lc[key] = `rgb(${Math.round(r + (255 - r) * t)},${Math.round(g + (255 - g) * t)},${Math.round(b + (255 - b) * t)})`);
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function outText(c, s, x, y, size, col, align) {
+let _mc = null;
+const txtW = (s, font) => { if (!_mc) _mc = mkCv(1, 1).getContext('2d'); _mc.font = font; return _mc.measureText(s).width; };
+function outText(c, s, x, y, size, col) {
+  const key = 't|' + size + col + s; let im = SPR.get(key);
+  if (!im) { const w = txtW(s, `900 ${size}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`) + size; im = spr(key, w, size * 2, w / 2, size, (g) => outTextRaw(g, s, 0, 0, size, col)); }
+  dspr(c, im, x, y);
+}
+// 「1/2」牌：踩掣同升降台用
+function badge(c, s, x, y, w, col) {
+  dspr(c, spr('b|' + s + col + w, w + 4, 22, w / 2 + 2, 11, (g) => {
+    g.fillStyle = 'rgba(20,16,50,.78)'; rr(g, -w / 2, -9, w, 18, 9); g.fill(); g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#fff'; g.font = '900 12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 0.5);
+  }), x, y);
+}
+function outTextRaw(c, s, x, y, size, col, align) {
   c.font = `900 ${size}px -apple-system,"PingFang HK","Noto Sans TC",sans-serif`; c.textAlign = align || 'center'; c.textBaseline = 'middle';
   c.lineJoin = 'round'; c.strokeStyle = 'rgba(25,15,55,.65)'; c.lineWidth = size * 0.42; c.strokeText(s, x, y);
   c.strokeStyle = '#fff'; c.lineWidth = size * 0.2; c.strokeText(s, x, y);
@@ -1462,10 +1734,18 @@ function pips(c, cx, y, n, on, col) {
 
 /* ---- 麻糬仔 ---- */
 function drawMochi(c, x, y, w, h, col, face, sq, o) {
-  const cx = x + w / 2, by = y + h;
-  const sx = 1 + sq * 0.6, sy = 1 - sq;
-  c.save(); c.translate(cx, by); c.scale(sx, sy);
-  const W2 = w / 2 + 1.5, HH = h + 1, acc = o.acc | 0, md = o.mood == null ? -1 : o.mood, tt = o.t || 0;
+  const st = o.mood == null || o.mood < 0 || o.push ? (o.push ? 'p' : o.blink ? 'b' : 'n') : '', acc = o.acc | 0;
+  c.save(); c.translate(x + w / 2, y + h); c.scale(1 + sq * 0.6, 1 - sq);
+  const W2 = w / 2 + 1.5, HH = h + 1;
+  if (c === ctx && st) { // 遊戲畫面：貼圖（Sticker 表情會郁，照即場畫）
+    const live = acc !== 2 && acc !== 6 && acc !== 7, a2 = live ? -1 : acc;
+    dspr(c, spr('m|' + col.b + a2 + (face > 0 ? 'r' : 'l') + st + (o.air ? 'a' : 'g'), 42, 48, 21, 42, (g) => mochiBody(g, W2, HH, col, face, a2, o, 0)), 0, 0);
+    if (live) accFront(c, acc, W2, HH, face, o.t || 0);
+  } else mochiBody(c, W2, HH, col, face, acc, o, o.t || 0);
+  c.restore();
+}
+function mochiBody(c, W2, HH, col, face, acc, o, tt) {
+  const md = o.mood == null ? -1 : o.mood;
   c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0, 1, W2 * 0.95, 3, 0, 0, 6.283); c.fill();
   if (acc === 2 || acc === 6) accBack(c, acc, W2, HH, col, face);
   c.beginPath();
@@ -1476,7 +1756,7 @@ function drawMochi(c, x, y, w, h, col, face, sq, o) {
   const gr = c.createLinearGradient(0, -HH, 0, 0); gr.addColorStop(0, lighten(col.b, 0.45)); gr.addColorStop(1, col.b);
   c.fillStyle = gr; c.fill(); c.lineWidth = 2; c.strokeStyle = col.d; c.stroke();
   c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(-W2 * 0.45, -HH * 0.74, 3.6, 2.1, -0.6, 0, 6.283); c.fill();
-  if (acc !== 2 && acc !== 6 && acc !== 7) accFront(c, acc, W2, HH, face, tt);
+  if (acc >= 0 && acc !== 2 && acc !== 6 && acc !== 7) accFront(c, acc, W2, HH, face, tt);
   const ex = face * 2.8, ey = -HH * 0.5;
   c.fillStyle = '#2a1d3a'; c.strokeStyle = '#2a1d3a';
   if (md >= 0 && !o.push) mochiMood(c, md, ex, ey, tt, W2, HH);
@@ -1496,7 +1776,6 @@ function drawMochi(c, x, y, w, h, col, face, sq, o) {
     c.stroke();
   }
   if (acc === 7) accFront(c, acc, W2, HH, face, tt, ex, ey);
-  c.restore();
 }
 // 頭頂造型：貓耳、小角喺身後先畫（俾身遮住耳根）；其他喺身前
 function accBack(c, acc, W2, HH, col, face) {
@@ -1692,38 +1971,60 @@ function drawStkBubbles(c, z, ox, oy) {
 }
 
 /* ---- 背景 ---- */
-let _bgKey = '', _bgGrad = null;
+// 天＋月亮一張圖；兩層山、遠景剪影各一條長圖（闊過畫面 400），跟鏡頭移，行到尾先重畫一次
+const BGP = 400, BG = { key: '', sky: null, st: [null, null, null] };
+function hillPath(c, th, k, off, w) {
+  const base = VH * (k ? 0.72 : 0.62), amp = VH * (k ? 0.07 : 0.1);
+  c.fillStyle = th.hill[k]; c.beginPath(); c.moveTo(0, VH);
+  for (let x = 0; x <= w + 12; x += 12) { const wx = (x + off) / (k ? 160 : 240); c.lineTo(x, base - Math.sin(wx) * amp - Math.sin(wx * 2.3 + k) * amp * 0.35); }
+  c.lineTo(w + 12, VH); c.closePath(); c.fill();
+}
+// i：0 後山、1 剪影、2 前山；par ＝ 移得幾快；y0、y1 ＝ 佔畫面高度邊一截
+function strip(c, th, i, par, y0, y1, draw) {
+  const off = CAM.x * CAM.z * par, k = DPR, w = VW + BGP; let s = BG.st[i];
+  if (!s) s = BG.st[i] = { im: mkCv(w * k, VH * (y1 - y0) * k), at: NaN };
+  if (!(off >= s.at && off <= s.at + BGP)) {
+    s.at = Math.floor(off / BGP + 0.02) * BGP; if (off < s.at) s.at -= BGP;
+    const g = s.im.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, s.im.width, s.im.height); g.setTransform(k, 0, 0, k, 0, -VH * y0 * k); draw(g, s.at, w);
+  }
+  c.drawImage(s.im, Math.round((s.at - off) * k), Math.round(VH * y0 * k));
+}
 function drawBg(c, th, t) {
-  const key = th.sky.join() + VH;
-  if (key !== _bgKey) { _bgKey = key; _bgGrad = c.createLinearGradient(0, 0, 0, VH); _bgGrad.addColorStop(0, th.sky[0]); _bgGrad.addColorStop(0.6, th.sky[1]); _bgGrad.addColorStop(1, th.sky[2]); }
-  c.fillStyle = _bgGrad; c.fillRect(0, 0, VW, VH);
-  if (th.star) {
-    for (const s of STARS) {
-      const a = (0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + s.p))) * th.star;
-      c.globalAlpha = a; c.fillStyle = '#fff';
-      const x = ((s.x * VW * 1.3 - CAM.x * CAM.z * 0.05) % (VW * 1.3) + VW * 1.3) % (VW * 1.3) - VW * 0.15;
-      c.fillRect(x, s.y * VH, s.r, s.r);
-    }
+  const key = th.sky.join() + VW + 'x' + VH + '@' + DPR;
+  if (key !== BG.key) {
+    BG.key = key; for (const s of BG.st) if (s) s.im.width = 1; BG.st = [null, null, null];
+    const im = BG.sky || mkCv(1, 1); im.width = cv.width; im.height = cv.height; BG.sky = im;
+    const g = im.getContext('2d', { alpha: false }); g.setTransform(im.width / VW, 0, 0, im.height / VH, 0, 0);
+    const gr = g.createLinearGradient(0, 0, 0, VH); gr.addColorStop(0, th.sky[0]); gr.addColorStop(0.6, th.sky[1]); gr.addColorStop(1, th.sky[2]);
+    g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
+    g.fillStyle = '#fff'; STARS.forEach((s, i) => { g.globalAlpha = (i % 3 ? 0.6 : 0.3) * th.star; g.fillRect(s.x * VW, s.y * VH, s.r, s.r); });
+    const mx = VW * 0.8, my = VH * 0.3, r = Math.min(VW, VH) * 0.07;
+    g.fillStyle = th.moon; g.globalAlpha = 0.9; g.beginPath(); g.arc(mx, my, r, 0, 6.283); g.fill(); g.globalAlpha = 0.12; g.beginPath(); g.arc(mx, my, r * 1.85, 0, 6.283); g.fill();
+  }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(BG.sky, 0, 0); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (th.star && !_qi) { // 三分一粒星會閃
+    c.fillStyle = '#fff';
+    for (let i = 0; i < STARS.length; i += 3) { const s = STARS[i]; c.globalAlpha = Math.abs(Math.sin(t * 1.3 + s.p)) * 0.7 * th.star; c.fillRect(s.x * VW, s.y * VH, s.r + 0.5, s.r + 0.5); }
     c.globalAlpha = 1;
   }
-  const mx = VW * 0.8 - CAM.x * CAM.z * 0.02, my = VH * 0.3;
-  c.fillStyle = th.moon; c.globalAlpha = 0.9; c.beginPath(); c.arc(mx, my, Math.min(VW, VH) * 0.07, 0, 6.283); c.fill();
-  c.globalAlpha = 0.12; c.beginPath(); c.arc(mx, my, Math.min(VW, VH) * 0.13, 0, 6.283); c.fill(); c.globalAlpha = 1;
-  for (let k = 0; k < 2; k++) {
-    if (k) drawDeco(c, th, t);
-    const par = k ? 0.35 : 0.18, base = VH * (k ? 0.72 : 0.62), amp = VH * (k ? 0.07 : 0.1);
-    c.fillStyle = th.hill[k]; c.beginPath(); c.moveTo(0, VH);
-    const off = CAM.x * CAM.z * par;
-    for (let x = 0; x <= VW + 20; x += 20) { const wx = (x + off) / (k ? 160 : 240); c.lineTo(x, base - Math.sin(wx) * amp - Math.sin(wx * 2.3 + k) * amp * 0.35); }
-    c.lineTo(VW, VH); c.closePath(); c.fill();
+  const flat = () => c.setTransform(1, 0, 0, 1, 0, 0);
+  flat(); strip(c, th, 0, 0.18, 0.47, 0.83, (g, off, w) => hillPath(g, th, 0, off, w));
+  if (th.deco) {
+    if (th.deco !== 'gears' && th.deco !== 'clouds') strip(c, th, 1, 0.26, DECO_Y[th.deco] || 0.3, 0.83, (g, off, w) => drawDeco(g, th, 0, off, w, 0));
+    if (!_qi) { c.setTransform(DPR, 0, 0, DPR, 0, 0); drawDeco(c, th, t, CAM.x * CAM.z * 0.26, VW, 1); flat(); }
   }
+  strip(c, th, 2, 0.35, 0.6, 1, (g, off, w) => hillPath(g, th, 1, off, w));
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
+const DECO_Y = { towers: 0.2, factory: 0.4, crystals: 0.55, pines: 0.4, city: 0.3 }; // 剪影最高去到畫面邊度
 
 // 遠景剪影：塔、工場、齒輪、水晶、松樹、雲、城市（夾喺兩層山中間，慢慢移）
-function drawDeco(c, th, t) {
+// ani 0 ＝ 唔郁嘅部分（畫入長圖）、1 ＝ 會郁嘅部分（煙、齒輪、雲、閃燈；每格畫）
+function drawDeco(c, th, t, off, w0, ani) {
   const d = th.deco; if (!d) return;
   const sp = d === 'clouds' ? 300 : d === 'gears' ? 170 : d === 'city' || d === 'towers' || d === 'factory' ? 140 : 90;
-  const off = CAM.x * CAM.z * 0.26, j0 = Math.floor(off / sp) - 1, j1 = j0 + Math.ceil(VW / sp) + 3, base = VH * 0.8;
+  const j0 = Math.floor(off / sp) - 1, j1 = j0 + Math.ceil(w0 / sp) + 3, base = VH * 0.8;
+  if (ani && (d === 'towers' || d === 'pines')) return;
   c.save();
   c.fillStyle = th.hill[1]; c.globalAlpha = d === 'clouds' ? 0.18 : 0.85;
   if (d === 'clouds') c.fillStyle = '#ffffff';
@@ -1735,10 +2036,12 @@ function drawDeco(c, th, t) {
       for (let q = 0; q < 3; q++) c.fillRect(x - w / 2 + q * (w / 2.5), y - 9, w / 5, 10);
       if (r3 > 0.4) { c.beginPath(); c.moveTo(x - w / 2 - 4, y - 9); c.lineTo(x, y - 9 - w * 0.9); c.lineTo(x + w / 2 + 4, y - 9); c.fill(); }
     } else if (d === 'factory') {
-      const w = 70 + r1 * 40, h = VH * (0.1 + r2 * 0.08), y = base - h;
-      c.fillRect(x - w / 2, y, w, h + 40);
-      for (let q = 0; q < 3; q++) { c.beginPath(); c.moveTo(x - w / 2 + q * w / 3, y); c.lineTo(x - w / 2 + (q + 1) * w / 3, y - 16); c.lineTo(x - w / 2 + (q + 1) * w / 3, y); c.fill(); }
-      const cx = x + w * (r3 - 0.5) * 0.6, ch = VH * 0.12; c.fillRect(cx - 7, y - ch, 14, ch);
+      const w = 70 + r1 * 40, h = VH * (0.1 + r2 * 0.08), y = base - h, cx = x + w * (r3 - 0.5) * 0.6, ch = VH * 0.12;
+      if (!ani) {
+        c.fillRect(x - w / 2, y, w, h + 40);
+        for (let q = 0; q < 3; q++) { c.beginPath(); c.moveTo(x - w / 2 + q * w / 3, y); c.lineTo(x - w / 2 + (q + 1) * w / 3, y - 16); c.lineTo(x - w / 2 + (q + 1) * w / 3, y); c.fill(); }
+        c.fillRect(cx - 7, y - ch, 14, ch); continue;
+      }
       c.save(); c.globalAlpha = 0.16; c.fillStyle = '#ffffff';
       for (let q = 0; q < 3; q++) { const k = ((t * 0.25 + q / 3 + r1) % 1); c.beginPath(); c.arc(cx + k * 22, y - ch - 8 - k * 50, 6 + k * 12, 0, 6.283); c.fill(); }
       c.restore();
@@ -1748,7 +2051,8 @@ function drawDeco(c, th, t) {
       for (let q = 0; q < 8; q++) { c.save(); c.translate(x, y); c.rotate(a + q * Math.PI / 4); c.fillRect(-5, -r - 8, 10, 12); c.restore(); }
       c.save(); c.fillStyle = th.hill[0]; c.beginPath(); c.arc(x, y, r * 0.35, 0, 6.283); c.fill(); c.restore();
     } else if (d === 'crystals') {
-      for (let q = 0; q < 3; q++) { const h = VH * (0.08 + hash2(j, 20 + q) * 0.14), w = 12 + hash2(j, 30 + q) * 12, xx = x + (q - 1) * 16; c.beginPath(); c.moveTo(xx - w / 2, base); c.lineTo(xx, base - h); c.lineTo(xx + w / 2, base); c.fill(); }
+      if (!ani) for (let q = 0; q < 3; q++) { const h = VH * (0.08 + hash2(j, 20 + q) * 0.14), w = 12 + hash2(j, 30 + q) * 12, xx = x + (q - 1) * 16; c.beginPath(); c.moveTo(xx - w / 2, base); c.lineTo(xx, base - h); c.lineTo(xx + w / 2, base); c.fill(); }
+      if (!ani) continue;
       c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 1.5 + j); c.fillStyle = th.cap; c.beginPath(); c.arc(x, base - VH * 0.06, 3, 0, 6.283); c.fill(); c.restore();
     } else if (d === 'pines') {
       const h = VH * (0.14 + r1 * 0.16), w = h * 0.45;
@@ -1759,12 +2063,11 @@ function drawDeco(c, th, t) {
       c.beginPath(); c.arc(xx, y, 22 * s2, 0, 6.283); c.arc(xx + 24 * s2, y + 4, 17 * s2, 0, 6.283); c.arc(xx - 24 * s2, y + 6, 15 * s2, 0, 6.283); c.arc(xx + 6 * s2, y + 10, 18 * s2, 0, 6.283); c.fill();
     } else if (d === 'city') {
       const w = 46 + r1 * 44, h = VH * (0.16 + r2 * 0.26), y = base - h;
-      c.fillRect(x - w / 2, y, w, h + 40);
-      if (r3 > 0.6) c.fillRect(x - 2, y - 22, 4, 22);
+      if (!ani) { c.fillRect(x - w / 2, y, w, h + 40); if (r3 > 0.6) c.fillRect(x - 2, y - 22, 4, 22); }
       c.save(); c.fillStyle = th.cap; 
-      for (let yy = y + 10; yy < base; yy += 16) for (let xx = x - w / 2 + 8; xx < x + w / 2 - 8; xx += 14) {
-        const on = hash2(Math.round(xx * 3 + j * 7), Math.round(yy)) ; if (on < 0.45) continue;
-        c.globalAlpha = 0.18 + 0.2 * on * (0.75 + 0.25 * Math.sin(t * 0.7 + on * 9)); c.fillRect(xx, yy, 6, 7);
+      for (let yy = y + 10, a = 0; yy < base; yy += 16, a++) for (let b = 0; b * 14 < w - 16; b++) {
+        const on = hash2(j * 31 + b, a * 7 + 3); if (on < 0.45 || (ani && on < 0.88)) continue; // 大部分窗唔郁；幾格會閃
+        c.globalAlpha = ani ? 0.25 * Math.max(0, Math.sin(t * 0.7 + on * 90)) : 0.18 + 0.2 * on; c.fillRect(x - w / 2 + 8 + b * 14, yy, 6, 7);
       }
       c.restore();
     }
@@ -1772,7 +2075,46 @@ function drawDeco(c, th, t) {
   c.restore();
 }
 
-/* ---- 地 ---- */
+/* ---- 地 ----
+ *   每 12×12 格（連地刺）畫成一塊圖，大細跟鏡頭（sc ＝ 每格世界單位幾多點），1:1 貼上去；
+ *   鏡頭拉緊遠近嗰陣用舊圖縮放頂住，停定先逐塊重畫（每格畫面最多 2 塊）。最多留 26 塊 */
+const CHK = 12, CPX = CHK * TILE, CKS = { L: null, sc: 0, m: new Map(), free: [], n: 0 };
+function dropChunks() { for (const k of CKS.m.values()) if (k.im) CKS.free.push(k.im); CKS.m.clear(); CKS.L = null; }
+function drawChunk(k, L, th, cx, cy) {
+  const px = Math.ceil((CPX + 4) * CKS.sc), im = k.im, g = im.getContext('2d'), z = CKS.sc;
+  if (im.width !== px) im.width = im.height = px; else { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, px, px); }
+  g.setTransform(z, 0, 0, z, (2 - cx * CPX) * z, (2 - cy * CPX) * z);
+  drawTiles(g, L, th, cx * CPX - 8, cy * CPX - 8, (cx + 1) * CPX + 8, (cy + 1) * CPX + 8);
+  drawHazards(g, L, cx * CPX - 8, (cx + 1) * CPX + 8);
+  k.sc = z; CKS.n++;
+}
+function chunkAt(L, th, cx, cy) {
+  const key = cy * 1000 + cx; let k = CKS.m.get(key);
+  if (k) { CKS.m.delete(key); CKS.m.set(key, k); if (k.im && k.sc !== CKS.sc && CKS.n < 2) drawChunk(k, L, th, cx, cy); return k; }
+  const c0 = cx * CHK, r0 = cy * CHK; let any = false;
+  for (let r = r0; r < Math.min(L.H, r0 + CHK) && !any; r++) for (let c = c0; c < Math.min(L.W, c0 + CHK); c++) if (L.grid[r * L.W + c]) { any = true; break; }
+  if (!any) any = L.hz.some((h) => h.x < (cx + 1) * CPX + 2 && h.x + h.w > cx * CPX - 2 && h.y < (cy + 1) * CPX && h.y + h.h > cy * CPX);
+  k = { im: null, sc: 0 };
+  if (any) {
+    if (CKS.m.size >= 26) for (const [k0, o] of CKS.m) { CKS.m.delete(k0); if (o.im) { CKS.free.push(o.im); break; } }
+    k.im = CKS.free.pop() || mkCv(1, 1); drawChunk(k, L, th, cx, cy);
+  }
+  CKS.m.set(key, k); return k;
+}
+function drawGround(c, L, th, x0, y0, x1, y1, ox, oy) {
+  if (CKS.L !== L) { dropChunks(); CKS.L = L; }
+  const z = CAM.z * DPR; if (!CKS.sc || CAM.still) CKS.sc = z;
+  CKS.n = 0;
+  const a = Math.max(0, Math.floor(x0 / CPX)), b = Math.min(Math.ceil(L.W / CHK) - 1, Math.floor(x1 / CPX)), d = Math.max(0, Math.floor(y0 / CPX)), e = Math.min(Math.ceil(L.H / CHK) - 1, Math.floor(y1 / CPX));
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  for (let cy = d; cy <= e; cy++) for (let cx = a; cx <= b; cx++) {
+    const k = chunkAt(L, th, cx, cy); if (!k.im) continue;
+    const X = Math.round(ox + (cx * CPX - 2) * z), Y = Math.round(oy + (cy * CPX - 2) * z);
+    if (k.sc === z) c.drawImage(k.im, X, Y); else { const q = k.im.width * z / k.sc; c.drawImage(k.im, X, Y, q, q); }
+  }
+  for (let cy = d; cy <= e && !CKS.n; cy++) { if (b + 1 < L.W / CHK) chunkAt(L, th, b + 1, cy); if (a > 0 && !CKS.n) chunkAt(L, th, a - 1, cy); } // 得閒先畫定隔籬嗰塊
+  c.setTransform(z, 0, 0, z, ox, oy);
+}
 function drawTiles(c, L, th, x0, y0, x1, y1) {
   const W = L.W, H = L.H, g = L.grid;
   const c0 = Math.max(0, Math.floor(x0 / TILE)), c1 = Math.min(W - 1, Math.floor(x1 / TILE)), r0 = Math.max(0, Math.floor(y0 / TILE)), r1 = Math.min(H - 1, Math.floor(y1 / TILE));
@@ -1831,7 +2173,7 @@ function drawTiles(c, L, th, x0, y0, x1, y1) {
 function drawHazards(c, L, x0, x1) {
   for (const h of L.hz) {
     if (h.x > x1 || h.x + h.w < x0) continue;
-    const n = 3, w = h.w / n;
+    const n = Math.max(2, Math.round(h.w / 10.5)), w = h.w / n;
     c.fillStyle = '#f4f0ff'; c.strokeStyle = '#3a2a6a'; c.lineWidth = 1.5;
     c.beginPath();
     for (let i = 0; i < n; i++) {
@@ -1879,11 +2221,7 @@ function drawPlate(c, p, t) {
   c.fillStyle = p.on ? col : lighten('#55508a', 0.1); rr(c, x, y, w, p.h, 3); c.fill();
   if (p.on) { c.globalAlpha = 0.35 + 0.2 * Math.sin(t * 6); c.fillStyle = col; c.beginPath(); c.ellipse(x + w / 2, p.y, w * 0.6, 12, 0, Math.PI, 0); c.fill(); c.globalAlpha = 1; }
   c.fillStyle = col; c.fillRect(x + 3, y + 1, w - 6, 2);
-  const by = p.y - 22;
-  c.fillStyle = 'rgba(20,16,50,.75)'; rr(c, x + w / 2 - 16, by - 9, 32, 18, 9); c.fill();
-  c.strokeStyle = col; c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#fff'; c.font = '900 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText(`${Math.min(p.cnt, 99)}/${p.need}`, x + w / 2, by + 0.5);
+  badge(c, `${Math.min(p.cnt, 99)}/${p.need}`, x + w / 2, p.y - 22, 32, col);
 }
 function drawGate(c, g, t) {
   const col = GATE_COL[g.link[0]] || '#fff', h = g.h * (1 - g.open);
@@ -1905,11 +2243,7 @@ function drawLift(c, l, t) {
   c.fillStyle = '#56607e'; rr(c, l.x, l.y, l.w, l.h, 4); c.fill();
   c.fillStyle = on ? '#7fe8c8' : '#ffd166'; c.fillRect(l.x + 2, l.y, l.w - 4, 3);
   c.fillStyle = '#3a4260'; for (let i = 0; i < 4; i++) c.fillRect(l.x + 8 + i * ((l.w - 20) / 3), l.y + 6, 4, 5);
-  const by = l.y + l.h + 12;
-  c.fillStyle = 'rgba(20,16,50,.8)'; rr(c, l.x + l.w / 2 - 18, by - 9, 36, 18, 9); c.fill();
-  c.strokeStyle = on ? '#7fe8c8' : '#ffd166'; c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#fff'; c.font = '900 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText(`${Math.min(l.cnt, 99)}/${l.need}`, l.x + l.w / 2, by + 0.5);
+  badge(c, `${Math.min(l.cnt, 99)}/${l.need}`, l.x + l.w / 2, l.y + l.h + 12, 36, on ? '#7fe8c8' : '#ffd166');
   if (on) { c.fillStyle = '#7fe8c8'; const ay = l.y - 10 - (t * 30) % 10; c.beginPath(); c.moveTo(l.x + l.w / 2 - 6, ay + 6); c.lineTo(l.x + l.w / 2, ay); c.lineTo(l.x + l.w / 2 + 6, ay + 6); c.fill(); }
 }
 function drawMover(c, m) {
@@ -1926,8 +2260,7 @@ function drawMover(c, m) {
 function drawKey(c, x, y, t, alpha) {
   const cx = x + 12, cy = y + 12 + Math.sin(t * 3) * 2;
   c.globalAlpha = (alpha == null ? 1 : alpha) * (0.35 + 0.15 * Math.sin(t * 4));
-  const g = c.createRadialGradient(cx, cy, 2, cx, cy, 22); g.addColorStop(0, 'rgba(255,220,120,.9)'); g.addColorStop(1, 'rgba(255,220,120,0)');
-  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 22, 0, 6.283); c.fill();
+  dspr(c, spr('glow', 44, 44, 22, 22, (q) => { const g = q.createRadialGradient(0, 0, 2, 0, 0, 22); g.addColorStop(0, 'rgba(255,220,120,.9)'); g.addColorStop(1, 'rgba(255,220,120,0)'); q.fillStyle = g; q.fillRect(-22, -22, 44, 44); }), cx, cy);
   c.globalAlpha = alpha == null ? 1 : alpha;
   c.save(); c.translate(cx, cy); c.rotate(-0.5);
   c.strokeStyle = '#7a4a00'; c.lineWidth = 6; c.beginPath(); c.arc(-6, 0, 5.5, 0, 6.283); c.moveTo(0, 0); c.lineTo(12, 0); c.moveTo(8, 0); c.lineTo(8, 5); c.moveTo(12, 0); c.lineTo(12, 4); c.stroke();
@@ -2034,6 +2367,7 @@ function drawArrowUp(c, x, y, t, col) {
 }
 
 /* ---- 鏡頭 ---- */
+let _zq = 0;
 function camTarget() {
   const L = LV, pts = [];
   for (const p of PLAYERS) if (!p.inDoor && (p.local || p.shown)) pts.push(p);
@@ -2046,7 +2380,10 @@ function camTarget() {
   } else { const d = L.doors[0] || { x: L.spawn.x, y: L.spawn.y - 40, w: 40, h: 40 }; minx = d.x; maxx = d.x + d.w; miny = d.y; maxy = d.y + d.h; }
   const padX = 5 * TILE, padY = 3.2 * TILE;
   const zFit = Math.min(VW / (maxx - minx + padX * 2), VH / (maxy - miny + padY * 2));
-  let z = clamp(zFit, zMin, zBase), cx = (minx + maxx) / 2, cy = (miny + maxy) / 2 - TILE;
+  // 遠近分 5 級（有少少黏性），唔會跟住隊友每步都縮放
+  const lv = (v) => clamp(Math.ceil(Math.log(zBase / v) / 0.1195 - 1e-6), 0, 4);
+  let q = lv(clamp(zFit, zMin, zBase)); if (_zq > q && lv(clamp(zFit * 0.95, zMin, zBase)) >= _zq) q = _zq; _zq = q;
+  let z = zBase * Math.exp(-0.1195 * q), cx = (minx + maxx) / 2, cy = (miny + maxy) / 2 - TILE;
   const me = PLAYERS.filter((p) => p.local && !p.inDoor);
   if (zFit < zMin && me.length && S.mode === 'online') {
     const m = me[0], hw = VW / 2 / z - 3 * TILE, hh = VH / 2 / z - 2 * TILE;
@@ -2059,9 +2396,10 @@ function camTarget() {
 }
 function updCam(dt, snap) {
   const t = camTarget();
-  if (snap) { CAM.x = t.x; CAM.y = t.y; CAM.z = t.z; return; }
+  if (snap) { CAM.x = t.x; CAM.y = t.y; CAM.z = t.z; CAM.still = true; return; }
   const k = 1 - Math.exp(-dt * 4.5), kz = 1 - Math.exp(-dt * 2.2);
   CAM.x = lerp(CAM.x, t.x, k); CAM.y = lerp(CAM.y, t.y, k); CAM.z = lerp(CAM.z, t.z, kz);
+  CAM.still = Math.abs(CAM.z - t.z) < t.z * 0.003; if (CAM.still) CAM.z = t.z;
   CAM.shake = Math.max(0, CAM.shake - dt * 3);
 }
 
@@ -2076,7 +2414,7 @@ function render(dt) {
   if (!L) return;
   resolveLooks(); // 隊友改色、改造型隨時會到
   const z = CAM.z, sh = CAM.shake > 0 ? (Math.random() - 0.5) * CAM.shake * 6 : 0;
-  const ox = VW / 2 - CAM.x * z + sh, oy = VH / 2 - CAM.y * z;
+  const ox = Math.round((VW / 2 - CAM.x * z + sh) * DPR) / DPR, oy = Math.round((VH / 2 - CAM.y * z) * DPR) / DPR; // 對正螢幕點
   c.setTransform(DPR * z, 0, 0, DPR * z, DPR * ox, DPR * oy);
   const x0 = CAM.x - VW / 2 / z - TILE, x1 = CAM.x + VW / 2 / z + TILE, y0 = CAM.y - VH / 2 / z - TILE, y1 = CAM.y + VH / 2 / z + TILE;
   const vis = (o, m) => o.x + o.w > x0 - (m || 0) && o.x < x1 + (m || 0) && o.y + (o.h || 0) > y0 - (m || 0) && o.y < y1 + (m || 0);
@@ -2085,12 +2423,11 @@ function render(dt) {
   for (const d of L.doors) if (vis(d, 80)) drawDoor(c, d, t, inside);
   for (const l of L.lifts) drawLift(c, l, t);
   for (const g of L.gates) if (vis(g, 20)) drawGate(c, g, t);
-  drawTiles(c, L, th, x0, y0, x1, y1);
-  drawHazards(c, L, x0, x1);
+  drawGround(c, L, th, x0, y0, x1, y1, DPR * ox, DPR * oy);
   for (const s of L.springs) if (vis(s, 20)) drawSpring(c, s, dt);
   for (const p of L.plates) if (vis(p, 40)) drawPlate(c, p, t);
   for (const m of L.movers) if (vis(m, 20)) drawMover(c, m);
-  for (const b of L.boxes) { if (b.thudFx) { b.thudFx = 0; fxDust(b.x + b.w / 2, b.y + b.h, 8); CAM.shake = Math.max(CAM.shake, b.big ? 0.8 : 0.3); } if (vis(b, 10)) drawBox(c, b); }
+  for (const b of L.boxes) { if (b.thudFx) { b.thudFx = 0; SFX.thud(b.big ? 1 : 0.5); fxDust(b.x + b.w / 2, b.y + b.h, 8); CAM.shake = Math.max(CAM.shake, b.big ? 0.8 : 0.3); } if (vis(b, 10)) drawBox(c, b); }
   for (const h of L.hints) drawHint(c, h, t);
   // 鎖匙
   for (const k of L.keys) {
@@ -2190,7 +2527,7 @@ function pollAll() {
 addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
   if ((e.ctrlKey || e.metaKey) && ['Equal', 'Minus', 'NumpadAdd', 'NumpadSubtract', 'Digit0'].includes(e.code)) { e.preventDefault(); return; }
-  KEYS.add(e.code); KEYP.add(e.code); SFX.unlock();
+  KEYS.add(e.code); KEYP.add(e.code);
   if (S.mode === 'online' || S.mode === 'local') {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (e.code === 'Escape') { if ($('#sm-pop').classList.contains('sm-on')) closePop(); else openMenu(); }
@@ -2201,17 +2538,72 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => KEYS.delete(e.code));
 addEventListener('blur', () => KEYS.clear());
 
+/* ---- 觸控掣位置同大細 ----
+ *   TL ＝ { pad／jump／up: [中心 x 佔畫面闊幾多, 中心 y 佔高幾多, 倍數] }，存 LS tl；冇 ＝ 用 CSS 預設位 */
+const TB = { pad: ['#sm-tpad', 210, 104, 38, '◀ ▶'], jump: ['#sm-tjump', 104, 104, 40, '⤒'], up: ['#sm-tup', 76, 76, 30, '⬆'] };
+let TL = (() => { const a = LS.get('tl', null), o = {}; if (!a || typeof a !== 'object') return null; for (const k of Object.keys(TB)) if (Array.isArray(a[k]) && a[k].every((v) => typeof v === 'number' && isFinite(v))) o[k] = a[k].slice(0, 3); return Object.keys(o).length ? o : null; })();
+function safeIn() { const c = getComputedStyle($('#sm-safe')), f = (k) => parseFloat(c['padding' + k]) || 0; return { l: f('Left'), r: f('Right'), t: f('Top'), b: f('Bottom') }; }
+function tbRect(k) { // 左上角、闊高、倍數；一定成粒喺畫面入面
+  const [, w0, h0] = TB[k], a = TL && TL[k], i = safeIn(), s = a ? clamp(a[2], 0.6, 1.8) : 1, w = w0 * s, h = h0 * s;
+  const d = { pad: [i.l + 18, VH - i.b - 18 - h], jump: [VW - i.r - 22 - w, VH - i.b - 20 - h], up: [VW - i.r - 136 - w, VH - i.b - 34 - h] }[k];
+  const x = a ? a[0] * VW - w / 2 : d[0], y = a ? a[1] * VH - h / 2 : d[1];
+  return { x: clamp(x, 2, Math.max(2, VW - w - 2)), y: clamp(y, 2, Math.max(2, VH - h - 2)), w, h, s };
+}
+function applyTouch() {
+  for (const k of Object.keys(TB)) {
+    const st = $(TB[k][0]).style;
+    if (!TL) { st.left = st.top = st.right = st.bottom = st.width = st.height = st.fontSize = ''; continue; }
+    const r = tbRect(k); st.right = st.bottom = 'auto'; st.left = r.x + 'px'; st.top = r.y + 'px'; st.width = r.w + 'px'; st.height = r.h + 'px'; st.fontSize = TB[k][3] * r.s + 'px';
+  }
+}
+let _ted = null; // 調校緊：{ sel }
+function openTed() {
+  closePop(); _ted = { sel: 'jump' }; TCH.l = TCH.r = TCH.j = TCH.u = TCH.d = false;
+  const el = $('#sm-ted');
+  el.innerHTML = Object.keys(TB).map((k) => `<div class="sm-te" data-te="${k}">${TB[k][4].split(' ').map((c) => `<span>${c}</span>`).join('')}</div>`).join('') +
+    `<div class="sm-tedp"><div><button class="sm-pbtn sm-sq" data-act="te-dn">−</button><b></b><button class="sm-pbtn sm-sq" data-act="te-up">＋</button><button class="sm-pbtn" data-act="te-rs">重設</button><button class="sm-pbtn sm-y" data-act="te-ok">完成</button></div><small>拖去啱手嘅位，撳 − ＋ 改大細</small></div>`;
+  el.classList.add('sm-on'); drawTed();
+}
+function drawTed() {
+  if (!_ted) return;
+  for (const el of $$('.sm-te')) { const k = el.dataset.te, r = tbRect(k); el.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;font-size:${TB[k][3] * r.s}px`; el.classList.toggle('sm-sel', k === _ted.sel); }
+  $('.sm-tedp b').textContent = Math.round(tbRect(_ted.sel).s * 100) + '%';
+}
+function setTb(k, cx, cy, s) { // 改一粒：其他兩粒都一齊記低而家個位，免得一半預設一半自訂
+  if (!TL) { const o = {}; for (const q of Object.keys(TB)) { const r = tbRect(q); o[q] = [(r.x + r.w / 2) / VW, (r.y + r.h / 2) / VH, 1]; } TL = o; }
+  const [, w0, h0] = TB[k], w = w0 * s / 2 + 2, h = h0 * s / 2 + 2;
+  TL[k] = [clamp(cx, w, VW - w) / VW, clamp(cy, h, VH - h) / VH, s];
+  applyTouch(); drawTed();
+}
+const saveTb = () => { LS.set('tl', TL); fitLbar(); };
+function tedAct(a) {
+  if (a === 'te-ok') { _ted = null; $('#sm-ted').classList.remove('sm-on'); $('#sm-ted').innerHTML = ''; saveTb(); return; }
+  if (a === 'te-rs') { TL = null; applyTouch(); saveTb(); drawTed(); return; }
+  const r = tbRect(_ted.sel), s = clamp(Math.round((r.s + (a === 'te-up' ? 0.1 : -0.1)) * 10) / 10, 0.6, 1.8);
+  setTb(_ted.sel, r.x + r.w / 2, r.y + r.h / 2, s); saveTb();
+}
+(function tedSetup() {
+  const el = $('#sm-ted'); let id = null, gx = 0, gy = 0;
+  el.addEventListener('pointerdown', (e) => {
+    const t = e.target.closest('.sm-te'); if (!t || id !== null) return;
+    e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { /* 略過 */ }
+    _ted.sel = t.dataset.te; const r = tbRect(_ted.sel); gx = r.x + r.w / 2 - e.clientX; gy = r.y + r.h / 2 - e.clientY; drawTed();
+  });
+  el.addEventListener('pointermove', (e) => { if (e.pointerId === id && _ted) setTb(_ted.sel, e.clientX + gx, e.clientY + gy, tbRect(_ted.sel).s); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, (e) => { if (e.pointerId === id) { id = null; if (_ted) saveTb(); } }));
+})();
+
 (function touchSetup() {
   const pad = $('#sm-tpad'), [il, ir] = $$('#sm-tpad i'), jb = $('#sm-tjump'), ub = $('#sm-tup');
   let padId = null;
   const padSet = (e) => { const r = pad.getBoundingClientRect(); const left = e.clientX - r.left < r.width / 2; TCH.l = left; TCH.r = !left; il.classList.toggle('sm-hold', left); ir.classList.toggle('sm-hold', !left); };
   const padEnd = (e) => { if (e.pointerId !== padId) return; padId = null; TCH.l = TCH.r = false; il.classList.remove('sm-hold'); ir.classList.remove('sm-hold'); };
-  pad.addEventListener('pointerdown', (e) => { padId = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } padSet(e); SFX.unlock(); e.preventDefault(); });
+  pad.addEventListener('pointerdown', (e) => { padId = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } padSet(e); e.preventDefault(); });
   pad.addEventListener('pointermove', (e) => { if (e.pointerId === padId) padSet(e); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => pad.addEventListener(n, padEnd));
   const btn = (el, on, off) => {
     let id = null;
-    el.addEventListener('pointerdown', (e) => { id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } on(); el.classList.add('sm-hold'); SFX.unlock(); e.preventDefault(); });
+    el.addEventListener('pointerdown', (e) => { id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (x) { /* 略過 */ } on(); el.classList.add('sm-hold'); e.preventDefault(); });
     const end = (e) => { if (e.pointerId !== id) return; id = null; off(); el.classList.remove('sm-hold'); };
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => el.addEventListener(n, end));
   };
@@ -2251,7 +2643,7 @@ function startDemo() {
 function demoCam() {
   const W = LV.W * TILE, H = LV.H * TILE;
   const z = Math.max(VW / W, Math.min(1.15, VH / (10 * TILE)));
-  CAM.z = z; CAM.x = W / 2; CAM.y = H - VH / 2 / z;
+  CAM.z = z; CAM.x = W / 2; CAM.y = H - VH / 2 / z; CAM.still = true;
 }
 
 /* ---- 小工具：彈出視窗、提示、橫額 ---- */
@@ -2297,6 +2689,7 @@ function loadRun(M) {
   rebuildPlayers(true);
   updMovers(); updCam(0, true);
   if (M.ph !== 'lobby') banner(`第 ${lvCode(M.lv | 0)} 關 · ${def.boss ? '👑 大關' : WORLDS[def.wi].name}`, def.name, '', 2300);
+  if (M.ph === 'play') SFX.start();
   updateHud(true);
 }
 function rebuildPlayers(reset) {
@@ -2383,7 +2776,7 @@ function onNetMsg(peer, p, t, via) {
   if (Array.isArray(p.e) && (p.e[0] | 0) !== pr.eSeq) { // 新 Sticker（啱入房嗰陣嘅舊 Sticker 唔播）
     pr.eSeq = p.e[0] | 0; const b = PLAYERS.find((x) => x.peer === peer && !x.local); if (b) showSticker(b, p.e[1] | 0);
   }
-  netTiming(pr, t, now, via === 'd' || !(S.mesh && S.mesh.isOpen(peer)));
+  netTiming(peer, pr, t, now, via === 'd' || via === 'r' ? via : '');
   if (S.isHost) {
     if (p.k === 'p') hostSeat(peer);
   } else if (p.k === 'h') {
@@ -2396,7 +2789,7 @@ function onNetMsg(peer, p, t, via) {
 function onNetGone(peer) {
   const pr = S.peers.get(peer); if (pr) pr.last = 0;
   if (S.isHost) {
-    if (S.M.seats[peer] != null) { const seats = Object.assign({}, S.M.seats); delete seats[peer]; S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); toast(((pr && pr.name) || '有人') + ' 走咗'); }
+    if (S.M.seats[peer] != null) { const seats = Object.assign({}, S.M.seats); delete seats[peer]; S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); toast(((pr && pr.name) || '有人') + ' 走咗'); SFX.leave(); }
   } else if (peer === S.hostPeer) endSession('房主走咗，間房冇咗');
 }
 function hostSeat(peer) {
@@ -2420,13 +2813,16 @@ function netPublish() {
   S.room.set(o);
   fastSend(o);
 }
-// 直連：每格都送（最多每秒 60 次，冇變都送，對方先計得準要等幾耐）。
+// 直連：一對一、三個人每格都送；人多就每秒約 30 次，但一轉方向／起跳／落地即刻送（連送 3 次，通道唔重送）。
+// 對方會自己推算中間嗰啲格，所以送疏啲都一樣順。時間用物理時間 SIMT，位置同時間先啱啱好對得上。
 // 房主狀態（m）變咗連送 5 次（通道唔重送），之後每秒一次；名同版本每秒一次
-const _fs = { t: 0, mStr: '', mLeft: 0, nT: 0 };
+const _fs = { t: 0, mStr: '', mLeft: 0, nT: 0, key: '', burst: 0 };
 function fastSend(o) {
   if (!S.mesh) return;
-  const now = Date.now();
-  if (now - _fs.t < 15) return;
+  const now = SIMT, k = o.pl ? o.pl.slice(4, 7).join() + '|' + o.pl.slice(8).join() : '';
+  if (k !== _fs.key) { _fs.key = k; _fs.burst = 3; }
+  const dt = now - _fs.t; if (dt >= 0 && dt < (S.peers.size > 2 && _fs.burst <= 0 ? 30 : 15)) return;
+  _fs.burst--;
   const f = { k: o.k, r: o.r };
   for (const key of ['pl', 'w', 'e', 'lk']) if (o[key] != null) f[key] = o[key];
   const ms = o.m ? JSON.stringify(o.m) : '';
@@ -2434,8 +2830,8 @@ function fastSend(o) {
   if (now - _fs.nT > 1000) { _fs.nT = now; _fs.mLeft = Math.max(_fs.mLeft, 1); f.n = o.n; f.v = o.v; }
   if (_fs.mLeft > 0 && o.m) { f.m = o.m; _fs.mLeft--; }
   _fs.t = now;
-  const msg = '{"p":' + JSON.stringify(f) + ',"t":' + now + '}';
-  for (const peer of S.peers.keys()) S.mesh.send(peer, msg);
+  const msg = '{"p":' + JSON.stringify(f) + ',"t":' + now.toFixed(1) + '}', wall = Date.now();
+  for (const [peer, pr] of S.peers) if (!S.mesh.send(peer, msg) && !S.isHost && peer !== S.hostPeer && wall - pr.last < 6000) S.mesh.send(S.hostPeer, '{"to":"' + peer + '",' + msg.slice(1)); // 同佢直連唔到 → 請房主轉送
 }
 // 每 0.25 秒：同房每個人開直連；全部都直連到，MQTT 就慢落嚟（每秒一次，俾新入房嘅人見到）
 function meshTick() {
@@ -2445,7 +2841,7 @@ function meshTick() {
   S.meshT = now;
   const act = []; for (const [peer, pr] of S.peers) if (now - pr.last < 6000) act.push(peer);
   S.mesh.tick(act);
-  S.room.setIv(act.length && act.every((peer) => S.mesh.isOpen(peer)) ? 1000 : 50);
+  S.room.setIv(act.length && act.every((peer) => S.mesh.isOpen(peer) || now - (S.peers.get(peer).viaT || 0) < 1000) ? 1000 : 50);
 }
 function netState() { // 'p2p' 全部直連／'mix' 有啲經伺服器／'relay' 全部經伺服器
   if (!S.mesh) return 'relay';
@@ -2484,8 +2880,9 @@ async function createRoom(resume) {
       const hub = getHub(brokerOf(resume.code));
       if (await waitConn(hub, 6000)) code = resume.code;
     } else {
-      for (let i = 0; i < BROKERS.length && !code; i++) {
-        const hub = getHub(i);
+      const first = await raceBroker(5000);
+      for (let j = 0; j < BROKERS.length && !code; j++) {
+        const i = (first + j) % BROKERS.length, hub = getHub(i);
         if (!(await waitConn(hub, 4500))) continue;
         for (let tries = 0; tries < 3 && !code; tries++) {
           const c = genCode(i), probe = hub.join('r' + c, 50);
@@ -2595,7 +2992,13 @@ function updateHud(force) {
 }
 // 觸控機：等候區條放喺兩邊觸控掣中間；位唔夠就升高
 function fitLbar() {
-  const l = $('#sm-lbar'); l.classList.remove('sm-up');
+  const l = $('#sm-lbar'); l.classList.remove('sm-up'); l.style.cssText = '';
+  if (IS_TOUCH && TL && l.firstChild) {
+    l.style.left = l.style.right = '8px';
+    const w = [...l.children].reduce((a, c) => a + c.offsetWidth + 8, 0), h = l.offsetHeight + 8, x0 = (VW - w) / 2, rs = Object.keys(TB).map(tbRect);
+    for (let b = 18; b < VH - h - 60; b += 8) { const y0 = VH - b - h; if (!rs.some((r) => x0 < r.x + r.w && x0 + w > r.x && y0 < r.y + r.h && y0 + h > r.y)) { l.style.bottom = b + 'px'; return; } }
+    l.style.bottom = '18px'; return;
+  }
   if (IS_TOUCH && l.firstChild && l.scrollWidth > l.clientWidth + 1) l.classList.add('sm-up');
 }
 addEventListener('resize', () => setTimeout(fitLbar, 60));
@@ -2603,6 +3006,9 @@ function srcLabel(s) { return s === 'k1' ? 'WASD' : s === 'k2' ? '方向鍵' : s
 function uiTick() {
   updateHud(false); meshTick();
   const M = S.M || {};
+  const lvM = (S.mode === 'online' || S.mode === 'local') && M.ph && M.ph !== 'lobby' ? LEVELS[M.lv | 0] : null;
+  SFX.song(lvM ? 1 + lvM.wi : 0, lvM && lvM.boss ? 1.08 : 1); // 每個世界一首歌；第 5 關快啲
+  if (!lvM && S.isHost && S.mode !== 'demo') SFX.prep(1 + (LEVELS[S.lvSel | 0] || LEVELS[0]).wi);
   if (M.ph && M.ph !== 'lobby') {
     const hk = PLAYERS.map((p) => p.slot + (p.inDoor ? 'i' : 'o') + p.ci).join();
     if (hk !== _headKey) {
@@ -2632,9 +3038,9 @@ function peerRows() {
   const now = Date.now(), seats = (S.M && S.M.seats) || {}, rows = [];
   for (const [peer, pr] of S.peers) {
     if (now - pr.last > 6000 || seats[peer] == null) continue;
-    const p2p = S.mesh && S.mesh.isOpen(peer), rtt = p2p ? S.mesh.rtt(peer) : -1;
+    const p2p = S.mesh && S.mesh.isOpen(peer), ow = p2p ? S.mesh.half(peer) : now - (pr.viaT || 0) < 1500 ? S.mesh.half(S.hostPeer) + (pr.viaOw || 0) : 0;
     const b = PLAYERS.find((x) => x.peer === peer), col = b ? pcol(b).b : PCOL[seats[peer] % 6].b;
-    rows.push(`<div><i style="background:${col}"></i>${esc(pr.name || '麻糬')}<span>${p2p ? '🟢 直連' + (rtt >= 0 ? ' ' + Math.round(rtt / 2) + ' ms' : '') : '🟡 經伺服器'}</span></div>`);
+    rows.push(`<div><i style="background:${col}"></i>${esc(pr.name || '麻糬')}<span>${(p2p ? '🟢 直連' : ow ? '🔵 經房主' : '🟡 經伺服器') + (ow ? ' ' + Math.max(1, Math.round(ow)) + ' ms' : '')}</span></div>`);
   }
   return rows.join('') || '<div style="opacity:.7">未有隊友</div>';
 }
@@ -2699,7 +3105,8 @@ function openMenu() {
   let h = `<button class="sm-x" data-act="close">✕</button><h3>☰</h3><div class="sm-menu2">`;
   if (S.mode === 'online') h += `<div class="sm-plist">${peerRows()}</div>`;
   if (S.isHost && inPlay) h += `<button class="sm-pbtn sm-y" data-act="restart">🔁 重新開始呢關</button><button class="sm-pbtn" data-act="tolobby">🏠 返等候區揀關</button>`;
-  h += `<button class="sm-pbtn" data-act="snd">${OPT.snd ? '🔊 聲音：開' : '🔈 聲音：關'}</button>`;
+  h += volRows();
+  if (IS_TOUCH) h += '<button class="sm-pbtn" data-act="ted">🎮 調校觸控掣</button>';
   h += `<button class="sm-pbtn sm-r" data-act="leave">🚪 離開房間</button></div>`;
   pop(h);
 }
@@ -2746,10 +3153,17 @@ function openName(then) {
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); act('name-ok'); } });
   setTimeout(() => { try { inp.focus(); } catch (e) { /* 略過 */ } }, 50);
 }
+// 音量：撳邊格就幾大聲；🔇 ＝ 靜音。就地更新（WEB-39）
+const volRows = () => [['vm', '🎵 音樂'], ['vs', '🔊 音效']].map(([k, n]) => `<div class="sm-set">${n}<span class="sm-vol" data-v="${k}"><button data-act="${k}-0">🔇</button>${[1, 2, 3, 4, 5].map((i) => `<button data-act="${k}-${i}" class="${i <= OPT[k] ? 'sm-onn' : ''}"><i style="height:${20 + i * 15}%"></i></button>`).join('')}</span></div>`).join('');
+function setVol(k, v) {
+  OPT[k] = clamp(v | 0, 0, 5); LS.set(k, OPT[k]); SFX.vol(); if (k === 'vs') SFX.jump();
+  $$(`.sm-vol[data-v="${k}"] button`).forEach((b, i) => b.classList.toggle('sm-onn', i > 0 && i <= OPT[k]));
+}
 function openSettings() {
   pop(`<button class="sm-x" data-act="close">✕</button><h3>設定</h3>
     <div class="sm-set">名<button class="sm-pbtn" data-act="rename">${esc(myName())} ✎</button></div>
-    <div class="sm-set">聲音<button class="sm-tog ${OPT.snd ? 'sm-onn' : ''}" data-act="snd2"></button></div>
+    ${volRows()}
+    ${IS_TOUCH ? '<div class="sm-set">🎮 觸控掣<button class="sm-pbtn" data-act="ted">位置同大細 ✎</button></div>' : ''}
     <div class="sm-set">靚畫面<button class="sm-tog ${OPT.hq ? 'sm-onn' : ''}" data-act="hq"></button></div>
     <div class="sm-set" style="opacity:.7;font-size:14px">版本<span>${esc(VER)}</span></div>
     <div style="text-align:center;opacity:.7;font-size:13px;margin-top:10px">Bill Chiu 開發</div>`);
@@ -2767,7 +3181,7 @@ function openHow() {
     `</div><div style="margin-top:14px;font-size:14px;line-height:1.7;opacity:.9">
     ⌨️ 電腦：← → 或 A D 行，↑ W Space 跳，喺門口撳 ↑ 入門，↓ 出門，數字 1–8 出 Sticker<br>
     🎮 同一部機：1P 用 WASD＋Space，2P 用方向鍵＋Enter，手掣撳 A 加入<br>
-    📱 手機：打橫玩，左邊撳住行，右邊大掣跳，門口出 ⬆ 掣<br>
+    📱 手機：打橫玩，左邊撳住行，右邊大掣跳，門口出 ⬆ 掣；⚙️ 或者 ☰ 可以改掣嘅位置同大細<br>
     👥 開房得 4 位數房號，朋友撳「入房」輸入，或者打開分享連結（最多 ${MAX_SEATS} 人）</div>`);
 }
 function act(a, el) {
@@ -2790,7 +3204,9 @@ function act(a, el) {
     OPT.name = v || myName(); LS.set('name', OPT.name);
     const f = _afterName; _afterName = null; closePop(); if (f) f(); return;
   }
-  if (a === 'snd' || a === 'snd2') { OPT.snd = !OPT.snd; LS.set('snd', OPT.snd); if (OPT.snd) SFX.unlock(); if (a === 'snd') openMenu(); else openSettings(); return; }
+  if (a === 'ted') { openTed(); return; }
+  if (a.startsWith('te-')) { tedAct(a); return; }
+  if (a.startsWith('vm-') || a.startsWith('vs-')) { setVol(a.slice(0, 2), +a.slice(3)); return; }
   if (a === 'hq') { OPT.hq = !OPT.hq; LS.set('hq', OPT.hq); resize(); openSettings(); return; }
   if (a === 'menu') { openMenu(); return; }
   if (a === 'leave') { leaveRoom(); return; }
@@ -2811,7 +3227,7 @@ function act(a, el) {
     if (_code.length === 4) { const c = _code; setTimeout(() => { if ($('.sm-codebox') && _code === c) { closePop(); joinRoom(c); } }, 250); }
   }
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; SFX.unlock(); SFX.tap(); try { b.blur(); } catch (x) { /* 略過 */ } act(b.dataset.act, b); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; SFX.tap(); try { b.blur(); } catch (x) { /* 略過 */ } act(b.dataset.act, b); });
 document.addEventListener('keydown', (e) => {
   if (!$('.sm-codebox')) return;
   if (/^Digit\d$|^Numpad\d$/.test(e.code)) act('k-' + e.code.slice(-1));
@@ -2831,9 +3247,13 @@ function shareRoom() {
 /* ---- 手機設定：高度、唔熄螢幕、擋放大、自動更新 ---- */
 function resize() {
   VW = Math.max(1, window.innerWidth); VH = Math.max(1, window.innerHeight);
+  // 大螢幕 4K 每格要填 800 幾萬點：封頂 370 萬點（流暢模式 160 萬），自動降質再乘細啲
   DPR = Math.min(OPT.hq ? 2 : 1.25, window.devicePixelRatio || 1);
-  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
-  _bgKey = '';
+  DPR = Math.max(0.5, Math.min(DPR, Math.sqrt((OPT.hq ? 3.7e6 : 1.6e6) / (VW * VH))) * QK[_qi]);
+  const w = Math.round(VW * DPR), h = Math.round(VH * DPR), ts = clamp(Math.min(VH / (11.5 * TILE), VW / (17 * TILE)) * DPR, 0.75, 3);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  applyTouch(); drawTed();
+  if (Math.abs(ts - TS) > 0.01) { TS = ts; for (const s of SPR.values()) s.im.width = 1; SPR.clear(); dropChunks(); }
 }
 function fixAppH() {
   document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px');
@@ -2856,15 +3276,13 @@ document.addEventListener('selectstart', (e) => { if (!(e.target && e.target.tag
 document.addEventListener('dragstart', (e) => e.preventDefault());
 window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 cv.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
-cv.addEventListener('pointerdown', () => SFX.unlock());
-document.addEventListener('pointerdown', () => SFX.unlock(), true);
 window.addEventListener('resize', fixAppH);
 window.addEventListener('orientationchange', fixAppH);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) return;
+  if (document.hidden) { SFX.sleep(); return; }
   fixAppH();
   if (_hub) _hub.kick();
-  SFX.markBad();
+  SFX.markBad(); SFX.wake();
   if (_wlWant) wakeLock(true);
   verCheck();
 });
@@ -2887,21 +3305,24 @@ async function verCheck() {
 
 /* ---- 主迴圈 ---- */
 let _last = performance.now(), _acc = 0, _stamp = 0;
-const TRK = { k: [], d: [], cp: -1, pl: [], g: [] };
+const TRK = { k: [], d: [], cp: -1, pl: [] };
 function trackEvents() {
   const L = LV;
   L.keys.forEach((k, i) => { const h = k.holder ? k.holder.slot : -1; if (TRK.k[i] !== undefined && h >= 0 && TRK.k[i] < 0 && !k.used) { SFX.key(); fxSparkle(k.dx + 12, k.dy + 12, '#ffd166', 12); } TRK.k[i] = h; });
   L.doors.forEach((d, i) => { if (TRK.d[i] === false && d.open) { SFX.unlockDoor(); fxSparkle(d.x + d.w / 2, d.y + d.h / 2, '#ffe9a0', 18); CAM.shake = 0.6; } TRK.d[i] = d.open; });
   if (L.cp > TRK.cp && TRK.cp !== -2) { const f = L.cps[L.cp]; if (f) { SFX.cp(); fxSparkle(f.x + 12, f.y - 44, '#7fe8c8', 10); } }
   TRK.cp = L.cp;
-  L.plates.forEach((p, i) => { if (TRK.pl[i] === false && p.on) SFX.plate(); TRK.pl[i] = p.on; });
-  L.gates.forEach((g, i) => { const o = g.open > 0.02; if (TRK.g[i] === false && o) SFX.gate(); TRK.g[i] = o; });
+  L.plates.forEach((p, i) => { if (TRK.pl[i] === false && p.on) SFX.plate(); else if (TRK.pl[i] === true && !p.on) SFX.unplate(); TRK.pl[i] = p.on; });
+  L.gates.forEach((g) => { const d = g.open - (g.o0 || 0); if (d > 0.001) { if (g.sd !== 1) { g.sd = 1; SFX.gate(); } } else if (d < -0.001) { if (g.sd !== -1) { g.sd = -1; SFX.shut(); } } else g.sd = 0; g.o0 = g.open; });
+  L.lifts.forEach((l) => { const up = l.cnt >= l.need && l.y > l.y1 + 2; if (up && !l.upS) SFX.lift(); l.upS = up; });
 }
-function resetTrack() { TRK.k = LV.keys.map((k) => (k.holder ? k.holder.slot : -1)); TRK.d = LV.doors.map((d) => d.open); TRK.cp = LV.cp; TRK.pl = LV.plates.map((p) => p.on); TRK.g = LV.gates.map((g) => g.open > 0.02); }
+function resetTrack() { TRK.k = LV.keys.map((k) => (k.holder ? k.holder.slot : -1)); TRK.d = LV.doors.map((d) => d.open); TRK.cp = LV.cp; TRK.pl = LV.plates.map((p) => p.on); }
 let _trkRun = -1;
 function step(dt) {
   if (!LV) return;
-  const now = Date.now(), stamp = ++_stamp;
+  const now = SIMT, stamp = ++_stamp;
+  for (const o of moving()) { o.px = o.x; o.py = o.y; }
+  CAM.px = CAM.x; CAM.py = CAM.y; CAM.pz = CAM.z;
   if (_trkRun !== S.run + (S.mode || '')) { _trkRun = S.run + (S.mode || ''); resetTrack(); }
   updMovers(); tickIp(dt);
   if (S.isHost) hostWorld(dt); else interpWorld(now);
@@ -2916,16 +3337,53 @@ function step(dt) {
   if (S.isHost && S.mode !== 'demo') hostPhaseTick();
   netPublish();
 }
-function frame() {
+/* 順滑：物理固定每秒 60 步，但螢幕可能 60／90／120／144Hz，rAF 時間又會前後差少少；
+ *   唔執就會有時一格行 0 步、有時行 2 步，角色郁起上嚟一窒一窒（睇落似跌 FPS）。
+ *   1) 量螢幕每格幾耐，將每格時間執做整數格；2) 物理行到畫面時間為止，差嗰少少就畫喺上一步同今步之間 */
+const PACE = { d: [], per: STEP, k: 0 };
+function paceDt(raw) {
+  const q = PACE;
+  if (raw > 0.003 && raw < 0.06) { q.d.push(raw); if (q.d.length > 41) q.d.shift(); if (++q.k % 12 === 0 && q.d.length > 10) q.per = q.d.slice().sort((a, b) => a - b)[q.d.length >> 1]; }
+  let p = q.per;
+  for (const m of [0.25, 1 / 3, 0.5, 1, 2, 3]) if (Math.abs(p / (STEP * m) - 1) < 0.035) { p = STEP * m; break; }
+  const n = Math.round(raw / q.per);
+  return n >= 1 && Math.abs(raw / q.per - n) < 0.35 ? n * p : raw;
+}
+const _mv = [];
+function moving() { const L = LV; _mv.length = 0; for (const p of PLAYERS) _mv.push(p); for (const o of L.boxes) _mv.push(o); for (const o of L.lifts) _mv.push(o); for (const o of L.movers) _mv.push(o); return _mv; }
+function renderAt(f, dt) {
+  if (f > 0.995 || !LV) { render(dt); return; }
+  const mv = moving(), cx = CAM.x, cy = CAM.y, cz = CAM.z;
+  for (const o of mv) { o.rx = o.x; o.ry = o.y; if (o.px != null && Math.abs(o.x - o.px) < 40 && Math.abs(o.y - o.py) < 40) { o.x = lerp(o.px, o.x, f); o.y = lerp(o.py, o.y, f); } }
+  if (CAM.pz) { CAM.x = lerp(CAM.px, cx, f); CAM.y = lerp(CAM.py, cy, f); CAM.z = lerp(CAM.pz, cz, f); }
+  try { render(dt); } finally { for (const o of mv) { o.x = o.rx; o.y = o.ry; } CAM.x = cx; CAM.y = cy; CAM.z = cz; }
+}
+/* 自動降質：玩緊嗰陣平均每格慢過 21 毫秒夠 2 秒 → 解像度同裝飾降一級；
+ *   降完冇快到（例如省電模式鎖死 30fps）就升返，一分鐘內唔再試 */
+const AQ = { n: 0, sum: 0, prev: 0, hold: 0 };
+function autoQ(raw) {
+  if (raw > 0.2 || document.hidden) { AQ.n = AQ.sum = 0; return; }
+  AQ.n++; AQ.sum += raw; if (AQ.sum < 2) return;
+  const avg = AQ.sum / AQ.n, now = performance.now(); AQ.n = AQ.sum = 0;
+  if (AQ.prev) { // 啱啱降咗，睇有冇用
+    const ok = avg < AQ.prev * 0.88; AQ.prev = 0;
+    if (!ok) { _qi--; resize(); AQ.hold = now + 60000; return; }
+  }
+  if (avg > 0.021 && _qi < QK.length - 1 && now > AQ.hold && !$('#sm-pop').classList.contains('sm-on')) { AQ.prev = avg; _qi++; resize(); }
+}
+let _clk = Date.now();
+function frame(ts) {
   requestAnimationFrame(frame);
-  const now = performance.now();
-  let dt = (now - _last) / 1000; _last = now;
-  if (dt > 0.25) dt = 0.25;
+  const now = ts > 0 ? ts : performance.now();
+  const raw = Math.max(0, (now - _last) / 1000); _last = now;
+  const dt = Math.min(0.25, paceDt(raw));
+  autoQ(raw);
+  _clk += dt * 1000; const err = Date.now() - _clk; _clk += Math.abs(err) > 120 ? err : clamp(err * 0.03, -1, 1);
   pollAll();
   _acc += dt; let n = 0;
-  while (_acc >= STEP && n < 5) { step(STEP); _acc -= STEP; n++; }
-  if (n >= 5) _acc = 0;
-  try { render(dt); } catch (e) { console.error(e); }
+  while (_acc > 1e-5 && n < 5) { _acc -= STEP; SIMT = _clk - _acc * 1000; step(STEP); n++; }
+  if (_acc > 0) _acc = 0;
+  try { renderAt(1 + _acc / STEP, dt); } catch (e) { console.error(e); }
   uiTick();
 }
 
@@ -2941,7 +3399,7 @@ function boot() {
   } else if (r && /^\d{4}$/.test(r)) {
     needName(() => { closePop(); joinRoom(r); });
   } else setTimeout(verCheck, 1500);
-  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH, netState, setLook, showSticker, rt: () => _rt };
+  window.__SM = { S, get LV() { return LV; }, get PLAYERS() { return PLAYERS; }, LEVELS, WORLDS, parseLevel, moverS, CAM, hostStart, addLocal, KEYS, TCH, netState, setLook, showSticker, SFX, rt: () => _rt, q: () => ({ qi: _qi, DPR, per: PACE.per, chunks: CKS.m.size, sprites: SPR.size }) };
 }
 boot();
 </script>
