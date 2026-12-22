@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-22-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-22-02'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -179,6 +179,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-lv .sm-star{font-size:14px;color:var(--gold)}
 .sm-lvgrid.sm-g5{grid-template-columns:repeat(5,1fr)}
 .sm-g5 .sm-lv{aspect-ratio:3/4}
+.sm-lv em{font-style:normal}
 .sm-lv .sm-code{font-size:15px;opacity:1;color:var(--gold)}
 .sm-lv.sm-sel .sm-code{color:#5a2a00}
 .sm-back{position:absolute;left:12px;top:12px;height:40px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.12);font-size:16px;font-weight:900}
@@ -211,6 +212,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-tc .sm-lvpick .sm-n{width:30px;height:30px;font-size:16px;border-radius:10px}
 .sm-tc .sm-go{height:50px;padding:0 16px;font-size:18px;border-radius:16px}
 .sm-tc .sm-wait{height:46px;padding:0 16px;font-size:15px}
+@media (max-width:480px){.sm-lvgrid,.sm-lvgrid.sm-g5{grid-template-columns:repeat(3,1fr)}}
 @media (max-height:500px){
   .sm-card{padding:14px 18px;border-radius:22px}
   .sm-card h3{font-size:18px;margin-bottom:8px}
@@ -236,6 +238,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .sm-lvgrid{gap:8px}
   .sm-lv{aspect-ratio:auto;height:80px;border-radius:16px}
   .sm-lv b{font-size:24px}
+  .sm-card.sm-wcard{width:min(95vw,780px);padding:12px 14px}
+  .sm-wg{grid-template-columns:repeat(8,1fr);gap:6px}
+  .sm-wg .sm-lv{height:clamp(96px,30vh,124px);border-radius:14px;padding:0}
+  .sm-wg .sm-lv span{font-size:12px;line-height:1.2;text-align:center;white-space:nowrap}
+  .sm-wg .sm-lv em{display:block;font-size:13px;color:var(--gold)}
+  .sm-wg .sm-lv.sm-sel em{color:inherit}
+  .sm-wg .sm-lv .sm-star{font-size:10px;letter-spacing:-.5px}
   .sm-how canvas{width:52px;height:52px}
   .sm-how div{padding:8px;font-size:14px}
   .sm-in{height:46px;font-size:20px}
@@ -358,6 +367,14 @@ const SONGS = [
   { k: 58, sc: LYD, bpm: 134, lead: 'tri', dr: 'pop', ch: '12126225', m: '1358..532469..641358..859.8.6.4.6.8.a.8.9.6.4.2.4.6.8.6.5-.5.5..' }, // 彈彈森林
   { k: 63, sc: MAJ, bpm: 94, lead: 'flute', dr: 'soft', pad: 1, ch: '13456341', m: '5---8---7-5-3---6---8-6-5------.a---8---7-5-7-8-6-4-6-5-5---1---' }, // 浮雲天空
   { k: 60, sc: MAJ, bpm: 138, lead: 'sq', dr: 'drive', pad: 1, ch: '64156455', m: '6.6.8.6.4.4.6.8.5.5.3.5.9.8.7.5.a.a.8.6.8.6.4.6.7.8.9.7.5---z-2-' }, // 大合作城
+  { k: 57, sc: MAJ, bpm: 128, lead: 'pluck', dr: 'pop', ch: '16451625', m: '1.3.5.3.6.5.3.2.4.6.8.6.5---3-..2.4.6.4.7.6.5.4.3.5.3.2.1---....' }, // 色彩王國
+  { k: 61, sc: MAJ, bpm: 100, lead: 'bell', dr: 'soft', pad: 1, ch: '16341425', m: '8-5-3-5-a-9-8---6-8-b-a-9-7-5---4-6-8-6-5-3-1---2-4-7-9-8-------' }, // 鐘聲山城
+  { k: 56, sc: DOR, bpm: 106, lead: 'horn', dr: 'march', ch: '14171471', m: '1-.13-4-5---4-3-4-.46-7-8---7-5-6-.65-4-3---1-3-2-4-5-7-1---....' }, // 天秤谷
+  { k: 53, sc: MIN, bpm: 122, lead: 'pluck', dr: 'mech', ch: '13421651', m: '1.5.1.5.3.7.3.7.4.8.4.8.2.6.2.6.1.3.5.8.7.5.3.5.6.5.4.2.1-5-1---' }, // 傳送迷宮
+  { k: 59, sc: LYD, bpm: 90, lead: 'flute', dr: 'soft', pad: 1, ch: '15142531', m: '5---4-3-1---3-4-5---8---7-5-6---4---6-8-9---8-6-7-5-4-2-3-------' }, // 光之遺跡
+  { k: 60, sc: MAJ, bpm: 136, lead: 'tri', dr: 'pop', ch: '14151465', m: '5.6.8.6.5.3.2.3.4.6.8.9.8.6.5...3.5.8.a.9.8.7.5.6.4.2.4.5.7.8---' }, // 風車高原
+  { k: 55, sc: DOR, bpm: 120, lead: 'bell', dr: 'mech', ch: '11443751', m: '1.1.5.1.4.1.3.1.2.2.6.2.5.2.4.2.3.3.7.3.8.7.5.3.4.5.7.5.8---1---' }, // 時光鐘城
+  { k: 57, sc: MIN, bpm: 142, lead: 'sq', dr: 'drive', pad: 1, ch: '16374651', m: '8.7.8.a.9.7.5.7.6.5.6.8.7.5.4.5.a.9.8.9.c.a.8.7.6.8.9.b.a---8---' }, // 解謎宮殿
 ];
 const SFX = (() => {
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -494,6 +511,15 @@ const SFX = (() => {
     thud(v) { noise(0.16, 0.16 * (v || 1), 180); tone(110, 50, 0.18, 'sine', 0.16 * (v || 1)); },
     lift() { tone(196, 294, 0.3, 'triangle', 0.08); },
     start() { notes([392, 523, 659, 784], 'square', 0.045, 0.09); },
+    // 第 9–16 世界
+    bell(j, k) { const f = [523, 659, 784, 988, 1175, 1319][j % 6]; tone(f, 0, 0.7, 'sine', 0.13 * (k || 1)); tone(f * 2.76, 0, 0.25, 'sine', 0.03 * (k || 1)); tone(f * 2, 0, 0.45, 'triangle', 0.03 * (k || 1)); },
+    buzz() { tone(180, 120, 0.3, 'sawtooth', 0.07); tone(190, 125, 0.3, 'square', 0.03); },
+    tp() { tone(300, 1400, 0.16, 'sine', 0.1); tone(1500, 500, 0.2, 'triangle', 0.06, 0.12); },
+    lamp() { tone(1200, 1500, 0.06, 'sine', 0.08); noise(0.03, 0.05, 4000); },
+    wind() { noise(0.7, 0.07, 500); noise(0.5, 0.05, 900, 0.2); },
+    rec() { tone(880, 0, 0.1, 'square', 0.04); tone(880, 0, 0.1, 'square', 0.04, 0.2); },
+    clone() { notes([523, 784, 1047, 784], 'sine', 0.1, 0.07); tone(200, 900, 0.35, 'triangle', 0.05); },
+    solve() { notes([659, 831, 988, 1319], 'triangle', 0.11, 0.09); tone(330, 0, 0.5, 'sine', 0.07); },
     cp() { notes([660, 880, 1100], 'triangle', 0.1, 0.08); },
     clear() { duck(3); notes([523, 659, 784, 1047, 784, 1047, 1319], 'triangle', 0.12, 0.1); notes([262, 330, 392, 523], 'sine', 0.09, 0.2); noise(0.5, 0.04, 5000, 0.6); },
     tap() { tone(900, 1200, 0.06, 'sine', 0.07); },
@@ -527,11 +553,11 @@ const SFX = (() => {
     info: () => ({ st: ac ? ac.state : 'none', bad, want, rate, playing: cur ? cur.id : null, cached: [...cache.keys()] }),
     render: renderSong, ctx: () => ({ ac, sBus, mBus }),
   };
-  const GAP = { step: 110, land: 60, push: 160, thud: 80 };
-  for (const [k, f] of Object.entries(F)) api[k] = (v) => {
+  const GAP = { bell: 25, solve: 200, tp: 60, step: 110, land: 60, push: 160, thud: 80 };
+  for (const [k, f] of Object.entries(F)) api[k] = (v, v2) => {
     if (OPT.vs <= 0) return;
     const n = performance.now(); if (n - (last[k] || -1e9) < (GAP[k] || 35)) return; last[k] = n;
-    if (run()) { try { f(v); } catch (e) { /* 略過 */ } } else if (ac) pend = [() => f(v), n]; // 第一下撳：等聲開咗即刻補返
+    if (run()) { try { f(v, v2); } catch (e) { /* 略過 */ } } else if (ac) pend = [() => f(v, v2), n]; // 第一下撳：等聲開咗即刻補返
   };
   for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, unlock, { capture: true, passive: true });
   return api;
@@ -840,6 +866,16 @@ function mkMap(w, h) {
   };
   return { m, rows: () => g.map((r) => r.join('')) };
 }
+/* 謎題亂數：同一局每部機用同一個種子，所以邊道門啱、邊個踩邊個掣，大家都一樣；重新開關會變 */
+function mkRnd(seed) {
+  const memo = {}, gen = (k) => { let a = (Math.imul(seed | 0, 2654435761) ^ Math.imul(k + 11, 40503 * 7919)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  return {
+    gen, int: (k, m) => Math.floor(gen(k)() * m),
+    perm: (k, m) => memo[k + '|' + m] || (memo[k + '|' + m] = (() => { const r = gen(k), a = Array.from({ length: m }, (_, i) => i); for (let i = m - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })()),
+    // 旋律：len 粒音，唔會連續兩粒一樣
+    seq: (k, len, m) => { const r = gen(k), a = []; while (a.length < len) { const v = Math.floor(r() * m); if (v !== a[a.length - 1]) a.push(v); } return a; },
+  };
+}
 const DEF_LEGEND = {
   o: { t: 'box', w: 1, h: 1, wt: 1 },
   O: { t: 'box', w: 2, h: 2, wt: (n) => Math.min(n, 3) },
@@ -854,7 +890,7 @@ const LOBBY = {
     m.put(36, 10, 'L'); m.fill(39, 7, 43, 7, '-');
   },
 };
-/* ---- 段落拼關：40 關 ＝ 8 個世界 × 5 關；每關由一段段機關由左至右砌 ----
+/* ---- 段落拼關：80 關 ＝ 16 個世界 × 5 關；每關由一段段機關由左至右砌 ----
  *   B.c ＝ 砌到邊一格，B.f ＝ 而家地面嗰行（人企喺 f-1）
  *   合作機關前面留 4 格平地俾大家排隊；def._segs 記低每段位置（自動測試機械人照住行）
  *   一定要做到：全隊每個人（包括最後嗰個）都過到；疊人最多 3 個（第 4 個跳唔上）
@@ -913,12 +949,150 @@ const SEG = {
   elev(B, o) { const h = o.h || 5; B.gr(0, 4); B.o(5, B.f, { t: 'mover', w: 3, dx: 0, dy: -h, per: o.per || 6, dw: 0.2 }); B.f -= h; B.gr(8, 13); B.c += 14; },
   // 兩塊細浮台輪流搭
   pair(B, o) { const per = o.per || 5; B.gr(0, 4); B.o(5, B.f, { t: 'mover', w: 2, dx: 4, dy: 0, per, dw: 0.2 }); B.o(11, B.f, { t: 'mover', w: 2, dx: 4, dy: 0, per, dw: 0.2, ph: 0.5 }); B.gr(17, 22); B.c += 23; },
+  /* ---- 第 9–16 世界：合作解謎 ---- 數值可以寫 (n, R) => …，R ＝ 謎題亂數 */
+  // 色石橋：石只有嗰隻色嘅人企得穩；佢過去撳掣，大家先有橋
+  cstone(B, o) {
+    const lk = B.link(), k = o.k || 1, w = 2 + 4 * k, who = B.who(); B.gr(0, 4); B.gr(5 + w, 10 + w); if (o.hint) B.hint(2, 'color', 5);
+    B.o(5, B.f, { t: 'cb', w, link: lk, hp: 12 }); for (let j = 0; j < k; j++) B.o(7 + 4 * j, B.f, { t: 'cb', w: 2, who });
+    B.o(7 + w, B.f - 1, { t: 'plate', w: 1, need: 1, link: lk, latch: 1, btn: 1 }); B.c += 11 + w;
+  },
+  // 認人掣：每個掣有一個人嘅樣，個個企啱自己嗰個，閘先開（開咗唔會再閂）
+  faces(B, o) {
+    const lk = B.link(), q = B.q(); B.gr(0, 27); if (o.hint) B.hint(1, 'face', 5);
+    for (let j = 0; j < 6; j++) B.o(4, B.f - 1, { t: 'plate', w: 2, need: 1, link: lk, all: 1, latch: 1, who: (n, R) => R.perm(q, n)[j], shift: (n) => j * Math.floor(18 / n), if: (n) => n > j });
+    B.wg(23, 3, { link: lk }); B.c += 28;
+  },
+  // 色磚塔：A 企上自己色嘅磚做梯，B 踩住 A 個頭上去自己色嘅磚，再上塔頂撳掣開隧道
+  ctower(B, o) {
+    const lk = B.link(), f = B.f, a = B.who(), b = B.who(); B.gr(0, 15); B.fill(3, f - 1, 4, f - 1); B.fill(4, f - 2, 4, f - 2); if (o.hint) B.hint(1, 'ladder', 7);
+    B.o(5, f - 2, { t: 'cb', w: 2, who: a }); B.o(7, f - 5, { t: 'cb', w: 2, who: b }); B.o(5, f - 4, { t: 'cb', w: 1, who: a, if: (n) => n === 1 });
+    B.fill(9, f - 6, 12, f - 2); B.o(9, f - 1, { t: 'gate', link: lk, h: 1 }); B.o(10, f - 7, { t: 'plate', w: 1, need: 1, link: lk, latch: 1, btn: 1 }); B.c += 16;
+  },
+  // 色門籠：只有嗰隻色嘅人入得去拎鎖匙
+  ccage(B) { const f = B.f; B.gr(0, 15); B.fill(6, f - 2, 12, f - 2); B.put(12, f - 1, '#'); B.o(6, f - 1, { t: 'cb', w: 1, who: B.who(), inv: 1 }); B.put(10, f - 1, 'K'); B.c += 16; },
+  // 齊頂鐘：每人一個鐘，要喺 1.4 秒內全部頂響
+  chime(B, o) {
+    const lk = B.link(), pz = B.pz(); B.gr(0, 27); if (o.hint) B.hint(1, 'bells', 5);
+    for (let j = 0; j < 6; j++) B.o(5, B.f - 1, { t: 'bell', pz, j, shift: (n) => j * Math.floor(18 / n), if: (n) => n > j });
+    B.o(13, B.f - 7, { t: 'puz', id: pz, kind: 'chime', link: lk, win: 1.4 }); B.wg(23, 3, { link: lk }); B.c += 28;
+  },
+  // 高鐘：要疊夠人先頂到
+  highbell(B, o) { const lk = B.link(), pz = B.pz(); B.gr(0, 14); if (o.hint) B.hint(2, 'highbell', 5); B.o(6, B.f - 1, { t: 'bell', pz, j: 2, high: 1 }); B.o(6, B.f - 8, { t: 'puz', id: pz, kind: 'high', link: lk }); B.wg(10, 3, { link: lk }); B.c += 15; },
+  // 跟旋律：啲鐘會自己示範一次，跟返次序頂
+  melody(B, o) {
+    const lk = B.link(), pz = B.pz(), f = B.f; B.gr(0, 26); B.fill(9, f - 2, 11, f - 2, '-'); B.fill(17, f - 2, 19, f - 2, '-'); if (o.hint) B.hint(2, 'notes', 5);
+    [[6, 1], [10, 3], [14, 1], [18, 3]].forEach(([c, r], j) => B.o(c, f - r, { t: 'bell', pz, j }));
+    B.o(12, f - 8, { t: 'puz', id: pz, kind: 'melody', link: lk, len: o.len || 3, gap: (n) => (n > 1 ? 5 : 9) }); B.wg(22, 3, { link: lk }); B.c += 27;
+  },
+  // 啱數掣：每個掣要「啱啱好」咁多人，多咗少咗都唔得
+  exact(B, o) {
+    const lk = B.link(), q = B.q(); B.gr(0, 22); if (o.hint) B.hint(1, 'exact', 5);
+    for (let j = 0; j < 3; j++) B.o(4 + 5 * j, B.f - 1, { t: 'plate', w: 3, need: (n, R) => split(n, R, q)[j], link: lk, all: 1, latch: 1, exact: 1, if: (n, R) => split(n, R, q)[j] > 0 });
+    B.wg(18, 3, { link: lk }); B.c += 23;
+  },
+  // 秤重：箱有數字（幾重），推落第一個掣，再計返邊度要幾多人
+  weigh(B, o) {
+    const lk = B.link(), q = B.q(), f = B.f, a = (n, R) => [0, R.int(q, 2), R.int(q, 3), R.int(q, 3), 1 + R.int(q, 2), 2][n - 1], wt = (n) => Math.min(n, 2); B.gr(0, 23); if (o.hint) B.hint(2, 'weigh', 5);
+    B.o(4, f - 1, { t: 'box', w: 1, h: 1, wt, num: 1 }); B.fill(7, f, 9, f, '.');
+    B.o(7, f, { t: 'plate', w: 3, need: (n, R) => wt(n) + a(n, R), link: lk, all: 1, latch: 1, exact: 1 }); B.o(12, f - 1, { t: 'plate', w: 4, need: (n, R) => n - a(n, R), link: lk, all: 1, latch: 1, exact: 1 });
+    B.wg(18, 3, { link: lk }); B.c += 24;
+  },
+  // 天秤：左邊重，右邊就升；升上去嗰個跳上牆頂撳掣，開隧道俾大家
+  pulley(B, o) {
+    const lk = B.link(), f = B.f, pz = B.pz(); B.gr(0, 18); B.fill(5, f, 7, f + 1, '.'); B.fill(10, f, 12, f + 1, '.'); if (o.hint) B.hint(1, 'scale', 5);
+    B.o(3, f - 1, { t: 'box', w: 1, h: 1, wt: 1, num: 1 });
+    B.o(5, f, { t: 'lift', w: 3, top: 1, up: 2, need: 1, pair: pz, side: 0, mode: 'pulley', bias: (n) => (n === 1 ? 1 : 0) }); B.o(10, f, { t: 'lift', w: 3, top: 1, up: 2, need: 1, pair: pz, side: 1, mode: 'pulley' });
+    B.fill(13, f - 4, 16, f - 3); B.o(13, f - 2, { t: 'gate', link: lk, h: 2 }); B.o(14, f - 5, { t: 'plate', w: 1, need: 1, link: lk, latch: 1, btn: 1 }); B.c += 19;
+  },
+  // 平衡台：兩邊一樣重先會一齊升（單數人會多一個箱）
+  balance(B, o) {
+    const up = o.up || 4, f = B.f, pz = B.pz(), nd = (n) => Math.ceil(n / 2); B.gr(0, 5); B.gr(6, 13, f + 1); if (o.hint) B.hint(1, 'even', 5);
+    B.o(4, f - 1, { t: 'box', w: 1, h: 1, wt: 1, num: 1, if: (n) => n % 2 === 1 });
+    B.o(6, f, { t: 'lift', w: 4, top: 1, up, need: nd, pair: pz, side: 0, mode: 'even' }); B.o(10, f, { t: 'lift', w: 4, top: 1, up, need: nd, pair: pz, side: 1, mode: 'even' });
+    B.f -= up; B.gr(14, 18); B.c += 19;
+  },
+  // 三道傳送門：得一道去到牆後面，其他送返起點；分頭試
+  pmaze(B, o) {
+    const q = B.q(), f = B.f, id = 'm' + q; B.gr(0, 22); B.fill(8, f - 2, 10, f - 2, '-'); B.fill(4, f - 4, 6, f - 4, '-'); B.fill(14, 0, 14, f - 1); if (o.hint) B.hint(2, 'portal', 7);
+    [[12, 1], [10, 3], [4, 5]].forEach(([c, r], j) => B.o(c, f - r, { t: 'pt', id: id + j, col: j, mz: 1, to: (n, R) => (R.int(q, 3) === j ? id + 'x' : id + 'b') }));
+    B.o(1, f - 3, { t: 'pt', id: id + 'b', exit: 1, col: 3 }); B.o(17, f - 1, { t: 'pt', id: id + 'x', exit: 1, col: 4 }); B.c += 23;
+  },
+  // 轉向傳送門：冇人踩掣就送返起點，有人踩住先去到對面；過咗嘅人再踩對面個掣接返佢
+  pswitch(B, o) {
+    const lk = B.link(), f = B.f, id = 's' + B.q(), pw = o.heavy ? 3 : 2; B.gr(0, 22); B.o(2, f - 1, QBOX); B.fill(5, f, 4 + pw, f, '.'); if (o.hint) B.hint(7, 'portalsw', 6);
+    B.o(5, f, { t: 'plate', w: pw, need: o.heavy ? N1 : 1, link: lk }); B.o(10, f - 1, { t: 'pt', id, to: id + 'b', alt: id + 'x', link: lk, col: 0 }); B.fill(12, 0, 12, f - 1);
+    B.o(1, f - 3, { t: 'pt', id: id + 'b', exit: 1, col: 3 }); B.o(15, f - 1, { t: 'pt', id: id + 'x', exit: 1, col: 4 }); B.o(18, f - 1, { t: 'plate', w: 2, need: 1, link: lk }); B.c += 23;
+  },
+  // 寄箱：有人踩住台上個掣，另一個推箱入傳送門，箱就去到籠入面壓住掣
+  pbox(B, o) {
+    const l1 = B.link(), l2 = B.link(), f = B.f, id = 'b' + B.q(); B.gr(0, 19); B.fill(1, f - 2, 3, f - 2, '-'); if (o.hint) B.hint(7, 'pbox', 7);
+    B.o(2, f - 3, { t: 'plate', w: 1, need: 1, link: l1, if: (n) => n > 1 }); B.put(5, f - 1, 'o');
+    B.o(9, f - 1, { t: 'pt', id, box: 1, col: 2, to: (n) => id + (n > 1 ? 'b' : 'x'), alt: id + 'x', link: l1 }); B.o(5, f - 4, { t: 'pt', id: id + 'b', exit: 1, box: 1, col: 3 });
+    B.fill(11, 0, 11, f - 4); B.o(11, f - 3, { t: 'gate', link: l2, h: 3 }); B.fill(12, f - 4, 16, f - 4); B.fill(16, f - 7, 16, f - 5); B.fill(12, f - 8, 16, f - 8);
+    B.o(13, f - 5, { t: 'pt', id: id + 'x', exit: 1, box: 1, col: 4, ox: 16 }); B.o(13, f - 5, { t: 'plate', w: 2, need: 1, link: l2, latch: 1 }); B.c += 20;
+  },
+  // 燈謎：每個掣會反轉幾盞燈（掣上面嘅點），搵啱邊幾個掣要一齊踩先全部着晒
+  lights(B, o) {
+    const lk = B.link(), pz = B.pz(), f = B.f; B.gr(0, 24); if (o.hint) B.hint(1, 'lights', 6);
+    B.o(10, f - 7, { t: 'puz', id: pz, kind: 'lights', link: lk }); for (let j = 0; j < 4; j++) B.o(4 + 4 * j, f - 1, { t: 'plate', w: 2, need: 1, link: pz, pz, j });
+    B.wg(20, 3, { link: lk }); B.c += 25;
+  },
+  // 真假石橋：每格有上下兩塊石，一塊真一塊假；有人踩住燈掣先睇得出（放開之後仲會光 3 秒）
+  fake(B, o) {
+    const lk = B.link(), q = B.q(), f = B.f; B.gr(0, 6); B.o(3, f - 1, { t: 'plate', w: 2, need: 1, link: lk, hold: 3, lamp: 1 }); if (o.hint) B.hint(1, 'lamp', 6);
+    for (let j = 0; j < 5; j++) for (let k = 0; k < 2; k++) B.o(8 + 3 * j, f - 2 * k, { t: 'stone', link: lk, w: 2, real: (n, R) => (R.int(q * 9 + j, 2) === k ? 1 : 0) });
+    B.gr(23, 30); B.o(26, f - 1, { t: 'plate', w: 2, need: 1, link: lk, hold: 3, lamp: 1 }); B.c += 31;
+  },
+  // 擋光：幾條光要同時擋住（疊起身）閘先開
+  beam(B, o) {
+    const lk = B.link(), pz = B.pz(), f = B.f; B.gr(0, 15); if (o.hint) B.hint(1, 'beam', 6);
+    for (let i = 0; i < 3; i++) B.o(5, f - 1, { t: 'beam', pz, i, w: 4, if: (n) => Math.min(n, 3) > i }); B.o(7, f - 7, { t: 'puz', id: pz, kind: 'beam', link: lk }); B.wg(12, 3, { link: lk }); B.c += 16;
+  },
+  // 箱盾：紅色激光掂到就會死，一齊推大箱擋住佢行
+  shield(B, o) { const f = B.f; B.gr(0, 14); B.put(4, f - 2, 'O'); if (o.hint) B.hint(1, 'shield', 6); for (let i = 0; i < 2; i++) B.o(15, f - 1, { t: 'beam', kill: 1, i, w: 14 }); B.f -= 4; B.gr(15, 18); B.c += 19; },
+  // 風井：有人踩住掣，風先吹其他人上高台；上面嘅人再踩掣吹返佢上嚟
+  fanlift(B, o) {
+    const lk = B.link(), f = B.f, h = o.h || 6, pw = o.heavy ? 3 : 2; B.gr(0, 11); B.o(2, f - 1, QBOX); B.fill(5, f, 4 + pw, f, '.'); if (o.hint) B.hint(8, 'fan', 6);
+    B.o(5, f, { t: 'plate', w: pw, need: o.heavy ? N1 : 1, link: lk }); B.o(10, f - 1, { t: 'fan', w: 2, h, dir: 'u', link: lk }); B.f -= h; B.gr(12, 19); B.o(15, B.f - 1, { t: 'plate', w: 2, need: 1, link: lk }); B.c += 20;
+  },
+  // 順風跳：窿闊到跳唔過，有風先飛得過
+  tail(B, o) {
+    const lk = B.link(), f = B.f; B.gr(0, 10); B.o(2, f - 1, QBOX); B.fill(5, f, 6, f, '.'); if (o.hint) B.hint(8, 'wind', 6);
+    B.o(5, f, { t: 'plate', w: 2, need: 1, link: lk }); B.o(10, f - 1, { t: 'fan', w: 7, h: 6, dir: 'r', link: lk }); B.gr(16, 23); B.o(19, f - 1, { t: 'plate', w: 2, need: 1, link: lk }); B.c += 24;
+  },
+  // 風力調校：幾多人踩掣就吹幾高；每層都有掣，要叫人踩上踩落先撳得晒
+  fantune(B, o) {
+    const l1 = B.link(), l2 = B.link(), f = B.f; B.gr(0, 21); B.o(3, f - 1, { t: 'box', w: 1, h: 1, wt: 1, if: (n) => n <= 3 }); B.fill(5, f, 7, f, '.'); if (o.hint) B.hint(9, 'fanh', 6);
+    B.o(5, f, { t: 'plate', w: 3, need: 1, link: l1, tune: 1 }); B.o(11, f - 1, { t: 'fan', w: 2, h: 11, dir: 'u', link: l1, stop: l2, tune: 3, max: FTK }); B.fill(13, f - 12, 17, f - 2);
+    for (let j = 1; j <= 3; j++) { const r = f - 3 * j; B.fill(13, r - 2, 15, r - 1, '.'); B.o(13, r - 2, { t: 'cb', w: 3, h: 2, who: -1, sty: 't', if: (n) => FTK(n) < j }); B.o(15, r - 1, { t: 'plate', w: 1, need: 1, link: l2, all: 1, latch: 1, btn: 1, own: 1, if: (n) => FTK(n) >= j }); }
+    B.o(13, f - 1, { t: 'gate', link: l2, h: 1 }); B.c += 22;
+  },
+  // 限時掣：撳完開一陣就閂，撳嗰個自己跑唔切；其他人先過去撳對面個掣接返佢
+  timer(B, o) {
+    const lk = B.link(), hold = (n) => (n > 1 ? 1.8 : 3.6); B.gr(0, 23); if (o.hint) B.hint(2, 'timer', 6);
+    B.o(5, B.f - 1, { t: 'plate', w: 1, need: 1, link: lk, hold, pulse: 1 }); B.wg(17, 3, { link: lk }); B.o(20, B.f - 1, { t: 'plate', w: 1, need: 1, link: lk, hold, pulse: 1 }); B.c += 24;
+  },
+  // 時光分身：企上機會錄低 4 秒動作，跟住出個分身照做；大掣要嘅人數多過你哋，差幾多就整幾多個分身
+  echo(B, o) {
+    const lk = B.link(), pz = B.pz(), f = B.f, k = o.k || 1; B.gr(0, 20); B.fill(3, f - 2, 5, f - 2, '-'); if (o.hint) B.hint(7, 'echo', 7);
+    B.o(4, f - 3, { t: 'puz', id: pz, kind: 'echo', k, dur: 4 }); B.o(9, f - 1, { t: 'plate', w: 6, need: (n) => n + k, link: lk, latch: 1, all: 1 }); B.wg(17, 3, { link: lk }); B.c += 21;
+  },
+  // 人鏈：每道閘要一個人留低踩住，最前嗰個撳到總掣，全部閘就一直開
+  chain(B, o) {
+    const m = B.link(), f = B.f; B.gr(0, 24); if (o.hint) B.hint(1, 'plate', 5);
+    for (let j = 0; j < 3; j++) { const lk = B.link(); B.o(4 + 5 * j, f - 1, { t: 'plate', w: 2, need: 1, link: lk, if: (n) => n > j + 1 }); B.fill(8 + 5 * j, 0, 8 + 5 * j, f - 4); B.o(8 + 5 * j, f - 3, { t: 'gate', link: lk, link2: m, h: 3, if: (n) => n > j + 1 }); }
+    B.o(21, f - 1, { t: 'plate', w: 1, need: 1, link: m, latch: 1, btn: 1 }); B.c += 25;
+  },
 };
-const ONEWAY = new Set(['wall', 'perch', 'swap', 'cage', 'lift', 'liftPit']);
+// 啱數掣嘅分法（每個最多 3 個人）
+const SPLITS = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[1, 0, 1], [1, 1, 0], [0, 2, 0], [0, 1, 1]], [[1, 0, 2], [2, 1, 0], [1, 1, 1], [0, 1, 2]], [[1, 3, 0], [2, 0, 2], [1, 2, 1], [3, 0, 1]], [[2, 3, 0], [1, 3, 1], [3, 0, 2], [2, 1, 2]], [[3, 1, 2], [2, 2, 2], [1, 3, 2], [3, 0, 3]]];
+const split = (n, R, q) => { const a = SPLITS[clamp(n, 1, 6) - 1]; return a[R.int(q, a.length)]; };
+const FTK = (n) => (n === 1 ? 1 : n === 2 ? 2 : 3); // 風力最多幾多級（箱都計一個）
+const ONEWAY = new Set(['wall', 'perch', 'swap', 'cage', 'lift', 'liftPit', 'pswitch', 'balance', 'fanlift', 'tail', 'timer', 'pmaze']);
 function buildCourse(def) {
   const mk = mkMap(480, CH), m = mk.m, objs = [], segs = [];
   const B = {
-    m, c: 0, f: def.f0 || 18, nl: 0,
+    m, c: 0, f: def.f0 || 18, nl: 0, nq: 0, ncs: 0,
     gr(a, b, f) { m.fill(B.c + a, f == null ? B.f : f, B.c + b, CH - 1); },
     fill(a, r0, b, r1, ch) { m.fill(B.c + a, r0, B.c + b, r1, ch); },
     put(a, r, ch) { m.put(B.c + a, r, ch); },
@@ -926,6 +1100,9 @@ function buildCourse(def) {
     hint(a, k, dy) { objs.push([{ t: 'hint', k }, B.c + a, B.f - (dy || 4)]); },
     stack(a, b) { const f = B.f; m.fill(B.c + a, f - 2, B.c + b, f - 2); m.fill(B.c + a, f - 3, B.c + b, f - 3, '2'); m.fill(B.c + a, f - 4, B.c + b, f - 4, '3'); },
     link() { const k = B.nl++; return 'abcd'[k % 4] + k; },
+    q() { return ++B.nq; }, pz() { return 'z' + (++B.nq); }, // 謎題編號
+    who() { const k = B.ncs++; return (n, R) => R.perm(0, n)[k % n]; }, // 輪住每個人做主角
+    wg(a, h, g) { m.fill(B.c + a, 0, B.c + a, B.f - 1 - h); B.o(a, B.f - h, Object.assign({ t: 'gate', h }, g)); }, // 高牆＋閘
   };
   def.segs.forEach((s, i) => {
     const [t, o] = Array.isArray(s) ? s : [s, {}];
@@ -950,6 +1127,14 @@ const WORLDS = [
   { name: '彈彈森林', icon: '🌀', theme: 6 },
   { name: '浮雲天空', icon: '☁️', theme: 3 },
   { name: '大合作城', icon: '🏆', theme: 7 },
+  { name: '色彩王國', icon: '🎨', theme: 8 },
+  { name: '鐘聲山城', icon: '🔔', theme: 9 },
+  { name: '天秤谷', icon: '⚖️', theme: 10 },
+  { name: '傳送迷宮', icon: '🔮', theme: 11 },
+  { name: '光之遺跡', icon: '💡', theme: 12 },
+  { name: '風車高原', icon: '🌬️', theme: 13 },
+  { name: '時光鐘城', icon: '⏳', theme: 14 },
+  { name: '解謎宮殿', icon: '🧩', theme: 15 },
 ];
 // 每個世界 5 關；第 5 關最長最難。段落：[名, {設定}]
 const CP = ['flat', { cp: 1 }], KEY = ['flat', { key: 1 }];
@@ -1017,6 +1202,63 @@ const COURSES = [
     ['終極大合作', ['start', 'bigStep', CP, 'wall', ['swap', { heavy: 1 }], CP, ['liftPit', { rise: 3 }], ['springs', { k: 2 }], CP, ['ferry', { span: 8 }], 'perch', CP, dn(3), 'bridge', ['boxGate', { big: 1 }], CP,
       ['elev', { h: 4 }], 'pillar', CP, dn(4), 'pair', 'wall', CP, ['lift', { up: 4 }], 'boxStep', CP, dn(5), ['swap', { heavy: 1 }], 'cage', 'door']],
   ],
+  // ---- 第 9–16 世界：每關嘅答案（邊個、邊道、邊個次序）每次開關都唔同 ----
+  [ // 9 色彩王國：認住自己隻色
+    ['認色橋', ['start', ['cstone', { hint: 1 }], CP, ['faces', { hint: 1 }], KEY, 'door']],
+    ['各就各位', ['start', 'faces', CP, gp(2), fl(3), ['cstone', { k: 2 }], sp(2), CP, 'ccage', 'door']],
+    ['色磚塔', ['start', ['ctower', { hint: 1 }], CP, 'cstone', sp(2), CP, 'faces', KEY, 'door']],
+    ['輪流帶路', ['start', 'cstone', ['cstone', { k: 2 }], CP, up(2), 'ctower', CP, gp(2), fl(3), 'cstone', 'ccage', 'door']],
+    ['彩虹大橋', ['start', 'cstone', 'faces', CP, gp(2, 1), fl(3), 'ctower', CP, ['cstone', { k: 2 }], 'cstone', CP, up(2), sp(2), 'ctower', CP, 'faces', dn(2), CP, ['cstone', { k: 2 }], 'cstone', CP, 'ccage', 'door']],
+  ],
+  [ // 10 鐘聲山城：頂鐘
+    ['一齊頂鐘', ['start', ['chime', { hint: 1 }], CP, ['highbell', { hint: 1 }], KEY, 'door']],
+    ['跟住旋律', ['start', ['melody', { hint: 1 }], CP, gp(2), fl(3), 'chime', KEY, 'door']],
+    ['高高嘅鐘', ['start', 'highbell', CP, sp(2), ['melody', { len: 4 }], CP, 'wall', 'highbell', KEY, 'door']],
+    ['鐘樓走廊', ['start', 'chime', CP, ['plat', { h: 4 }], ['melody', { len: 4 }], CP, gp(2, 1), fl(3), 'highbell', 'chime', KEY, 'door']],
+    ['大鐘交響曲', ['start', 'chime', 'melody', CP, sp(2), 'highbell', up(2), CP, ['melody', { len: 4 }], gp(2), fl(3), 'chime', CP, dn(2), 'perch', CP, 'highbell', sp(2), CP, ['melody', { len: 5 }], KEY, 'door']],
+  ],
+  [ // 11 天秤谷：計數分人
+    ['啱啱好', ['start', ['exact', { hint: 1 }], CP, ['balance', { hint: 1 }], KEY, dn(4), 'door']],
+    ['天秤', ['start', ['pulley', { hint: 1 }], CP, sp(2), 'exact', KEY, 'door']],
+    ['箱有幾重', ['start', ['weigh', { hint: 1 }], CP, gp(2), fl(3), ['balance', { up: 5 }], CP, 'exact', KEY, 'door']],
+    ['左右平衡', ['start', 'balance', CP, 'pulley', CP, dn(4), sp(2), 'weigh', CP, ['balance', { up: 5 }], KEY, 'door']],
+    ['天秤之巔', ['start', 'exact', 'pulley', CP, gp(2, 1), fl(3), 'weigh', CP, 'balance', sp(2), CP, 'exact', CP, dn(5), 'pulley', CP, ['balance', { up: 5 }], gp(2), CP, 'weigh', 'exact', KEY, 'door']],
+  ],
+  [ // 12 傳送迷宮：分頭搵路
+    ['邊道門啱', ['start', ['pmaze', { hint: 1 }], CP, ['pswitch', { hint: 1 }], KEY, 'door']],
+    ['寄箱', ['start', ['pbox', { hint: 1 }], CP, sp(2), 'pmaze', KEY, 'door']],
+    ['連環門', ['start', 'pmaze', 'pmaze', CP, gp(2), fl(3), ['pswitch', { heavy: 1 }], KEY, 'door']],
+    ['迷失', ['start', 'pswitch', 'pmaze', CP, 'pbox', CP, up(2), sp(2), 'pmaze', CP, 'cage', 'door']],
+    ['無盡走廊', ['start', 'pmaze', ['pswitch', { heavy: 1 }], CP, 'pbox', gp(2, 1), CP, 'pmaze', 'pmaze', CP, up(2), 'wall', 'pswitch', CP, sp(2), 'pbox', CP, 'pmaze', ['pswitch', { heavy: 1 }], KEY, 'door']],
+  ],
+  [ // 13 光之遺跡：燈、光、激光
+    ['開燈', ['start', ['lights', { hint: 1 }], CP, ['beam', { hint: 1 }], KEY, 'door']],
+    ['真假石', ['start', ['fake', { hint: 1 }], CP, 'lights', KEY, 'door']],
+    ['箱盾', ['start', ['shield', { hint: 1 }], CP, 'beam', gp(2), CP, 'fake', KEY, 'door']],
+    ['光影機關', ['start', 'lights', CP, 'shield', CP, sp(2), 'fake', CP, 'beam', 'lights', KEY, 'door']],
+    ['遺跡核心', ['start', 'beam', 'lights', CP, 'fake', CP, 'shield', gp(2, 1), CP, 'lights', 'beam', CP, dn(4), 'fake', CP, sp(2), 'shield', CP, 'lights', KEY, 'door']],
+  ],
+  [ // 14 風車高原：風
+    ['風井', ['start', ['fanlift', { hint: 1 }], CP, dn(4), ['tail', { hint: 1 }], KEY, 'door']],
+    ['順風飛', ['start', 'tail', CP, 'tail', sp(2), CP, 'fanlift', KEY, 'door']],
+    ['風力幾級', ['start', ['fantune', { hint: 1 }], CP, gp(2), fl(3), ['fanlift', { heavy: 1 }], KEY, 'door']],
+    ['大風車', ['start', ['fanlift', { h: 5 }], CP, dn(5), 'fantune', CP, 'tail', sp(2), CP, ['fanlift', { h: 7 }], KEY, 'door']],
+    ['風暴之巔', ['start', 'tail', 'fantune', CP, gp(2, 1), fl(3), ['fanlift', { heavy: 1 }], CP, 'tail', CP, dn(6), 'fantune', sp(2), CP, ['fanlift', { h: 5 }], 'tail', CP, dn(5), ['fanlift', { heavy: 1, h: 7 }], KEY, 'door']],
+  ],
+  [ // 15 時光鐘城：限時、分身、人鏈
+    ['快啲過閘', ['start', ['timer', { hint: 1 }], CP, ['chain', { hint: 1 }], KEY, 'door']],
+    ['分身', ['start', ['echo', { hint: 1 }], CP, gp(2), fl(3), 'timer', KEY, 'door']],
+    ['人鏈', ['start', 'chain', CP, sp(2), 'echo', CP, 'timer', KEY, 'door']],
+    ['兩個分身', ['start', ['echo', { k: 2 }], CP, up(2), 'timer', gp(2), CP, 'chain', KEY, 'door']],
+    ['時光盡頭', ['start', 'timer', 'chain', CP, sp(2), 'echo', CP, up(2), 'timer', gp(2, 1), CP, ['echo', { k: 2 }], 'chain', CP, dn(2), 'timer', CP, ['echo', { k: 2 }], 'cage', 'door']],
+  ],
+  [ // 16 解謎宮殿：全部謎題一齊嚟
+    ['宮殿大門', ['start', 'faces', CP, 'pulley', 'lights', CP, 'fanlift', KEY, 'door']],
+    ['鏡廳', ['start', 'fake', CP, 'pmaze', 'highbell', CP, 'weigh', 'timer', KEY, 'door']],
+    ['齒輪室', ['start', 'cstone', 'echo', CP, 'balance', 'melody', CP, 'pbox', 'tail', 'ccage', 'door']],
+    ['皇座廳', ['start', 'ctower', CP, 'exact', 'pswitch', CP, 'shield', 'chime', CP, dn(4), 'fantune', 'chain', KEY, 'door']],
+    ['最後謎題', ['start', 'faces', 'pmaze', CP, 'highbell', 'weigh', CP, ['cstone', { k: 2 }], 'lights', CP, 'fanlift', 'timer', CP, dn(6), ['melody', { len: 4 }], 'fake', CP, ['echo', { k: 2 }], 'pulley', CP, 'balance', 'ctower', CP, 'exact', 'ccage', 'door']],
+  ],
 ];
 const LEVELS = [];
 COURSES.forEach((ws, wi) => ws.forEach(([name, segs], li) => LEVELS.push({ name, segs, wi, li, theme: WORLDS[wi].theme, icon: li === 4 ? '👑' : WORLDS[wi].icon, tut: li === 0 ? 1 : 0, boss: li === 4 ? 1 : 0 })));
@@ -1027,16 +1269,18 @@ function levelRows(def) {
   if (!def._rows) { if (def.segs) buildCourse(def); else { const mk = mkMap(def.w, def.h); def.build(mk.m); def._rows = mk.rows(); } }
   return def._rows;
 }
-function parseLevel(def, n) {
+function parseLevel(def, n, seed) {
   n = Math.max(1, n | 0);
   const rows = levelRows(def);
   const H = rows.length, W = Math.max(...rows.map((r) => r.length));
   const L = {
     def, n, W, H, grid: new Uint8Array(W * H), hz: [], springs: [], boxes: [], lifts: [], plates: [], gates: [], movers: [],
-    keys: [], doors: [], cps: [], hints: [], spawn: { x: 80, y: 64 }, cp: -1, ls: 0, time: 0, lobby: !!def.lobby,
+    keys: [], doors: [], cps: [], hints: [], cb: [], fans: [], pts: [], bells: [], puz: [], beams: [], stones: [], lk: {}, lks: [], adv: (def.wi | 0) >= 8, spawn: { x: 80, y: 64 }, cp: -1, ls: 0, time: 0, lobby: !!def.lobby,
   };
   const leg = Object.assign({}, DEF_LEGEND, def.legend || {});
-  const ev = (v) => (typeof v === 'function' ? v(n) : v);
+  const R = mkRnd(seed == null ? 1 : seed), ev = (v) => (typeof v === 'function' ? v(n, R) : v);
+  // 連線（link）：掣／謎題 → 閘、橋、風扇、傳送門、燈。all ＝ 全部掣一齊、latch ＝ 開咗唔會再閂、hold ＝ 放開之後仲開幾多秒
+  const lkOf = (k) => L.lk[k] || (L.lks.push(L.lk[k] = { k, on: false, all: 0, latch: 0, hold: 0, tm: 0, arm: 0, win: false, pz: null }), L.lk[k]);
   const pend = [];
   for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
     const ch = rows[r][c] || '.', i = r * W + c;
@@ -1059,35 +1303,74 @@ function parseLevel(def, n) {
     h.x = h.c0 * TILE + a; h.w = (h.c1 + 1) * TILE - b - h.x;
   }
   const settle = (c, r) => { let rr = r; while (rr + 1 < H && !solidAt(c, rr + 1)) rr++; return (rr + 1) * TILE; };
-  for (const [ch, c, r] of pend) {
+  for (let [ch, c, r] of pend) {
     if (ch === 'S') { L.spawn = { x: c * TILE + 16, y: settle(c, r) }; continue; }
     if (ch === 'K') { const by = settle(c, r); const k = { id: L.keys.length, x: c * TILE + 4, y: by - 30, w: 24, h: 24, holder: null, hrs: 0, used: false }; k.hx = k.x; k.hy = k.y; k.dx = k.x; k.dy = k.y; L.keys.push(k); continue; }
     if (ch === 'D') { const by = settle(c, r); L.doors.push({ id: L.doors.length, x: c * TILE + 16 - 20, y: by - 56, w: 40, h: 56, open: false, anim: 0 }); continue; }
     if (ch === 'C') { const by = settle(c, r); L.cps.push({ id: 0, x: c * TILE + 16, y: by, tr: { x: c * TILE - 8, y: by - 120, w: 48, h: 120 }, on: false, anim: 0 }); continue; }
     const e = typeof ch === 'string' ? leg[ch] : ch;
     if (!e) continue;
-    if (e.if && !e.if(n)) continue;
+    if (e.if && !e.if(n, R)) continue;
+    if (e.shift) c += ev(e.shift) | 0; // 位置跟人數變（唔好叫 dx：浮台用緊）
     if (e.t === 'box') {
       const bw = e.w * TILE - 2, bh = e.h * TILE - 2;
-      const b = { k: 'b', id: L.boxes.length, x: c * TILE + 1, y: (r + e.h) * TILE - bh, w: bw, h: bh, wt: Math.max(1, ev(e.wt) | 0), vx: 0, vy: 0, gr: false, gref: null, cnt: 0, dir: 0, mdx: 0, mdy: 0, big: e.w > 1 };
+      const b = { k: 'b', id: L.boxes.length, x: c * TILE + 1, y: (r + e.h) * TILE - bh, w: bw, h: bh, wt: Math.max(1, ev(e.wt) | 0), vx: 0, vy: 0, gr: false, gref: null, cnt: 0, dir: 0, mdx: 0, mdy: 0, big: e.w > 1, num: e.num };
       b.hx = b.x; b.hy = b.y; L.boxes.push(b);
     } else if (e.t === 'plate') {
       const py = e.settle ? settle(c, r) : (r + 1) * TILE; // settle：放喺下面第一格實地上面（塔高跟人數變）
-      L.plates.push({ id: L.plates.length, x: c * TILE + 2, y: py - 6, w: e.w * TILE - 4, h: 6, need: Math.max(1, ev(e.need) | 0), link: e.link, cnt: 0, on: false, press: 0 });
+      L.plates.push({ id: L.plates.length, x: c * TILE + 2, y: py - 6, w: e.w * TILE - 4, h: 6, need: Math.max(1, ev(e.need) | 0), link: e.link, cnt: 0, on: false, press: 0,
+        who: e.who == null ? -1 : ev(e.who), exact: e.exact, btn: e.btn, own: e.own, lamp: e.lamp, tune: e.tune, pz: e.pz, j: e.j });
+      const K = lkOf(e.link); if (e.all) K.all = 1; if (e.latch) K.latch = 1; if (e.hold) K.hold = ev(e.hold); if (e.pulse) K.pulse = 1;
     } else if (e.t === 'gate') {
-      const g = { id: L.gates.length, link: e.link, x: c * TILE + 6, y: r * TILE, w: 20, h: e.h * TILE, open: 0 };
+      lkOf(e.link); const g = { id: L.gates.length, link: e.link, link2: e.link2, x: c * TILE + 6, y: r * TILE, w: 20, h: e.h * TILE, open: 0 };
       g.sr = { k: 'g', x: g.x, y: g.y, w: g.w, h: g.h, o: g }; L.gates.push(g);
     } else if (e.t === 'lift') {
-      const y0 = (r + 1) * TILE - 14;
-      L.lifts.push({ k: 'l', id: L.lifts.length, x: c * TILE, y: y0, w: e.w * TILE, h: 14, y0, y1: (r + 1 - e.up) * TILE, need: Math.max(1, ev(e.need) | 0), cnt: 0, mdx: 0, mdy: 0 });
+      const y0 = e.top ? r * TILE : (r + 1) * TILE - 14; // top：台面同地面一樣平
+      L.lifts.push({ k: 'l', id: L.lifts.length, x: c * TILE, y: y0, w: e.w * TILE, h: 14, y0, y1: ((e.top ? r : r + 1) - e.up) * TILE, need: Math.max(1, ev(e.need) | 0), cnt: 0, mdx: 0, mdy: 0, pair: e.pair, side: e.side, mode: e.mode, bias: ev(e.bias) | 0, tot: n + (n % 2) });
     } else if (e.t === 'mover') {
       L.movers.push({ k: 'm', id: L.movers.length, x0: c * TILE, y0: r * TILE, x: c * TILE, y: r * TILE, w: e.w * TILE, h: 14, dx: e.dx * TILE, dy: e.dy * TILE, per: e.per, ph: e.ph || 0, dw: e.dw || 0, mdx: 0, mdy: 0 });
     } else if (e.t === 'hint') {
       L.hints.push({ k: e.k, x: c * TILE + 16, y: r * TILE + 16 });
+    } else if (e.t === 'cb' || e.t === 'stone') { // 色磚（who）、色門（inv）、會出現嘅橋（link）、真假石
+      const st = e.t === 'stone', real = st ? ev(e.real) : 1, b = { k: 'c', x: c * TILE + (e.inv ? 6 : 0), y: r * TILE, w: e.inv ? 20 : e.w * TILE, h: st ? 14 : e.hp || (e.h || 1) * TILE, who: e.who == null ? -1 : ev(e.who), inv: e.inv, link: st ? null : e.link, lamp: st ? e.link : null, sty: st ? 's' : e.sty, real, a: 0 };
+      if (e.link) lkOf(e.link); if (real) L.cb.push(b); if (st) L.stones.push(b);
+    } else if (e.t === 'fan') {
+      const f = { x: c * TILE, y: (r + 1 - e.h) * TILE, w: e.w * TILE, h: e.h * TILE, dir: e.dir, link: e.link, stop: e.stop, pw: 0, tune: e.tune, max: e.tune ? ev(e.max) : 0, base: (r + 1) * TILE, top: 0 };
+      f.top = f.y - 18; if (e.dir === 'u') { f.y -= 40; f.h += 40; } lkOf(e.link); L.fans.push(f);
+    } else if (e.t === 'pt') { if (e.link) lkOf(e.link); // 傳送門：cx、cy 係中心；exit ＝ 淨係出口
+      L.pts.push({ id: e.id, cx: c * TILE + 16 + (e.ox || 0), cy: (r + 1) * TILE - 26, to: ev(e.to), alt: e.alt, link: e.link, col: e.col, exit: e.exit, box: e.box, mz: e.mz, mk: 0, fx: 0 });
+    } else if (e.t === 'bell') {
+      const H = Math.min(n, 3); // 高鐘：H 個人疊起先頂到
+      L.bells.push({ pz: e.pz, j: e.j, x: c * TILE + 3, y: (r + 1) * TILE - (e.high ? 91 + (H - 1) * 28 : 84) - 26, w: 26, h: 26, t: 0, cd: 0, in: 0, at: -9 });
+    } else if (e.t === 'puz') {
+      const z = { id: e.id, kind: e.kind, x: c * TILE + 16, y: r * TILE + 16, link: e.link, pos: 0, err: 0, t: 0, arm: 0, win: e.win, gap: ev(e.gap) || 5, seq: e.len ? R.seq(+e.id.slice(1), e.len, 4) : null, eFx: 0 };
+      if (e.link) lkOf(e.link).pz = z;
+      if (e.kind === 'lights') z.masks = lightMasks(n, R.gen(+e.id.slice(1)));
+      if (e.kind === 'echo') Object.assign(z, { k: e.k, dur: e.dur, pad: { x: c * TILE - 6, y: (r + 1) * TILE - 6, w: 44, h: 6 }, rec: null, cl: [], armed: true });
+      L.puz.push(z);
+    } else if (e.t === 'beam') { // 橫光：kill ＝ 紅激光（由右射向左，箱擋得住）；否則由左射向右，人擋得住
+      const y = (r + 1) * TILE - (e.kill ? 16 : 14) - 28 * e.i;
+      if (e.kill) { let cc = c - 1; while (cc > c - e.w && !solidAt(cc, Math.floor(y / TILE))) cc--; L.beams.push({ kill: 1, y, x1: c * TILE, x0: (cc + 1) * TILE, xe: c * TILE, blk: true }); } else L.beams.push({ pz: e.pz, y, x0: c * TILE, x1: (c + e.w) * TILE, xe: 0, blk: false });
     }
   }
+  for (const p of L.pts) { p.to = L.pts.find((q) => q.id === p.to) || null; p.alt = p.alt ? L.pts.find((q) => q.id === p.alt) || null : null; }
   L.cps.sort((a, b) => a.x - b.x); L.cps.forEach((c, i) => { c.id = i; });
   return L;
+}
+
+// 燈謎：4 個掣、4 盞燈；mask ＝ 呢個掣會反轉邊幾盞。最少要 min(n, 3) 個掣一齊踩先全着
+function lightMasks(n, r) {
+  const s = Math.min(n, 3);
+  for (let t = 0; t < 400; t++) {
+    const m = [0, 0, 0, 0].map(() => 1 + Math.floor(r() * 14)), p4 = [0, 1, 2, 3]; // 自己洗牌：sort 用亂數，Safari 同 Chrome 會洗出唔同結果
+    for (let i = 3; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p4[i], p4[j]] = [p4[j], p4[i]]; }
+    const o = p4.slice(0, s);
+    m[o[s - 1]] = o.slice(0, s - 1).reduce((a, j) => a ^ m[j], 15);
+    if (!m[o[s - 1]] || new Set(m).size < 4) continue;
+    let mn = 9; for (let q = 1; q < 16; q++) { let x = 0, c = 0; for (let j = 0; j < 4; j++) if (q >> j & 1) { x ^= m[j]; c++; } if (x === 15) mn = Math.min(mn, c); }
+    if (mn === s) return m;
+  }
+  return s === 1 ? [15, 1, 2, 4] : s === 2 ? [3, 12, 1, 4] : [1, 2, 12, 4];
 }
 
 /* ============================================================
@@ -1106,6 +1389,14 @@ function tileHit(x, y, w, h) {
   for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (solidT(tileAt(c, r))) return true;
   return false;
 }
+// 色磚：邊個企得穩。who ＝ 第幾個人（人數變咗就輪返上）；ghost（推算緊嘅隊友）用 own 指返本人
+const ownerOf = (k) => (k >= 0 && PLAYERS.length ? PLAYERS[k % PLAYERS.length] : null);
+function cbSolid(b, o) {
+  if (b.link) return !!LV.lk[b.link].on;
+  if (b.who < 0) return true;
+  if (o.k !== 'p') return false;
+  return (ownerOf(b.who) === (o.own || o)) !== !!b.inv;
+}
 const SOL = [], TPOOL = []; let tpi = 0;
 function tRect(x, y, w, h, k) { let r = TPOOL[tpi]; if (!r) { r = { x: 0, y: 0, w: 0, h: 0, k: 't' }; TPOOL[tpi] = r; } tpi++; r.x = x; r.y = y; r.w = w; r.h = h; r.k = k; return r; }
 function gather(x, y, w, h, self) {
@@ -1122,6 +1413,7 @@ function gather(x, y, w, h, self) {
   for (const l of L.lifts) if (hitR(x, y, w, h, l)) SOL.push(l);
   for (const m of L.movers) if (hitR(x, y, w, h, m)) SOL.push(m);
   for (const g of L.gates) if (g.sr.h > 1 && hitR(x, y, w, h, g.sr)) SOL.push(g.sr);
+  for (const b of L.cb) if (hitR(x, y, w, h, b) && cbSolid(b, self)) SOL.push(b);
   if (self.k === 'p') for (const p of PLAYERS) if (p !== self && p.solid && hitR(x, y, w, h, p)) SOL.push(p);
   return SOL;
 }
@@ -1158,6 +1450,7 @@ function freeAt(b, x, y, skip) {
   for (const o of L.lifts) if (o !== skip && hitR(x, y, b.w, b.h, o)) return false;
   for (const o of L.movers) if (o !== skip && hitR(x, y, b.w, b.h, o)) return false;
   for (const g of L.gates) if (g.sr !== skip && g.sr.h > 1 && hitR(x, y, b.w, b.h, g.sr)) return false;
+  for (const o of L.cb) if (o !== skip && hitR(x, y, b.w, b.h, o) && cbSolid(o, b)) return false;
   return true;
 }
 function pushOut(p, o) {
@@ -1169,7 +1462,7 @@ function pushOut(p, o) {
     const x = kind === 0 ? nx : p.x, y = kind === 0 ? p.y : ny;
     if (freeAt(p, x, y, o)) {
       p.x = x; p.y = y;
-      if (kind === 1) { p.gr = true; p.gref = o.k === 'g' || o.k === 's' ? null : o; if (p.vy > 0) p.vy = 0; }
+      if (kind === 1) { p.gr = true; p.gref = o.k === 'g' || o.k === 's' || o.k === 'c' ? null : o; if (p.vy > 0) p.vy = 0; }
       if (kind === 2 && p.vy < 0) p.vy = 0;
       return true;
     }
@@ -1184,6 +1477,7 @@ function depen(p) {
   for (const o of L.movers) if (ov(p, o)) DEP.push(o);
   for (const g of L.gates) if (g.sr.h > 1 && ov(p, g.sr)) DEP.push(g.sr);
   for (const s of L.springs) if (ov(p, s)) DEP.push(s);
+  for (const b of L.cb) if (ov(p, b) && cbSolid(b, p)) DEP.push(b);
   for (const q of PLAYERS) if (q !== p && q.solid && ov(p, q)) DEP.push(q);
   for (const o of DEP) {
     if (!ov(p, o)) continue;
@@ -1194,7 +1488,7 @@ function depen(p) {
           const ny = o.y - p.h;
           if (!tileHit(p.x, ny, p.w, p.h)) { p.y = ny; if (o.vy < 0 && p.vy > o.vy) { p.vy = o.vy; p.nocut = true; } p.gr = true; p.gref = o; }
         }
-      } else moveX(p, (p.x + p.w / 2 < o.x + o.w / 2 ? -1 : 1) * Math.min(ox * 0.5 + 0.2, 4));
+      } else moveX(p, (Math.abs(p.x - o.x) < 0.6 && o.slot != null && p.slot != null ? (p.slot > o.slot ? -1 : 1) : p.x + p.w / 2 < o.x + o.w / 2 ? -1 : 1) * Math.min(ox * 0.5 + 0.2, 4));
     } else if (!pushOut(p, o)) { if (p.k === 'p') kill(p); return; }
   }
   if (p.k === 'p' && tileHit(p.x, p.y, p.w, p.h)) {
@@ -1238,26 +1532,32 @@ function loadOn(o, depth) {
   for (const b of LV.boxes) if (b.gr && b.gref === o) w += b.wt + loadOn(b, depth + 1);
   return w;
 }
+const plateOn = (pl) => (pl.exact ? pl.cnt === pl.need : pl.cnt >= pl.need);
 function plateCount(pl) {
   let w = 0; const gy = pl.y + pl.h;
+  if (pl.who >= 0) { const p = ownerOf(pl.who); return p && p.solid && supOf(p) && Math.abs(p.y + p.h - gy) < 4 && overlapX(p, pl) >= p.w * 0.35 ? 1 : 0; } // 認人：要本人腳踏實地
+  for (const z of LV.puz) if (z.cl) for (const g of z.cl) if (g.y + PH < gy + 5 && g.y + PH > gy - PH * 3 - 5 && Math.min(g.x + PW, pl.x + pl.w) - Math.max(g.x, pl.x) >= PW * 0.35) w++; // 時光分身
   for (const p of PLAYERS) if (p.solid && supOf(p) === 'T' && Math.abs(p.y + p.h - gy) < 4 && overlapX(p, pl) >= p.w * 0.35) w += 1 + loadOn(p, 0);
   for (const b of LV.boxes) if (b.gr && !b.gref && Math.abs(b.y + b.h - gy) < 4 && overlapX(b, pl) >= b.w * 0.35) w += b.wt + loadOn(b, 0);
   return w;
 }
+// 幾多人推緊：撳住同一個方向、一個貼一個就計。用位置計，唔要求啱啱好掂到：
+// 連線嗰陣其他人嘅位係推算出嚟，成日疊咗或者差幾點，要「啱啱好掂到」先計就會行行停停
+const PUSHQ = [];
 function pushTargetCount(b, dir) {
-  let n = 0;
-  for (const p of PLAYERS) {
-    if (!p.solid || p.pdir !== dir || !p.push) continue;
-    let q = p, guard = 0;
-    while (q && guard++ < 8) {
-      const t = q.push;
-      if (!t || q.pdir !== dir) break;
-      if (t === b) { n++; break; }
-      if (t.k === 'p') { q = t; continue; }
-      break;
+  PUSHQ.length = 0;
+  for (let more = true; more;) {
+    more = false;
+    for (const p of PLAYERS) {
+      if (!p.solid || p.wdir !== dir || PUSHQ.includes(p)) continue;
+      for (let i = -1; i < PUSHQ.length; i++) {
+        const o = i < 0 ? b : PUSHQ[i]; if (Math.min(p.y + p.h, o.y + o.h) - Math.max(p.y, o.y) <= 3) continue;
+        const gap = dir > 0 ? o.x - p.x - p.w : p.x - o.x - o.w;
+        if (gap <= 4 && (i < 0 ? gap > -8 : (p.x - o.x) * dir < 0)) { PUSHQ.push(p); more = true; break; }
+      }
     }
   }
-  return n;
+  return PUSHQ.length;
 }
 function updGate(g) { g.sr.y = g.y; g.sr.h = g.h * (1 - g.open); }
 function stepBox(b, dt) {
@@ -1273,6 +1573,10 @@ function stepBox(b, dt) {
   if (hy) {
     if (b.vy > 0) { b.gr = true; b.gref = hy.k === 'b' || hy.k === 'l' || hy.k === 'm' ? hy : null; if (!wasGr && vyb > 260) b.thud = (b.thud || 0) + 1; }
     b.vy = 0;
+  }
+  for (const q of LV.pts) if (q.box && !q.exit && Math.abs(b.x + b.w / 2 - q.cx) < 5 && Math.abs(b.y + b.h - q.cy - 26) < 12) { // 箱入傳送門
+    const d = q.alt && LV.lk[q.link].on ? q.alt : q.to, nx = d.cx - b.w / 2, ny = d.cy + 26 - b.h;
+    if (freeAt(b, nx, ny, b)) { b.x = nx; b.y = ny; b.vy = 0; b.gr = false; b.gref = null; b.mdx = b.mdy = 0; b.moving = false; return; }
   }
   if (b.y > LV.H * TILE + 200) { b.x = b.hx; b.y = b.hy; b.vy = 0; }
   b.mdx = b.x - ox; b.mdy = b.y - oy;
@@ -1295,12 +1599,28 @@ function stepKeyHost(k) {
 }
 function hostWorld(dt) {
   const L = LV;
-  for (const pl of L.plates) { pl.cnt = plateCount(pl); pl.on = pl.cnt >= pl.need; }
-  for (const g of L.gates) { const on = L.plates.some((p) => p.link === g.link && p.on); g.open = approach(g.open, on ? 1 : 0, GATE_SPEED * dt); updGate(g); }
+  for (const pl of L.plates) { pl.cnt = pl.own && pl.on ? pl.need : plateCount(pl); pl.on = plateOn(pl); } // own：撳過就一直當撳住
+  for (const z of L.puz) hostPuz(z, dt);
+  for (const K of L.lks) {
+    if (K.latch && K.on) continue;
+    let raw;
+    if (K.pz && K.pz.kind !== 'echo') { K.on = K.win; continue; }
+    if (K.all) { let m = 0, k = 0; for (const p of L.plates) if (p.link === K.k) { m++; if (p.on) k++; } raw = m > 0 && k === m; K.arm = raw ? K.arm + dt : 0; raw = K.arm > 0.3; } // 要企定少少先算，行過唔算
+    else raw = L.plates.some((p) => p.link === K.k && p.on && !(K.pulse && p.r0));
+    if (K.pulse) for (const p of L.plates) if (p.link === K.k) p.r0 = p.on; // 限時掣：撳落嗰下先計，企住唔郁都會閂
+    if (raw) { K.on = true; K.tm = K.hold; } else if (K.tm > 0) { K.tm -= dt; if (K.tm <= 0) K.on = false; } else K.on = false;
+  }
+  for (const g of L.gates) { const on = L.lk[g.link].on || (g.link2 && L.lk[g.link2].on); g.open = approach(g.open, on ? 1 : 0, GATE_SPEED * dt); updGate(g); }
   // 升降台：人數唔夠之後等一陣先降，等其他人有時間行落台（唔會載走最後嗰個）
+  for (const l of L.lifts) l.cnt = loadOn(l, 0);
   for (const l of L.lifts) {
-    l.cnt = loadOn(l, 0);
     let ty;
+    if (l.pair) {
+      const m = L.lifts.find((q) => q !== l && q.pair === l.pair);
+      if (l.mode === 'pulley') { const d = clamp(l.cnt + l.bias - m.cnt - m.bias, -1, 1); ty = l.y0 + d * (l.y0 - l.y1) - (d > 0 ? 3 : 0); } // 離坑底 3 點，唔係就變咗企喺坑底、唔計重量。 重嗰邊落、輕嗰邊升，一樣重就平
+      else { if (l.cnt === m.cnt && l.cnt + m.cnt >= l.tot) l.hold = LIFT_HOLD; else if (l.hold > 0) l.hold -= dt; ty = l.hold >= LIFT_HOLD ? l.y1 : l.hold > 0 ? l.y : l.y0; }
+      const ny = approach(l.y, ty, LIFT_SPEED * dt); l.mdx = 0; l.mdy = ny - l.y; l.y = ny; continue;
+    }
     if (l.cnt >= l.need) { ty = l.y1; l.hold = LIFT_HOLD; } else if (l.hold > 0) { l.hold -= dt; ty = l.y; } else ty = l.y0;
     const ny = approach(l.y, ty, LIFT_SPEED * dt); l.mdx = 0; l.mdy = ny - l.y; l.y = ny;
   }
@@ -1308,8 +1628,80 @@ function hostWorld(dt) {
   for (const b of bs) stepBox(b, dt);
   for (const k of L.keys) stepKeyHost(k);
   for (let i = L.cp + 1; i < L.cps.length; i++) if (PLAYERS.some((p) => p.solid && ov(p, L.cps[i].tr))) L.cp = i;
+  if (L.pts.length) for (const p of PLAYERS) { // 有人由傳送門消失咗 → 記低呢道門通去邊（✓／✗）
+    const dx = p.x - p.lx, dy = p.y - p.ly;
+    if (p.solid && p.lx != null && Math.abs(dx) + Math.abs(dy) > 70) for (const q of L.pts) if (q.mz && !q.mk && Math.abs(p.lx + p.w / 2 - q.cx) < 40 && Math.abs(p.ly + p.h / 2 - q.cy) < 40 && Math.abs(p.x + p.w / 2 - q.to.cx) < 60) q.mk = q.to.id.endsWith('x') ? 1 : 2;
+    p.lx = p.solid ? p.x : null; p.ly = p.y;
+  }
   if (!L.lobby && S.M.ph === 'play' && PLAYERS.length && PLAYERS.every((p) => p.inDoor)) hostClear();
 }
+/* ---- 謎題（房主判斷） ---- */
+function hostPuz(z, dt) {
+  const L = LV, K = z.link ? L.lk[z.link] : null; z.t += dt;
+  if (K && K.win) return;
+  if (z.kind === 'melody') { if (z.pos > 0 && z.t > z.gap) { z.pos = 0; z.err++; z.t = 0; } } // 停得耐就由頭嚟過
+  else if (z.kind === 'lights' || z.kind === 'beam') {
+    const ok = z.kind === 'lights' ? lampBits(z) === 15 : L.beams.every((b) => b.pz !== z.id || b.blk);
+    z.arm = ok ? z.arm + dt : 0; if (z.arm > 0.3) K.win = true;
+  } else if (z.kind === 'echo') {
+    const on = (p) => p.solid && supOf(p) && Math.abs(p.y + p.h - z.pad.y - z.pad.h) < 4 && overlapX(p, z.pad) > 8;
+    if (!z.rec) {
+      const p = PLAYERS.find(on);
+      if (!p) z.armed = true; else if (z.armed) { z.rec = { p, t: 0, buf: [] }; z.armed = false; }
+    }
+    const r = z.rec;
+    if (r) {
+      if (!r.p.solid || !PLAYERS.includes(r.p)) z.rec = null;
+      else { r.buf.push(r.p.x, r.p.y); r.t += dt; if (r.t >= z.dur) { z.cl.push({ buf: r.buf, i: 0, x: r.buf[0], y: r.buf[1], slot: r.p.slot }); if (z.cl.length > z.k) z.cl.shift(); z.rec = null; } }
+    }
+    for (const g of z.cl) { if (g.i + 2 < g.buf.length) g.i += 2; g.x = g.buf[g.i]; g.y = g.buf[g.i + 1]; }
+  }
+}
+function lampBits(z) { let x = 0; for (const p of LV.plates) if (p.pz === z.id && p.on) x ^= z.masks[p.j]; return x; }
+function hostRing(z, b) {
+  const K = LV.lk[z.link]; if (K.win) return;
+  if (z.kind === 'high') K.win = true;
+  else if (z.kind === 'chime') { b.at = z.t; if (LV.bells.every((q) => q.pz !== z.id || z.t - q.at < z.win)) K.win = true; }
+  else if (b.j === z.seq[z.pos]) { z.pos++; z.t = 0; if (z.pos >= z.seq.length) K.win = true; }
+  else if (!(z.pos > 0 && b.j === z.seq[z.pos - 1] && z.t < 0.8)) { z.pos = b.j === z.seq[0] ? 1 : 0; z.err++; z.t = 0; }
+}
+/* 每部機都行：鐘、光、風、燈嘅即時反應（用自己畫面見到嘅位置）；判斷成功就只係房主做 */
+function advTick(dt) {
+  const L = LV; if (!L.adv) return;
+  for (const K of L.lks) if (K.hold && !S.isHost) { if (K.pulse ? K.on && !K.o0 : L.plates.some((p) => p.link === K.k && p.on)) K.tm = K.hold; else K.tm = Math.max(0, K.tm - dt); K.o0 = K.on; }
+  for (const f of L.fans) {
+    let k = L.lk[f.link].on ? 1 : 0;
+    if (f.tune) { const pl = L.plates.find((p) => p.link === f.link); k = Math.min(f.max, pl ? pl.cnt : 0); if (k) f.top = f.base - f.tune * k * TILE - 18; }
+    if (f.stop && L.lk[f.stop].on) k = 0; // 解咗就停，等大家行得入隧道
+    f.pw = approach(f.pw, k ? 1 : 0, dt * 3.5);
+  }
+  for (const b of L.beams) {
+    if (b.kill) { let x = b.x0; for (const o of L.boxes) if (b.y > o.y && b.y < o.y + o.h && o.x < b.x1) x = Math.max(x, Math.min(b.x1, o.x + o.w)); b.xe = x; continue; }
+    let x = b.x1; for (const p of PLAYERS) if (p.solid && (p.local || p.shown) && b.y > p.y && b.y < p.y + p.h && p.x + p.w > b.x0 && p.x < x) x = Math.max(b.x0, p.x);
+    b.xe = x; b.blk = x < b.x1;
+  }
+  for (const b of L.bells) {
+    b.t = Math.max(0, b.t - dt * 1.4); b.cd -= dt; let m = 0;
+    for (const p of PLAYERS) if (p.solid && (p.local || p.shown) && ov(p, b)) m |= 1 << p.slot;
+    if (m & ~b.in && b.cd <= 0) { b.cd = 0.3; b.t = 1; SFX.bell(b.j); fxSparkle(b.x + 13, b.y + 20, BELL_COL[b.j % 6], 6); const z = L.puz.find((q) => q.id === b.pz); z.last = _rt; if (S.isHost) hostRing(z, b); }
+    b.in = m;
+  }
+}
+const BELL_COL = ['#ff7d92', '#ffd166', '#7fe8a0', '#7cc8ff', '#c9a2ff', '#ffa35c'];
+/* 風：向上吹 → 升到風頂浮住；向右吹 → 喺空中先推得郁 */
+function windOn(o, dt) {
+  for (const f of LV.fans) {
+    if (f.pw < 0.5 || !hitR(o.x, o.y, o.w, o.h, f)) continue;
+    if (f.dir === 'u') { const d = o.y + o.h - f.top; if (d > -30) { o.vy = approach(o.vy, -clamp(d * 7, 0, 260), 5200 * dt); o.nocut = true; } } else if (!o.gr) moveX(o, 200 * dt);
+  }
+}
+/* 傳送門：個身中心掂到就去另一邊（送落地面嗰格） */
+function portalAt(o) {
+  const x = o.x + o.w / 2, y = o.y + o.h / 2;
+  for (const q of LV.pts) if (!q.exit && !q.box && q.to && Math.abs(x - q.cx) < 9 && Math.abs(y - q.cy) < 26) return q;
+  return null;
+}
+function tpTo(o, q) { const d = q.alt && LV.lk[q.link].on ? q.alt : q.to; o.x = d.cx - o.w / 2; o.y = d.cy + 26 - o.h; o.vy = 0; o.gr = false; o.gref = null; return d; }
 
 /* ============================================================
  * 7. 玩家
@@ -1384,6 +1776,7 @@ function respawn(p) {
 }
 function hazardHit(p) {
   for (const h of LV.hz) if (hitR(p.x + 5, p.y + 4, p.w - 10, p.h - 8, h)) return true; // 掂到少少邊、刺尖唔算
+  for (const b of LV.beams) if (b.kill && p.x + p.w - 5 > b.xe + 2 && p.x + 5 < b.x1 && b.y > p.y + 3 && b.y < p.y + p.h - 3) return true; // 紅激光
   return false;
 }
 function doorAt(p) {
@@ -1406,6 +1799,7 @@ function touchAt(p, dir) {
   for (const q of PLAYERS) if (q !== p && q.solid && hitR(x, y, p.w, h, q) && !ov(p, q)) return q;
   return null;
 }
+const PT_COL = ['#7cc8ff', '#ffb052', '#c98bff', '#ff7d92', '#7fe8a0'];
 function stepPlayer(p, dt) {
   const inp = p.inp, ox = p.x, oy = p.y;
   if (p.dead > 0) { p.dead -= dt; if (p.dead <= 0) respawn(p); p.mdx = p.mdy = 0; inp.jumpP = inp.upP = inp.downP = false; return; }
@@ -1432,7 +1826,8 @@ function stepPlayer(p, dt) {
   if (!inp.jump) p.jh = false;
   if (!p.jh && !p.nocut && p.vy < -JUMP_V * JCUT) p.vy = -JUMP_V * JCUT;
   p.vy = Math.min(MAXFALL, p.vy + GRAV * dt);
-  p.push = null;
+  if (LV.fans.length) windOn(p, dt);
+  p.push = null; p.wdir = ax;
   const hx = moveX(p, p.vx * dt);
   if (hx) {
     if (ax && ax * p.vx > 0 && (hx.k === 'b' || hx.k === 'p')) { p.push = hx; p.pdir = ax; }
@@ -1453,6 +1848,7 @@ function stepPlayer(p, dt) {
   }
   if (hazardHit(p) || p.y > LV.H * TILE + 80) kill(p);
   p.mdx = p.x - ox; p.mdy = p.y - oy;
+  if (LV.pts.length && !(p.dead > 0)) { const q = portalAt(p); if (q) { fxRing(q.cx, q.cy, PT_COL[q.col]); const d = tpTo(p, q); d.fx = q.fx = 1; p.mdx = p.mdy = 0; p.push = null; p.sq = -0.25; fxRing(d.cx, d.cy, PT_COL[d.col]); SFX.tp(); } }
   const w0 = p.walkT; p.walkT += Math.abs(p.mdx);
   if (p.gr && S.mode !== 'demo' && ax && ((w0 / 34) | 0) !== ((p.walkT / 34) | 0)) { if (p.push && p.push.k === 'b') SFX.push(); else SFX.step(); }
 }
@@ -1511,11 +1907,24 @@ function addSnap(p, t, a) {
   buf.push({ t, x: +a[0] || 0, y: +a[1] || 0, vx: +a[2] || 0, vy: +a[3] || 0, f: a[4] | 0, gk: a[5] | 0, gi: a[6] | 0, rx: +a[7] || 0, pk: a[8] | 0, pi: a[9] | 0, rs: a[10] | 0 });
   if (buf.length > 40) buf.shift();
 }
+// 佢撳住行但係呢 0.07 秒幾乎冇郁過（俾人／箱頂住）：就信佢報嘅位置，唔好再幫佢推前。
+// 唔係嘅話兩個人一齊逼埋去推箱，部部機都以為對方排前面、自己讓位，永遠少個人推（要有人放手先解到）
+function jammed(buf, s, dir) {
+  for (let i = buf.length - 1; i >= 0; i--) {
+    const q = buf[i]; if (q.t >= s.t) continue;
+    if ((q.f & 96) !== (s.f & 96) || q.gk !== s.gk || q.gi !== s.gi) return false;
+    const dt = s.t - q.t, mv = (s.gk ? s.rx - q.rx : s.x - q.x) * dir;
+    if (dt > 24 && mv > 0.45 * SPEED * dt / 1000) return false;
+    if (dt >= 70) return true;
+  }
+  return false;
+}
 // 隊友嘅「影子」：由最新一個包嘅狀態開始，用同自己一樣嘅物理行到而家
 function ghostFrom(p, s) {
-  const g = p.gs || (p.gs = { k: 'p', w: p.w, h: p.h }), h = s.f & 256;
+  const g = p.gs || (p.gs = { k: 'p', own: p, w: p.w, h: p.h }), h = s.f & 256;
   g.s = s; g.t = s.t; g.vx = s.vx; g.vy = s.vy; g.gr = !!(s.f & 2); g.nocut = !!(s.f & 16); g.jh = h ? !!(s.f & 128) : true;
   g.ax = h ? ((s.f & 64) ? 1 : 0) - ((s.f & 32) ? 1 : 0) : Math.abs(s.vx) > 20 ? Math.sign(s.vx) : 0;
+  if (g.ax && g.gr && jammed(p.buf, s, g.ax)) g.ax = g.vx = 0;
   const ref = s.gk ? resolveRef(s.gk, s.gi) : null; g.gref = ref && ref !== p ? ref : null;
   g.x = g.gref ? g.gref.x + s.rx : s.x; g.y = g.gref ? g.gref.y - p.h : s.y; g.rx = s.rx;
   return g;
@@ -1526,6 +1935,7 @@ function ghostStep(g, dt) {
   g.vx = approach(g.vx, g.ax * SPEED, acc * dt);
   if (!g.jh && !g.nocut && g.vy < -JUMP_V * JCUT) g.vy = -JUMP_V * JCUT;
   g.vy = Math.min(MAXFALL, g.vy + GRAV * dt);
+  if (LV.fans.length) windOn(g, dt);
   if (moveX(g, g.vx * dt)) g.vx = 0;
   if (dt < 0.004 && g.gr) { g.vy = 0; g.rx = g.gref ? g.x - g.gref.x : 0; return; } // 時間太短，跌嗰少少掂唔到地：當仲企住
   g.gr = false; g.gref = null;
@@ -1535,6 +1945,7 @@ function ghostStep(g, dt) {
     else { if (g.vy > 0) { g.gr = true; g.nocut = false; g.gref = hy.k === 'b' || hy.k === 'l' || hy.k === 'm' || hy.k === 'p' ? hy : null; } g.vy = 0; }
   }
   g.rx = g.gref ? g.x - g.gref.x : 0;
+  if (LV.pts.length) { const q = portalAt(g); if (q) tpTo(g, q); }
 }
 function ghostTo(p, g, rt) {
   const end = Math.min(rt, g.s.t + GHOST_MAX), so = p.solid; p.solid = false; // 唔好撞到自己
@@ -1549,7 +1960,7 @@ function renderRemote(p, now, stamp) {
   let a = buf[0], b = null, f = 0;
   for (let i = buf.length - 1; i >= 0; i--) if (buf[i].t <= rt) { a = buf[i]; b = buf[i + 1] || null; break; }
   let x, y, vx, vy, s, gr = null, gref = null;
-  if (b) { f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1); s = f < 0.5 ? a : b; } else s = a;
+  if (b) { f = clamp((rt - a.t) / Math.max(1, b.t - a.t), 0, 1); if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) > 90) f = f < 1 ? 0 : 1; s = f < 0.5 ? a : b; } else s = a; // 傳送：唔好拖住飛過去
   const ref = s.gk ? resolveRef(s.gk, s.gi) : null;
   if (ref && ref !== p && ref.k === 'p' && !ref.local) renderRemote(ref, now, stamp);
   // 舊影子行多一步 ＝「如果冇新消息，佢應該喺邊」；同新計出嚟嘅差就慢慢順返
@@ -1573,11 +1984,11 @@ function renderRemote(p, now, stamp) {
     x += p.ex; y += p.ey;
   }
   const wasDead = p.dead > 0, wasIn = p.inDoor;
-  p.mdx = p.shown ? x - p.x : 0; p.mdy = p.shown ? y - p.y : 0;
+  p.mdx = p.shown ? x - p.x : 0; p.mdy = p.shown ? y - p.y : 0; if (Math.abs(p.mdx) + Math.abs(p.mdy) > 60) p.mdx = p.mdy = 0;
   p.x = x; p.y = y; p.vx = vx; p.vy = vy; p.shown = true;
   p.face = (s.f & 1) ? 1 : -1; p.gr = gr == null ? !!(s.f & 2) : gr; p.inDoor = !!(s.f & 4); p.dead = (s.f & 8) ? 1 : 0; p.nocut = !!(s.f & 16);
   p.gref = gr == null ? ref : gref;
-  p.push = s.pk ? resolveRef(s.pk === 1 ? 1 : 2, s.pi) : null; p.pdir = p.push ? p.face : 0;
+  p.push = s.pk ? resolveRef(s.pk === 1 ? 1 : 2, s.pi) : null; p.pdir = p.push ? p.face : 0; p.wdir = s.f & 256 ? ((s.f & 64) ? 1 : 0) - ((s.f & 32) ? 1 : 0) : p.pdir;
   p.rs = s.rs; p.solid = !p.dead && !p.inDoor;
   if (p.dead && !wasDead) { fxPoof(x + p.w / 2, y + p.h / 2, pcol(p).b); SFX.die(); }
   if (!p.dead && wasDead) fxRing(x + p.w / 2, y + p.h / 2, pcol(p).b);
@@ -1587,6 +1998,10 @@ function renderRemote(p, now, stamp) {
 function packWorld() {
   const L = LV;
   return {
+    ...(L.adv ? { // 第 9 世界之後先有：連線開關、謎題進度、分身、門記號
+      s: L.lks.map((K) => (K.on ? 1 : 0)), q: L.puz.flatMap((z) => [z.pos, z.err]), t: L.pts.map((q) => q.mk),
+      e: L.puz.filter((z) => z.cl).map((z) => [z.rec ? z.rec.p.slot : -1, z.rec ? r1(z.rec.t) : 0, ...z.cl.flatMap((g) => [r1(g.x), r1(g.y), g.slot])]),
+    } : null),
     b: L.boxes.flatMap((b) => [r1(b.x), r1(b.y), b.cnt | 0, b.thud | 0]),
     l: L.lifts.flatMap((l) => [r1(l.y), l.cnt | 0]),
     g: L.gates.map((g) => Math.round(g.open * 100)),
@@ -1601,7 +2016,15 @@ function addWorldSnap(t, w) {
   if (wb.length && t <= wb[wb.length - 1].t) return;
   wb.push({ t, w }); if (wb.length > 40) wb.shift();
   const L = LV;
-  if (Array.isArray(w.p)) L.plates.forEach((pl, i) => { pl.cnt = w.p[i] | 0; pl.on = pl.cnt >= pl.need; });
+  if (Array.isArray(w.p)) L.plates.forEach((pl, i) => { pl.cnt = w.p[i] | 0; pl.on = plateOn(pl); });
+  if (Array.isArray(w.s)) L.lks.forEach((K, i) => { K.on = !!w.s[i]; });
+  if (Array.isArray(w.q)) L.puz.forEach((z, i) => { z.pos = w.q[i * 2] | 0; z.err = w.q[i * 2 + 1] | 0; });
+  if (Array.isArray(w.t)) L.pts.forEach((q, i) => { q.mk = w.t[i] | 0; });
+  if (Array.isArray(w.e)) L.puz.filter((z) => z.cl).forEach((z, i) => {
+    const a = w.e[i]; if (!Array.isArray(a)) return; const p = PLAYERS.find((o) => o.slot === a[0]);
+    z.rec = p ? { p, t: +a[1] || 0 } : null; const n = (a.length - 2) / 3 | 0; z.cl.length = Math.min(z.cl.length, n);
+    for (let k = 0; k < n; k++) z.cl[k] = Object.assign(z.cl[k] || {}, { x: +a[2 + k * 3] || 0, y: +a[3 + k * 3] || 0, slot: a[4 + k * 3] | 0 });
+  });
   if (Array.isArray(w.b)) L.boxes.forEach((b, i) => { b.cnt = w.b[i * 4 + 2] | 0; const th = w.b[i * 4 + 3] | 0; if (b.thudSeen !== undefined && th > b.thudSeen) b.thudFx = 1; b.thudSeen = th; });
   if (Array.isArray(w.l)) L.lifts.forEach((l, i) => { l.cnt = w.l[i * 2 + 1] | 0; });
   if (Array.isArray(w.k)) L.keys.forEach((k, i) => {
@@ -1630,9 +2053,9 @@ function interpWorld(now) {
       const ex = ve(A.b, C.b, i * 4); if (ex && !tileHit(x + ex, y, o.w, o.h)) x += ex;
       const ey = ve(A.b, C.b, i * 4 + 1), k = clamp(2 - Math.abs(ey) / h * 1000 / 130, 0, 1); if (ey && k && !tileHit(x, y + ey * k, o.w, o.h)) y += ey * k; // 跌得快就唔估，費事穿地
     }
-    o.mdx = x - o.x; o.mdy = y - o.y; o.x = x; o.y = y;
+    o.mdx = x - o.x; o.mdy = y - o.y; o.x = x; o.y = y; if (Math.abs(o.mdx) + Math.abs(o.mdy) > 60) o.mdx = o.mdy = 0;
   });
-  L.lifts.forEach((o, i) => { let y = lp(A.l, B.l, i * 2, o.y); if (C) y = clamp(y + ve(A.l, C.l, i * 2), Math.min(o.y0, o.y1), Math.max(o.y0, o.y1)); o.mdx = 0; o.mdy = y - o.y; o.y = y; });
+  L.lifts.forEach((o, i) => { let y = lp(A.l, B.l, i * 2, o.y); if (C) y = clamp(y + ve(A.l, C.l, i * 2), Math.min(o.y0, o.y1), o.mode === 'pulley' ? o.y0 * 2 - o.y1 : Math.max(o.y0, o.y1)); o.mdx = 0; o.mdy = y - o.y; o.y = y; });
   L.gates.forEach((g, i) => { g.open = clamp(lp(A.g, B.g, i, g.open * 100) + (C ? ve(A.g, C.g, i) : 0), 0, 100) / 100; updGate(g); });
 }
 
@@ -1670,6 +2093,14 @@ const THEMES = [
   { sky: ['#07101f', '#122a3d', '#1f4a5e'], hill: ['#0b1a2a', '#10243a'], base: '#2a3f5c', dark: '#1f3048', edge: '#3d5a80', cap: '#7cf0ff', capD: '#3cb6c8', team: '#ff9a5c', teamD: '#c86a34', star: 0.6, moon: '#c8f4ff', deco: 'gears' },
   { sky: ['#06140e', '#103424', '#2a5e3c'], hill: ['#0a2216', '#0f2e1d'], base: '#3a5a2e', dark: '#2c4822', edge: '#4f7a3c', cap: '#c6f27a', capD: '#8cc04a', team: '#e07ab8', teamD: '#b04e8a', star: 0.5, moon: '#f4ffd0', deco: 'pines' },
   { sky: ['#0a0620', '#1e0f45', '#3d1a6e'], hill: ['#140a30', '#1c0f40'], base: '#3b2f6e', dark: '#2c2257', edge: '#5a4aa0', cap: '#ff7ad9', capD: '#c24aa8', team: '#4fe0c0', teamD: '#2aa88e', star: 0.7, moon: '#ffd6f4', deco: 'city' },
+  { sky: ['#231046', '#5b2a78', '#e2788f'], hill: ['#341a5a', '#46246c'], base: '#5a4a8e', dark: '#483a76', edge: '#7866b4', cap: '#ffe27a', capD: '#d9b23e', team: '#4fc8d8', teamD: '#2f96a6', star: 0.5, moon: '#fff0f6', deco: 'balloons' },
+  { sky: ['#1a1230', '#4a2c44', '#c98a5a'], hill: ['#2a1c3a', '#3a2646'], base: '#7a5a4a', dark: '#63473a', edge: '#9a7660', cap: '#ffe6b0', capD: '#d2ae6c', team: '#6f9be0', teamD: '#4a72b4', star: 0.4, moon: '#fff2d0', deco: 'belfry' },
+  { sky: ['#0c1c30', '#1f4458', '#8ab49a'], hill: ['#12283a', '#1a3646'], base: '#4e6a62', dark: '#3c554e', edge: '#6a8a80', cap: '#e8d49a', capD: '#b89e5c', team: '#d8866a', teamD: '#a86048', star: 0.35, moon: '#fdf6d8', deco: 'arches' },
+  { sky: ['#0a0824', '#24125a', '#5a2a9a'], hill: ['#150d38', '#1f1250'], base: '#40348a', dark: '#322871', edge: '#6252ba', cap: '#b49aff', capD: '#8468d8', team: '#ff9ac0', teamD: '#cc6a92', star: 0.9, moon: '#e6d8ff', deco: 'shards' },
+  { sky: ['#08101c', '#1c2a44', '#54506a'], hill: ['#0e1828', '#162236'], base: '#4a4e66', dark: '#393c52', edge: '#666b88', cap: '#ffe08a', capD: '#c8a44c', team: '#5cc0a8', teamD: '#3c9480', star: 0.6, moon: '#fff6c8', deco: 'columns' },
+  { sky: ['#123052', '#3a78a8', '#b8dce0'], hill: ['#1c4468', '#245a72'], base: '#4a7a5a', dark: '#3a6348', edge: '#62986e', cap: '#d8f5a0', capD: '#98c860', team: '#f08a5c', teamD: '#c0623a', star: 0.12, moon: '#fffbe0', deco: 'mills' },
+  { sky: ['#120a1e', '#3a1c3e', '#7a4a4e'], hill: ['#1c1230', '#2a1a3e'], base: '#5e4450', dark: '#4a343e', edge: '#80606c', cap: '#f0c890', capD: '#bc9058', team: '#7a9cf0', teamD: '#5474c4', star: 0.45, moon: '#ffe8c0', deco: 'clocks' },
+  { sky: ['#0c0a2a', '#2a1a62', '#b05a9a'], hill: ['#181040', '#241858'], base: '#4e3a86', dark: '#3c2c6c', edge: '#7258b2', cap: '#ffd76a', capD: '#d0a038', team: '#58d0d8', teamD: '#36a0a8', star: 0.9, moon: '#fff0c0', deco: 'palace' },
 ];
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: hash2(i, 1), y: hash2(i, 2) * 0.75, r: 0.6 + hash2(i, 3) * 1.5, p: hash2(i, 4) * 6.28 }));
 let PARTS = [];
@@ -2010,21 +2441,21 @@ function drawBg(c, th, t) {
   const flat = () => c.setTransform(1, 0, 0, 1, 0, 0);
   flat(); strip(c, th, 0, 0.18, 0.47, 0.83, (g, off, w) => hillPath(g, th, 0, off, w));
   if (th.deco) {
-    if (th.deco !== 'gears' && th.deco !== 'clouds') strip(c, th, 1, 0.26, DECO_Y[th.deco] || 0.3, 0.83, (g, off, w) => drawDeco(g, th, 0, off, w, 0));
+    if (!/gears|clouds|balloons|rings/.test(th.deco)) strip(c, th, 1, 0.26, DECO_Y[th.deco] || 0.3, 0.83, (g, off, w) => drawDeco(g, th, 0, off, w, 0));
     if (!_qi) { c.setTransform(DPR, 0, 0, DPR, 0, 0); drawDeco(c, th, t, CAM.x * CAM.z * 0.26, VW, 1); flat(); }
   }
   strip(c, th, 2, 0.35, 0.6, 1, (g, off, w) => hillPath(g, th, 1, off, w));
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
-const DECO_Y = { towers: 0.2, factory: 0.4, crystals: 0.55, pines: 0.4, city: 0.3 }; // 剪影最高去到畫面邊度
+const DECO_Y = { balloons: 0.1, belfry: 0.3, arches: 0.4, rings: 0.1, columns: 0.4, mills: 0.3, clocks: 0.3, palace: 0.25, towers: 0.2, factory: 0.4, crystals: 0.55, pines: 0.4, city: 0.3 }; // 剪影最高去到畫面邊度
 
 // 遠景剪影：塔、工場、齒輪、水晶、松樹、雲、城市（夾喺兩層山中間，慢慢移）
 // ani 0 ＝ 唔郁嘅部分（畫入長圖）、1 ＝ 會郁嘅部分（煙、齒輪、雲、閃燈；每格畫）
 function drawDeco(c, th, t, off, w0, ani) {
   const d = th.deco; if (!d) return;
-  const sp = d === 'clouds' ? 300 : d === 'gears' ? 170 : d === 'city' || d === 'towers' || d === 'factory' ? 140 : 90;
+  const sp = d === 'clouds' ? 300 : d === 'gears' ? 170 : d === 'city' || d === 'towers' || d === 'factory' ? 140 : { balloons: 210, belfry: 190, arches: 230, rings: 240, columns: 110, mills: 230, clocks: 210, palace: 250 }[d] || 90;
   const j0 = Math.floor(off / sp) - 1, j1 = j0 + Math.ceil(w0 / sp) + 3, base = VH * 0.8;
-  if (ani && (d === 'towers' || d === 'pines')) return;
+  if (ani && /towers|pines|arches|columns/.test(d)) return;
   c.save();
   c.fillStyle = th.hill[1]; c.globalAlpha = d === 'clouds' ? 0.18 : 0.85;
   if (d === 'clouds') c.fillStyle = '#ffffff';
@@ -2061,6 +2492,29 @@ function drawDeco(c, th, t, off, w0, ani) {
     } else if (d === 'clouds') {
       const y = VH * (0.18 + r1 * 0.3), xx = x + ((t * 6 * (0.5 + r2)) % sp), s2 = 0.7 + r3 * 0.6;
       c.beginPath(); c.arc(xx, y, 22 * s2, 0, 6.283); c.arc(xx + 24 * s2, y + 4, 17 * s2, 0, 6.283); c.arc(xx - 24 * s2, y + 6, 15 * s2, 0, 6.283); c.arc(xx + 6 * s2, y + 10, 18 * s2, 0, 6.283); c.fill();
+    } else if (d === 'balloons') { // 熱氣球
+      const y = VH * (0.2 + r1 * 0.32) + Math.sin(t * 0.5 + j) * 8, r = 20 + r2 * 16, bc = PCOL[Math.floor(r3 * 6)].b; c.save(); c.globalAlpha = 0.5; c.fillStyle = bc; c.beginPath(); c.arc(x, y, r, Math.PI * 0.86, Math.PI * 0.14); c.lineTo(x + 5, y + r * 1.35); c.lineTo(x - 5, y + r * 1.35); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(x, y, r * 0.36, r, 0, 0, 6.283); c.fill(); c.fillStyle = th.hill[0]; c.fillRect(x - 5, y + r * 1.5, 10, 8); c.restore();
+    } else if (d === 'belfry' || d === 'clocks') { // 鐘樓、大鐘
+      const w = 38 + r1 * 14, h = VH * (0.22 + r2 * 0.18), y = base - h, ck = d === 'clocks', cy = y + w * 0.62;
+      if (!ani) { c.fillRect(x - w / 2, y, w, h + 40); c.beginPath(); c.moveTo(x - w / 2 - 6, y); c.lineTo(x, y - w * (ck ? 0.7 : 1)); c.lineTo(x + w / 2 + 6, y); c.fill(); if (!ck) { c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.beginPath(); c.arc(x, y + 20, w * 0.28, Math.PI, 0); c.lineTo(x + w * 0.28, y + 36); c.lineTo(x - w * 0.28, y + 36); c.fill(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.85; } continue; }
+      c.save(); c.globalAlpha = 0.4; c.fillStyle = c.strokeStyle = th.cap;
+      if (ck) { c.beginPath(); c.arc(x, cy, w * 0.36, 0, 6.283); c.fill(); c.strokeStyle = th.hill[0]; c.globalAlpha = 0.9; c.lineWidth = 2.5; const a = t * 0.5 + j; c.beginPath(); c.moveTo(x, cy); c.lineTo(x + Math.cos(a) * w * 0.28, cy + Math.sin(a) * w * 0.28); c.moveTo(x, cy); c.lineTo(x + Math.cos(a / 12) * w * 0.18, cy + Math.sin(a / 12) * w * 0.18); c.stroke(); }
+      else { const sw = Math.sin(t * 1.4 + j) * 0.3; c.translate(x, y + 10); c.rotate(sw); c.beginPath(); c.arc(0, 8, 7, Math.PI, 0); c.lineTo(10, 20); c.lineTo(-10, 20); c.fill(); }
+      c.restore();
+    } else if (d === 'arches') { // 石拱
+      const w = 120 + r1 * 50, h = VH * (0.12 + r2 * 0.12), y = base - h; c.beginPath(); c.moveTo(x - w / 2, base + 40); c.lineTo(x - w / 2, y + 20); c.quadraticCurveTo(x, y - 26, x + w / 2, y + 20); c.lineTo(x + w / 2, base + 40); c.lineTo(x + w / 2 - 24, base + 40); c.quadraticCurveTo(x, y - 4 + h * 0.2, x - w / 2 + 24, base + 40); c.fill();
+    } else if (d === 'shards') { // 浮空水晶（唔好畫圓環：會似真嘅傳送門）
+      const y = VH * (0.2 + r1 * 0.3) + Math.sin(t * 0.6 + j) * 6, r = 16 + r2 * 18; c.save(); c.globalAlpha = 0.3; c.fillStyle = PT_COL[Math.floor(r3 * 5)]; c.translate(x, y); c.rotate(0.35 * (r3 - 0.5)); c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.5, 0); c.lineTo(0, r); c.lineTo(-r * 0.5, 0); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.16, 0); c.lineTo(0, r); c.lineTo(-r * 0.5, 0); c.fill(); c.restore();
+    } else if (d === 'columns') { // 斷柱
+      const w = 18 + r1 * 8, h = VH * (0.1 + r2 * 0.2), y = base - h; c.fillRect(x - w / 2, y, w, h + 40); c.fillRect(x - w / 2 - 5, base - 6, w + 10, 46); if (r3 > 0.45) c.fillRect(x - w / 2 - 5, y - 8, w + 10, 8); else { c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 6, y - 12); c.lineTo(x + w / 5, y - 3); c.lineTo(x + w / 2, y); c.fill(); }
+    } else if (d === 'mills') { // 風車
+      const h = VH * (0.16 + r1 * 0.12), y = base - h, r = 34 + r2 * 14; if (!ani) { c.beginPath(); c.moveTo(x - 15, base + 40); c.lineTo(x - 9, y); c.arc(x, y, 9, Math.PI, 0); c.lineTo(x + 15, base + 40); c.fill(); continue; }
+      c.save(); c.translate(x, y); c.rotate(t * (0.5 + r3 * 0.4)); c.fillStyle = 'rgba(255,255,255,.45)'; c.globalAlpha = 1; for (let q = 0; q < 4; q++) { c.rotate(Math.PI / 2); c.fillRect(-1.5, 0, 3, r); c.fillRect(1.5, 9, 9, r - 9); } c.restore();
+    } else if (d === 'palace') { // 圓頂宮殿
+      const w = 90 + r1 * 40, h = VH * (0.1 + r2 * 0.1), y = base - h; if (!ani) { c.fillRect(x - w / 2, y, w, h + 40); for (const [dx, r] of [[0, w * 0.26], [-w * 0.4, w * 0.12], [w * 0.4, w * 0.12]]) { c.beginPath(); c.arc(x + dx, y - r * 0.3, r, Math.PI * 0.9, Math.PI * 0.1); c.quadraticCurveTo(x + dx + r * 0.2, y - r * 1.2, x + dx, y - r * 1.9); c.quadraticCurveTo(x + dx - r * 0.2, y - r * 1.2, x + dx - r, y - r * 0.3); c.fill(); c.fillRect(x + dx - r * 0.8, y - 4, r * 1.6, 20); } continue; }
+      c.save(); c.fillStyle = th.cap; for (let q = 0; q < 4; q++) { c.globalAlpha = 0.18 + 0.16 * Math.sin(t * 1.2 + q * 2 + j); rr(c, x - w * 0.36 + q * w * 0.2, y + h * 0.35, 8, 14, 4); c.fill(); } c.restore();
     } else if (d === 'city') {
       const w = 46 + r1 * 44, h = VH * (0.16 + r2 * 0.26), y = base - h;
       if (!ani) { c.fillRect(x - w / 2, y, w, h + 40); if (r3 > 0.6) c.fillRect(x - 2, y - 22, 4, 22); }
@@ -2207,7 +2661,11 @@ function drawBox(c, b) {
   c.strokeStyle = '#8a5528'; c.lineWidth = 3; rr(c, x + 1.5, y + 1.5, w - 3, h - 3, 3); c.stroke();
   c.lineWidth = 2.5; c.beginPath(); c.moveTo(x + 4, y + 4); c.lineTo(x + w - 4, y + h - 4); c.moveTo(x + w - 4, y + 4); c.lineTo(x + 4, y + h - 4); c.stroke();
   c.fillStyle = 'rgba(255,230,180,.35)'; c.fillRect(x + 3, y + 3, w - 6, 3);
-  if (b.big || b.wt > 1) {
+  if (b.num && !b.big) { // 秤重箱：寫住幾重
+    c.fillStyle = '#ffd166'; c.strokeStyle = '#6b3d14'; c.lineWidth = 2; c.beginPath(); c.arc(x + w / 2, y + h / 2, 9, 0, 6.283); c.fill(); c.stroke();
+    c.fillStyle = '#5a2a00'; c.font = '900 13px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(b.wt), x + w / 2, y + h / 2 + 1);
+    if (b.wt > 1) pips(c, x + w / 2, y - 7, b.wt, Math.min(b.wt, b.cnt), '#7fe8c8');
+  } else if (b.big || b.wt > 1) {
     c.fillStyle = '#ffd166'; c.strokeStyle = '#6b3d14'; c.lineWidth = 2.5;
     c.beginPath(); c.arc(x + w / 2, y + h / 2 - 2, 12, 0, 6.283); c.fill(); c.stroke();
     c.fillStyle = '#5a2a00'; c.font = '900 16px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(b.wt), x + w / 2, y + h / 2 - 1);
@@ -2216,12 +2674,145 @@ function drawBox(c, b) {
 }
 function drawPlate(c, p, t) {
   p.press = approach(p.press, p.on ? 1 : p.cnt > 0 ? 0.5 : 0, 0.12);
-  const col = GATE_COL[p.link[0]] || '#fff', x = p.x, y = p.y + p.press * 3, w = p.w;
+  if (p.btn) { drawBtn(c, p, t); return; }
+  const own = p.who >= 0 ? ownerOf(p.who) : null;
+  const col = own ? pcol(own).b : p.exact && p.cnt > p.need ? '#ff7d92' : GATE_COL[p.link[0]] || '#ffe08a', x = p.x, y = p.y + p.press * 3, w = p.w;
   c.fillStyle = '#2a2450'; rr(c, x - 2, p.y + p.h - 4, w + 4, 5, 2); c.fill();
   c.fillStyle = p.on ? col : lighten('#55508a', 0.1); rr(c, x, y, w, p.h, 3); c.fill();
   if (p.on) { c.globalAlpha = 0.35 + 0.2 * Math.sin(t * 6); c.fillStyle = col; c.beginPath(); c.ellipse(x + w / 2, p.y, w * 0.6, 12, 0, Math.PI, 0); c.fill(); c.globalAlpha = 1; }
   c.fillStyle = col; c.fillRect(x + 3, y + 1, w - 6, 2);
-  badge(c, `${Math.min(p.cnt, 99)}/${p.need}`, x + w / 2, p.y - 22, 32, col);
+  const mx = x + w / 2, K = LV.lk[p.link];
+  if (own) { const b = p.on ? 0 : Math.sin(t * 4 + p.x) * 2; bubble(c, mx, p.y - 50 + b, 17, col, p.on); miniFace(c, mx, p.y - 49 + b, pcol(own), 1.15); return; }
+  if (p.pz) { // 燈謎掣：四粒點 ＝ 會反轉邊幾盞燈
+    const z = LV.puz.find((q) => q.id === p.pz), m = z.masks[p.j]; c.fillStyle = 'rgba(20,16,50,.78)'; rr(c, mx - 24, p.y - 52, 48, 16, 8); c.fill(); c.strokeStyle = p.on ? '#ffe08a' : 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; c.stroke();
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(mx - 16.5 + i * 11, p.y - 44, m >> i & 1 ? 4 : 1.8, 0, 6.283); c.fillStyle = m >> i & 1 ? '#ffe08a' : 'rgba(255,255,255,.35)'; c.fill(); }
+    return;
+  }
+  if (p.lamp) { drawBulb(c, mx, p.y - 34, K.on ? 1 : 0, t, 0.9); if (K.on) ring(c, mx, p.y - 34, 17, K.tm / K.hold, '#ffe08a'); return; }
+  if (p.tune) { badge(c, '×' + Math.min(p.cnt, 99), mx, p.y - 22, 32, col); return; }
+  if (K.hold) { clockIc(c, mx, p.y - 34, K.on ? K.tm / K.hold : 1, t, K.on ? '#7fe8c8' : col); return; }
+  if (p.exact) { badge(c, '＝' + p.need, mx, p.y - 40, 38, p.on ? '#7fe8c8' : col); pips(c, mx, p.y - 22, Math.max(p.need, p.cnt), p.cnt, p.on ? '#7fe8c8' : col); return; }
+  badge(c, `${Math.min(p.cnt, 99)}/${p.need}`, mx, p.y - 22, 32, col);
+}
+/* ---- 第 9–16 世界嘅嘢 ---- */
+function miniFace(c, x, y, col, k) {
+  k = k || 1; c.fillStyle = col.b; c.strokeStyle = col.d; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x, y, 9 * k, 8 * k, 0, 0, 6.283); c.fill(); c.stroke();
+  c.fillStyle = '#2a1d3a'; c.beginPath(); c.arc(x - 3.2 * k, y - 0.5, 1.5 * k, 0, 6.283); c.arc(x + 3.2 * k, y - 0.5, 1.5 * k, 0, 6.283); c.fill();
+}
+function bubble(c, x, y, r, col, on) { c.fillStyle = 'rgba(20,16,50,.72)'; c.strokeStyle = on ? '#7fe8c8' : col; c.lineWidth = on ? 3.5 : 2; c.beginPath(); c.moveTo(x - 5, y + r - 2); c.lineTo(x, y + r + 8); c.lineTo(x + 5, y + r - 2); c.fill(); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); c.stroke(); }
+function ring(c, x, y, r, k, col) { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, -1.571, -1.571 + 6.283 * clamp(k, 0, 1)); c.stroke(); }
+function clockIc(c, x, y, k, t, col) {
+  c.fillStyle = 'rgba(20,16,50,.78)'; c.beginPath(); c.arc(x, y, 13, 0, 6.283); c.fill(); ring(c, x, y, 13, k, col);
+  c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 7); c.lineTo(x, y); const a = -1.571 + 6.283 * k; c.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); c.stroke();
+}
+function drawBulb(c, x, y, on, t, k) {
+  k = k || 1; if (on) { c.globalAlpha = 0.3 + 0.08 * Math.sin(t * 5 + x); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x, y - 1, 20 * k, 0, 6.283); c.fill(); c.globalAlpha = 1; }
+  c.fillStyle = on ? '#ffe37a' : '#4a4570'; c.strokeStyle = on ? '#fff8d0' : '#8a86b8'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - 2 * k, 9 * k, 0, 6.283); c.fill(); c.stroke();
+  c.fillStyle = '#b8b4d8'; c.fillRect(x - 4 * k, y + 6 * k, 8 * k, 6 * k); c.fillStyle = '#6a668a'; c.fillRect(x - 4 * k, y + 8.5 * k, 8 * k, 1.5);
+}
+function drawBtn(c, p, t) { // 撳一次就得嘅大紅掣
+  const x = p.x + p.w / 2, y = p.y + p.h, k = p.press, on = p.on || LV.lk[p.link].on && !p.own;
+  c.fillStyle = '#2a2450'; rr(c, x - 14, y - 4, 28, 5, 2); c.fill(); const g = on ? '#59d9a4' : '#ff5a72';
+  if (!on) { c.globalAlpha = 0.25 + 0.15 * Math.sin(t * 5); c.fillStyle = g; c.beginPath(); c.arc(x, y - 6, 18, Math.PI, 0); c.fill(); c.globalAlpha = 1; }
+  c.fillStyle = g; c.beginPath(); c.ellipse(x, y - 4, 11, on ? 4 : 9 - k * 4, 0, Math.PI, 0); c.fill(); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(x - 3, y - (on ? 6 : 10 - k * 4), 3.5, 1.6, -0.3, 0, 6.283); c.fill();
+}
+function drawCb(c, b, L, t, th) {
+  const { x, y, w, h } = b, own = ownerOf(b.who);
+  if (b.sty === 't') { c.fillStyle = th.base; c.fillRect(x, y, w + 0.5, h + 0.5); return; }
+  if (b.link) { // 會出現嘅橋
+    b.a = approach(b.a, L.lk[b.link].on ? 1 : 0, 0.05); const n = Math.round(w / 16);
+    c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 2; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(x, y + 5); c.lineTo(x + w, y + 5); c.stroke(); c.setLineDash([]);
+    for (let i = 0; i < n * b.a; i++) { c.fillStyle = i % 2 ? '#ffe08a' : '#ffd166'; rr(c, x + i * 16 + 0.5, y, 15, h, 3); c.fill(); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x + i * 16 + 2.5, y + 1.5, 11, 2.5); }
+    return;
+  }
+  if (!own) return; const col = pcol(own), mine = S.mode !== 'online' || own.local;
+  if (b.inv) { // 色門：只有嗰隻色過得
+    c.globalAlpha = mine ? 0.35 : 0.6; c.fillStyle = col.b; c.fillRect(x - 2, y, w + 4, h); c.globalAlpha = 1;
+    c.fillStyle = col.d; for (let i = 0; i < 3; i++) c.fillRect(x + 1 + i * 7.3, y, 3.4, h);
+    const by = y - 58 + Math.sin(t * 4) * 2; bubble(c, x + 10, by, 17, col.b, mine); miniFace(c, x + 10, by + 1, col, 1.15); return;
+  }
+  c.globalAlpha = mine ? 1 : 0.5; c.fillStyle = col.b; rr(c, x + 1, y, w - 2, h, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, x + 5, y + 3, w - 10, 5, 2.5); c.fill();
+  c.strokeStyle = col.d; c.lineWidth = 2.5; if (!mine) c.setLineDash([6, 5]); rr(c, x + 1, y, w - 2, h, 7); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+  const mx = x + w / 2, my = y + h / 2 + 2; c.fillStyle = '#2a1d3a'; c.beginPath(); c.arc(mx - 6, my, 2.4, 0, 6.283); c.arc(mx + 6, my, 2.4, 0, 6.283); c.fill(); c.strokeStyle = '#2a1d3a'; c.lineWidth = 1.6; c.beginPath(); c.arc(mx, my + 1.5, 2.6, 0.3, 2.84); c.stroke();
+}
+function drawStone(c, b, L, t) { // 真假石：冇燈嗰陣兩款一模一樣
+  const lit = L.lk[b.lamp].on; b.a = approach(b.a, lit ? 1 : 0, 0.08); const { x, y, w, h } = b;
+  c.globalAlpha = b.real ? 1 : 1 - b.a * 0.72; c.fillStyle = '#7f8fae'; rr(c, x + 1, y, w - 2, h, 5); c.fill(); c.fillStyle = '#a9b8d4'; rr(c, x + 4, y + 1.5, w - 8, 4, 2); c.fill(); c.strokeStyle = '#4b5878'; c.lineWidth = 2; rr(c, x + 1, y, w - 2, h, 5); c.stroke();
+  if (b.a > 0) {
+    c.globalAlpha = b.a; const mx = x + w / 2, my = y - 14 + Math.sin(t * 4 + x) * 2; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath();
+    if (b.real) { c.strokeStyle = '#7fe8a0'; c.moveTo(mx - 7, my); c.lineTo(mx - 2, my + 5); c.lineTo(mx + 8, my - 6); } else { c.strokeStyle = '#ff7d92'; c.moveTo(mx - 6, my - 6); c.lineTo(mx + 6, my + 6); c.moveTo(mx + 6, my - 6); c.lineTo(mx - 6, my + 6); }
+    c.stroke(); c.lineCap = 'butt';
+  }
+  c.globalAlpha = 1;
+}
+function drawPortal(c, q, t) {
+  const col = PT_COL[q.col], x = q.cx, y = q.cy; q.fx = Math.max(0, q.fx - 0.03);
+  if (q.exit) { // 出口：淨係一個環
+    c.globalAlpha = 0.45 + q.fx * 0.5; c.strokeStyle = col; c.lineWidth = 3; c.setLineDash([7, 6]); c.lineDashOffset = t * 14; c.beginPath(); c.ellipse(x, y, 15, 26, 0, 0, 6.283); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.globalAlpha = 1;
+    if (q.box) { c.globalAlpha = 0.5; c.strokeStyle = '#e8bd85'; c.lineWidth = 2; c.strokeRect(x - 7, y - 7, 14, 14); c.globalAlpha = 1; } return;
+  }
+  const open = q.alt && LV.lk[q.link].on, cc = open ? '#7fe8a0' : col;
+  c.save(); c.translate(x, y); c.scale(0.58, 1); c.globalAlpha = 0.22; c.fillStyle = cc; c.beginPath(); c.arc(0, 0, 34 + Math.sin(t * 4) * 2, 0, 6.283); c.fill(); c.globalAlpha = 1;
+  c.fillStyle = '#160f38'; c.beginPath(); c.arc(0, 0, 26, 0, 6.283); c.fill(); c.strokeStyle = cc; c.lineWidth = 5; c.stroke();
+  c.lineWidth = 3; for (let i = 0; i < 3; i++) { const a = t * 2.6 + i * 2.094; c.globalAlpha = 0.85 - i * 0.2; c.beginPath(); c.arc(0, 0, 20 - i * 5.5, a, a + 3.1); c.stroke(); } c.restore(); c.globalAlpha = 1;
+  if (q.box) { c.fillStyle = '#d99a55'; c.strokeStyle = '#8a5528'; c.lineWidth = 2; rr(c, x - 8, y - 46, 16, 16, 3); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x - 5, y - 43); c.lineTo(x + 5, y - 33); c.moveTo(x + 5, y - 43); c.lineTo(x - 5, y - 33); c.stroke(); }
+  if (q.mk) { c.lineWidth = 5; c.lineCap = 'round'; c.strokeStyle = q.mk === 1 ? '#7fe8a0' : '#ff7d92'; const my = y - 42; c.beginPath(); if (q.mk === 1) { c.moveTo(x - 8, my); c.lineTo(x - 2, my + 6); c.lineTo(x + 9, my - 7); } else { c.moveTo(x - 7, my - 7); c.lineTo(x + 7, my + 7); c.moveTo(x + 7, my - 7); c.lineTo(x - 7, my + 7); } c.stroke(); c.lineCap = 'butt'; }
+}
+function drawBell(c, b, L, t) {
+  const z = L.puz.find((q) => q.id === b.pz), won = L.lk[z.link].on; let glow = b.t;
+  if (z.kind === 'melody' && !won && z.pos === 0 && _rt - (z.last || -9) > 1.6) { // 示範：逐個鐘響一次
+    const P = z.seq.length + 3, u = (levelTime() / 0.62) % P, i = Math.floor(u); if (z.seq[i] === b.j) { glow = Math.max(glow, 1 - (u - i)); if (z.dm !== i) { z.dm = i; if (Math.abs(CAM.x - b.x) < 420) SFX.bell(b.j, 0.55); } }
+    else if (i >= z.seq.length) z.dm = -1;
+  }
+  const x = b.x + 13, y = b.y, col = BELL_COL[b.j % 6], sw = Math.sin(t * 16) * 0.35 * b.t;
+  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 30); c.lineTo(x, y); c.stroke();
+  if (glow > 0.02) { c.globalAlpha = glow * 0.55; c.fillStyle = col; c.beginPath(); c.arc(x, y + 13, 30, 0, 6.283); c.fill(); c.globalAlpha = 1; }
+  c.save(); c.translate(x, y); c.rotate(sw); c.scale(1 + glow * 0.18, 1 + glow * 0.18);
+  c.fillStyle = won ? '#7fe8a0' : col; c.strokeStyle = 'rgba(40,25,70,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-13, 21); c.quadraticCurveTo(-9, 17, -9, 9); c.arc(0, 9, 9, Math.PI, 0); c.quadraticCurveTo(9, 17, 13, 21); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(-6, 5, 3, 9); c.fillStyle = '#fff3c0'; c.beginPath(); c.arc(sw * 6, 23, 3.6, 0, 6.283); c.fill(); c.stroke(); c.restore();
+}
+// 提示框、燈泡呢啲掛喺半空嘅嘢，唔好俾頂部嗰排掣遮住（矮畫面會自動移低）
+const hudY = (y, half) => Math.max(y, CAM.y + (60 - VH / 2) / CAM.z + half);
+function drawPuz(c, z, L, t) {
+  const zy = hudY(z.y, 22), K = z.link && L.lk[z.link], won = K && K.on;
+  if (z.kind === 'lights') {
+    let bits = 0; for (const p of L.plates) if (p.pz === z.id && p.on) bits ^= z.masks[p.j]; if (won) bits = 15; if (z.lb !== undefined && z.lb !== bits) SFX.lamp(); z.lb = bits;
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(z.x - 84, zy - 22); c.quadraticCurveTo(z.x, zy - 6, z.x + 84, zy - 22); c.stroke(); for (let i = 0; i < 4; i++) drawBulb(c, z.x - 60 + i * 40, zy, bits >> i & 1, t, 1.25);
+  } else if (z.kind === 'melody') {
+    if (z.err !== z.e0) { if (z.e0 !== undefined && z.err > z.e0) { z.eFx = 1; SFX.buzz(); } z.e0 = z.err; } z.eFx = Math.max(0, z.eFx - 0.02);
+    const n = z.seq.length, on = won ? n : z.pos, sh = z.eFx > 0 ? Math.sin(t * 60) * 5 * z.eFx : 0, w = n * 24 + 14; c.fillStyle = 'rgba(20,16,50,.7)'; rr(c, z.x - w / 2 + sh, zy - 16, w, 32, 16); c.fill(); c.strokeStyle = z.eFx > 0 ? '#ff7d92' : 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.stroke();
+    for (let i = 0; i < n; i++) { c.fillStyle = i < on ? BELL_COL[z.seq[i]] : 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(z.x + sh + (i - (n - 1) / 2) * 24, zy, i < on ? 8 : 5, 0, 6.283); c.fill(); }
+  } else if (z.kind === 'echo') {
+    const x = z.pad.x + 22, y = z.pad.y; c.fillStyle = '#4b3f86'; rr(c, z.pad.x, y, 44, 7, 3); c.fill(); c.fillStyle = z.rec ? '#ff5a72' : '#c9a2ff'; c.fillRect(z.pad.x + 4, y + 1, 36, 2.5);
+    c.globalAlpha = 0.18 + 0.08 * Math.sin(t * 3); c.fillStyle = '#c9a2ff'; c.beginPath(); c.moveTo(x - 18, y); c.lineTo(x - 26, y - 70); c.lineTo(x + 26, y - 70); c.lineTo(x + 18, y); c.fill(); c.globalAlpha = 1;
+    if (!z.rec && !won) { const b = Math.sin(t * 4) * 3; c.fillStyle = '#ff5a72'; c.beginPath(); c.arc(x, y - 58 + b, 7, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
+    for (let i = 0; i < z.k; i++) { c.fillStyle = i < z.cl.length ? '#c9a2ff' : 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(x - (z.k - 1) * 6 + i * 12, y - 80, 4, 0, 6.283); c.fill(); }
+    for (const g of z.cl) { g.dx = g.dx == null || Math.abs(g.dx - g.x) > 60 ? g.x : lerp(g.dx, g.x, 0.5); g.dy = g.dy == null || Math.abs(g.dy - g.y) > 60 ? g.y : lerp(g.dy, g.y, 0.5); const p = PLAYERS.find((q) => q.slot === g.slot); c.globalAlpha = 0.5 + 0.1 * Math.sin(t * 6 + g.x); drawMochi(c, g.dx, g.dy, PW, PH, p ? pcol(p) : PCOL[0], 1, 0, { t, acc: p ? p.acc : 0 }); c.globalAlpha = 1; clockIc(c, g.dx + PW / 2, g.dy - 18, 1, t, '#c9a2ff'); }
+    if (z.rec) { const p = z.rec.p; ring(c, p.x + p.w / 2, p.y - 24, 11, 1 - z.rec.t / z.dur, '#ff5a72'); if (Math.sin(t * 9) > 0) { c.fillStyle = '#ff5a72'; c.beginPath(); c.arc(p.x + p.w / 2, p.y - 24, 5, 0, 6.283); c.fill(); } }
+  }
+}
+function drawBeam(c, b, t) {
+  const col = b.kill ? '255,70,90' : b.blk ? '127,232,160' : '124,200,255', a = b.kill ? b.xe : b.x0, z = b.kill ? b.x1 : b.xe, post = (x, k) => { c.fillStyle = '#3a4260'; rr(c, x - 7, b.y - 9, 14, 18, 4); c.fill(); c.fillStyle = `rgb(${k})`; c.beginPath(); c.arc(x, b.y, 4, 0, 6.283); c.fill(); };
+  if (z - a > 1) { c.fillStyle = `rgba(${col},.25)`; c.fillRect(a, b.y - 6, z - a, 12); c.fillStyle = `rgba(${col},.9)`; c.fillRect(a, b.y - 1.8 - Math.sin(t * 20) * 0.5, z - a, 3.6); c.fillStyle = '#fff'; c.fillRect(a, b.y - 0.7, z - a, 1.4); }
+  if (b.kill) { post(b.x1 + 5, col); c.fillStyle = 'rgba(255,190,150,.9)'; c.beginPath(); c.arc(a, b.y, 4 + Math.random() * 3, 0, 6.283); c.fill(); } else { post(b.x0, '124,200,255'); post(b.x1, b.blk ? '90,90,120' : '124,200,255'); }
+}
+function drawFan(c, f, t) {
+  const up = f.dir === 'u', x0 = f.x, gy = up ? f.y + f.h : f.y; // 葉片
+  const blades = (x, y, r, rot) => { c.fillStyle = '#3a4260'; if (up) { rr(c, f.x + 2, y - 5, f.w - 4, 9, 3); c.fill(); } c.strokeStyle = '#c9d6ff'; c.lineWidth = 5; c.lineCap = 'round'; const k = Math.cos(rot) * r; c.beginPath(); if (up) { c.moveTo(x - k, y - 7); c.lineTo(x + k, y - 7); } else { c.moveTo(x, y - k); c.lineTo(x, y + k); } c.stroke(); c.lineCap = 'butt'; c.fillStyle = '#ffd166'; c.beginPath(); c.arc(x, up ? y - 7 : y, 4, 0, 6.283); c.fill(); };
+  f.rot = (f.rot || 0) + f.pw * 0.45; if (up) blades(x0 + f.w / 2, gy, f.w / 2 - 5, f.rot); else { c.fillStyle = '#56607e'; c.fillRect(x0 - 2, f.y + f.h / 2 + 10, 4, f.h / 2 - 10); blades(x0, f.y + f.h / 2 - 10, 26, f.rot); }
+  if (f.pw < 0.05) return;
+  c.strokeStyle = `rgba(255,255,255,${0.4 * f.pw})`; c.lineWidth = 2.5; c.beginPath();
+  if (up) { const top = f.top + 6, H = gy - top; for (let i = 0; i < 7; i++) { const x = x0 + 6 + ((i * 37) % (f.w - 12)), u = (t * 1.1 + i * 0.37) % 1, y = gy - u * H; c.moveTo(x, y); c.quadraticCurveTo(x + Math.sin(t * 6 + i) * 4, y + 12, x, y + 26 > gy ? gy : y + 26); } } else for (let i = 0; i < 9; i++) { const y = f.y + 10 + i * (f.h - 20) / 8, u = (t * 1.3 + hash2(i, 5)) % 1, x = x0 + u * f.w; c.moveTo(x, y); c.lineTo(Math.min(x + 34, x0 + f.w), y); }
+  c.stroke();
+}
+function drawPair(c, l, L, t) { // 天秤、平衡台
+  const m = L.lifts.find((q) => q !== l && q.pair === l.pair), eq = l.cnt === m.cnt && l.cnt > 0, bal = l.mode === 'even', col = bal ? (eq && l.cnt + m.cnt >= l.tot ? '#7fe8c8' : '#ffd166') : '#ffb27a', mx = l.x + l.w / 2;
+  const topY = l.y0 - (bal ? 5.5 : 6.5) * TILE; c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.beginPath(); c.moveTo(mx, l.y); c.lineTo(mx, topY); if (!l.side) c.lineTo(m.x + m.w / 2, topY); c.stroke();
+  c.fillStyle = '#56607e'; c.strokeStyle = '#c9d6ff'; c.beginPath(); c.arc(mx, topY, 11, 0, 6.283); c.fill(); c.stroke(); c.fillStyle = '#ffd166'; c.beginPath(); c.arc(mx, topY, 3.5, 0, 6.283); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.moveTo(mx, l.y - 34); c.lineTo(l.x + 4, l.y); c.moveTo(mx, l.y - 34); c.lineTo(l.x + l.w - 4, l.y); c.stroke();
+  c.fillStyle = '#6a5a8e'; rr(c, l.x + 1, l.y, l.w - 2, l.h, 4); c.fill(); c.fillStyle = col; c.fillRect(l.x + 3, l.y, l.w - 6, 3);
+  badge(c, String(l.cnt + l.bias), mx, l.y + l.h + 12, 26, col);
+  if (!l.side) { const ex = (mx + m.x + m.w / 2) / 2, d = l.cnt + l.bias - m.cnt - m.bias; outText(c, d ? (d > 0 ? '＞' : '＜') : '＝', ex, hudY(topY + 26, 14), 20, bal && eq ? '#59d9a4' : '#ffb24d'); }
 }
 function drawGate(c, g, t) {
   const col = GATE_COL[g.link[0]] || '#fff', h = g.h * (1 - g.open);
@@ -2236,6 +2827,7 @@ function drawGate(c, g, t) {
   c.restore();
 }
 function drawLift(c, l, t) {
+  if (l.pair) { drawPair(c, l, LV, t); return; }
   c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2; c.setLineDash([6, 6]);
   c.beginPath(); c.moveTo(l.x + 6, l.y1); c.lineTo(l.x + 6, l.y0 + l.h); c.moveTo(l.x + l.w - 6, l.y1); c.lineTo(l.x + l.w - 6, l.y0 + l.h); c.stroke(); c.setLineDash([]);
   c.fillStyle = 'rgba(255,214,102,.35)'; c.fillRect(l.x, l.y1 - 2, 8, 3); c.fillRect(l.x + l.w - 8, l.y1 - 2, 8, 3);
@@ -2315,7 +2907,7 @@ function drawFlag(c, f, t) {
 function ghost(c, x, y, sq, col) { drawMochi(c, x - PW / 2, y - PH, PW, PH, col || { b: '#ffffff', d: '#b8b4d8' }, 1, sq || 0, { t: 0 }); }
 function drawHint(c, h, t) {
   c.save(); c.globalAlpha = 0.85;
-  const x = h.x, y = h.y;
+  const x = h.x, y = hudY(h.y, 52);
   const bub = (w, hh) => { c.fillStyle = 'rgba(20,16,50,.55)'; rr(c, x - w / 2, y - hh / 2, w, hh, 16); c.fill(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; c.stroke(); };
   if (h.k === 'move') {
     bub(110, 56); const p = (t * 1.2) % 1;
@@ -2352,9 +2944,43 @@ function drawHint(c, h, t) {
     bub(80, 110); const p = (t * 0.8) % 1, jy = Math.sin(p * Math.PI) * 70;
     c.fillStyle = '#ff6b8a'; c.fillRect(x - 14, y + 44, 28, 6);
     c.save(); c.translate(x, y + 44 - jy); c.scale(0.6, 0.6); ghost(c, 0, 0, p < 0.1 ? 0.3 : -0.15); c.restore();
-  }
+  } else if (HINT2[h.k]) HINT2[h.k](c, x, y, t, bub);
   c.restore();
 }
+/* 第 9–16 世界嘅提示：全部用動畫，唔用字 */
+const HINT2 = (() => {
+  const G = (c, x, y, i, k) => { c.save(); c.translate(x, y); c.scale(k || 0.6, k || 0.6); ghost(c, 0, 0, 0, i == null ? null : PCOL[i]); c.restore(); };
+  const cyc = (t, s) => (t / s) % 1, box = (c, x, y, s) => { c.fillStyle = '#d99a55'; rr(c, x - s / 2, y - s, s, s, 3); c.fill(); c.strokeStyle = '#8a5528'; c.lineWidth = 2; c.stroke(); };
+  const bell = (c, x, y, col, on) => { c.fillStyle = col; if (on) { c.save(); c.globalAlpha *= 0.4; c.beginPath(); c.arc(x, y, 14, 0, 6.283); c.fill(); c.restore(); } c.beginPath(); c.arc(x, y - 2, 6, Math.PI, 0); c.lineTo(x + 9, y + 7); c.lineTo(x - 9, y + 7); c.fill(); };
+  const gate = (c, x, y0, y1, on) => { c.fillStyle = GATE_COL.a; const h = (y1 - y0) * (on ? 0.12 : 1); c.fillRect(x - 4, y0, 3, h); c.fillRect(x + 2, y0, 3, h); }, bar = (c, x, y, w, col) => { c.fillStyle = col; rr(c, x, y, w, 6, 3); c.fill(); };
+  const port = (c, x, y, col, t) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, 8, 15, 0, 0, 6.283); c.stroke(); c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 4, 9, 0, t * 4, t * 4 + 4); c.stroke(); };
+  const ok = (c, x, y, yes) => { c.strokeStyle = yes ? '#7fe8a0' : '#ff7d92'; c.lineWidth = 4; c.beginPath(); if (yes) { c.moveTo(x - 6, y); c.lineTo(x - 1, y + 5); c.lineTo(x + 8, y - 6); } else { c.moveTo(x - 5, y - 5); c.lineTo(x + 5, y + 5); c.moveTo(x + 5, y - 5); c.lineTo(x - 5, y + 5); } c.stroke(); };
+  return {
+    color(c, x, y, t, bub) { bub(130, 84); const p = cyc(t, 3.2), a = p < 0.5, i = a ? 0 : 1, u = (a ? p : p - 0.5) * 2; bar(c, x - 60, y + 26, 30, '#8a86b8'); bar(c, x - 16, y + 26, 32, PCOL[0].b); bar(c, x + 30, y + 26, 30, '#8a86b8'); const k = clamp(u * 1.8, 0, 1), xx = x - 42 + k * 42, yy = y + 26 - Math.sin(k * Math.PI) * 26 + (a ? 0 : Math.max(0, u - 0.56) * 60); G(c, xx, yy, i); if (u > 0.6) ok(c, x, y - 24, a); },
+    face(c, x, y, t, bub) { bub(130, 84); const on = Math.sin(t * 1.8) > -0.2; [1, 0].forEach((i, k) => { const xx = x - 34 + k * 40; miniFace(c, xx, y - 26, PCOL[i], 0.9); bar(c, xx - 15, y + 28, 30, PCOL[i].b); if (on) G(c, xx, y + 28, i); }); if (!on) { G(c, x - 34, y + 28, 0); G(c, x + 6, y + 28, 1); } gate(c, x + 50, y - 20, y + 32, on); },
+    ladder(c, x, y, t, bub) { bub(120, 118); const p = cyc(t, 2.6); bar(c, x - 26, y + 18, 34, PCOL[0].b); bar(c, x + 14, y - 26, 34, PCOL[1].b); G(c, x - 9, y + 18, 0); const k = clamp(p * 1.8, 0, 1), k2 = clamp(p * 1.8 - 0.9, 0, 1), xx = k2 > 0 ? lerp(x - 9, x + 31, k2) : lerp(x - 46, x - 9, k), yy = k2 > 0 ? lerp(y + 1, y - 26, k2) - Math.sin(k2 * Math.PI) * 14 : lerp(y + 50, y + 1, k) - Math.sin(k * Math.PI) * 14; G(c, xx, yy, 1); },
+    bells(c, x, y, t, bub) { bub(130, 92); const p = cyc(t, 1.6), j = Math.sin(clamp(p * 2, 0, 1) * Math.PI) * 24, hit = p > 0.18 && p < 0.42; for (let i = 0; i < 3; i++) { bell(c, x - 40 + i * 40, y - 26, BELL_COL[i], hit); G(c, x - 40 + i * 40, y + 36 - j, i); } },
+    highbell(c, x, y, t, bub) { bub(90, 116); const p = cyc(t, 1.6), j = Math.sin(clamp(p * 2, 0, 1) * Math.PI) * 26, hit = p > 0.18 && p < 0.42; bell(c, x, y - 40, BELL_COL[2], hit); G(c, x, y + 48, 0); G(c, x, y + 31 - j, 1); },
+    notes(c, x, y, t, bub) { bub(140, 92); const i = Math.floor(cyc(t, 3.6) * 6), sq = [0, 2, 1]; for (let k = 0; k < 3; k++) bell(c, x - 40 + k * 40, y - 24, BELL_COL[k], i < 6 && sq[i % 3] === k && (i < 3 || Math.sin(t * 9) > -0.4)); if (i >= 3) G(c, x - 40 + sq[i - 3] * 40, y + 28 - Math.abs(Math.sin(t * 5)) * 10, 0); for (let k = 0; k < 3; k++) { c.fillStyle = k <= i - 3 ? BELL_COL[sq[k]] : 'rgba(255,255,255,.3)'; c.beginPath(); c.arc(x - 14 + k * 14, y + 38, 4, 0, 6.283); c.fill(); } },
+    exact(c, x, y, t, bub) { bub(140, 92); const p = Math.floor(cyc(t, 4.5) * 3), n = [1, 3, 2][p]; bar(c, x - 52, y + 28, 78, p === 2 ? '#7fe8a0' : p === 1 ? '#ff7d92' : '#ffd166'); for (let i = 0; i < n; i++) G(c, x - 36 + i * 23, y + 28, i, 0.55); outText(c, '＝2', x - 14, y - 24, 16, '#ffb24d'); ok(c, x + 48, y + 6, p === 2); },
+    weigh(c, x, y, t, bub) { bub(140, 92); const p = cyc(t, 3); bar(c, x - 40, y + 28, 70, p > 0.6 ? '#7fe8a0' : '#ffd166'); box(c, x - 24, y + 28, 22); c.fillStyle = '#5a2a00'; c.font = '900 13px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('2', x - 24, y + 18); if (p > 0.55) G(c, x + 8, y + 28, 0); outText(c, '＝3', x - 6, y - 24, 16, '#ffb24d'); if (p > 0.6) ok(c, x + 48, y + 6, true); },
+    scale(c, x, y, t, bub) { bub(140, 112); const k = Math.sin(t * 1.4) > 0 ? 1 : 0, d = LS2(t, k); c.strokeStyle = '#c9d6ff'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 36, y + 18 + d * 16); c.lineTo(x - 36, y - 40); c.lineTo(x + 30, y - 40); c.lineTo(x + 30, y + 18 - d * 16); c.stroke(); bar(c, x - 58, y + 18 + d * 16, 44, '#ffb27a'); bar(c, x + 10, y + 18 - d * 16, 40, '#ffb27a'); G(c, x + 30, y + 18 - d * 16, 1); if (k) { G(c, x - 46, y + 18 + d * 16, 0); box(c, x - 26, y + 18 + d * 16, 18); } c.fillStyle = '#8a86b8'; c.fillRect(x + 54, y - 8, 10, 60); },
+    even(c, x, y, t, bub) { bub(140, 104); const p = cyc(t, 3), up = p > 0.45 ? Math.sin(clamp((p - 0.45) * 2.4, 0, 1) * 1.571) * 26 : 0; bar(c, x - 58, y + 36 - up, 54, p > 0.45 ? '#7fe8a0' : '#ffd166'); bar(c, x + 4, y + 36 - up, 54, p > 0.45 ? '#7fe8a0' : '#ffd166'); G(c, x - 42, y + 36 - up, 0, 0.5); G(c, x - 20, y + 36 - up, 1, 0.5); G(c, x + 20, y + 36 - up, 2, 0.5); if (p > 0.35) G(c, x + 42, y + 36 - up, 3, 0.5); outText(c, p > 0.35 ? '＝' : '＞', x, y - 28, 18, p > 0.35 ? '#59d9a4' : '#ffb24d'); },
+    portal(c, x, y, t, bub) { bub(140, 92); const p = cyc(t, 4), a = p < 0.5, u = (a ? p : p - 0.5) * 2, X = a ? x - 8 : x + 26; port(c, x - 8, y + 6, PT_COL[0], t); port(c, x + 26, y + 6, PT_COL[1], t); if (u < 0.55) G(c, lerp(x - 56, X, u / 0.55), y + 26, 0); else if (a) { G(c, x - 56, y + 26 - (1 - u) * 60, 0); } else G(c, x + 56, y + 26, 0); if (u > 0.55) ok(c, X, y - 26, !a); },
+    portalsw(c, x, y, t, bub) { bub(140, 92); const on = Math.sin(t * 1.5) > 0; bar(c, x - 58, y + 28, 30, on ? '#7fe8a0' : '#55508a'); if (on) G(c, x - 43, y + 28, 0); port(c, x + 2, y + 8, on ? '#7fe8a0' : PT_COL[0], t); c.strokeStyle = '#ffd166'; c.lineWidth = 3; c.beginPath(); if (on) { c.moveTo(x + 18, y + 8); c.lineTo(x + 50, y + 8); c.lineTo(x + 42, y); c.moveTo(x + 50, y + 8); c.lineTo(x + 42, y + 16); } else { c.arc(x - 18, y - 12, 18, 0, Math.PI, true); c.moveTo(x - 42, y - 20); c.lineTo(x - 36, y - 11); c.lineTo(x - 28, y - 18); } c.stroke(); },
+    pbox(c, x, y, t, bub) { bub(140, 104); const p = cyc(t, 3); port(c, x - 4, y + 26, PT_COL[2], t); port(c, x + 40, y - 20, PT_COL[4], t); if (p < 0.5) { box(c, x - 34 + p * 60, y + 42, 18); G(c, x - 54 + p * 60, y + 42, 0, 0.55); } else { box(c, x + 40, y - 4 + 0, 18); G(c, x - 24, y + 42, 0, 0.55); } bar(c, x + 24, y - 4, 34, p > 0.5 ? '#7fe8a0' : '#55508a'); },
+    lights(c, x, y, t, bub) { bub(130, 104); const i = Math.floor(cyc(t, 4.5) * 3), m = [1, 2, 3][i]; for (let k = 0; k < 2; k++) { drawBulb(c, x - 18 + k * 36, y - 28, m >> k & 1, t, 0.8); bar(c, x - 40 + k * 46, y + 34, 32, m >> k & 1 ? '#ffe08a' : '#55508a'); if (m >> k & 1) G(c, x - 24 + k * 46, y + 34, k); } },
+    lamp(c, x, y, t, bub) { bub(140, 104); const on = Math.sin(t * 1.4) > 0; drawBulb(c, x - 44, y - 24, on, t, 0.8); bar(c, x - 60, y + 34, 32, on ? '#ffe08a' : '#55508a'); if (on) G(c, x - 44, y + 34, 0); [[0, 34, 0], [0, 4, 1], [36, 34, 1], [36, 4, 0]].forEach(([dx, dy, r]) => { c.save(); if (on && !r) c.globalAlpha *= 0.25; bar(c, x + dx - 12, y + dy, 28, on && r ? '#7fe8a0' : '#a9b8d4'); c.restore(); }); },
+    beam(c, x, y, t, bub) { bub(120, 104); const p = cyc(t, 3), st = p > 0.45; for (let i = 0; i < 2; i++) { const yy = y + 30 - i * 20, b = i ? st : p > 0.15; c.fillStyle = b ? '#7fe8a0' : '#7cc8ff'; c.fillRect(x - 44, yy, b ? 34 : 70, 3); } if (p > 0.15) G(c, x, y + 40, 0, 0.7); if (st) G(c, x, y + 20, 1, 0.7); gate(c, x + 46, y - 16, y + 42, st); },
+    shield(c, x, y, t, bub) { bub(140, 84); const k = cyc(t, 3) * 20; c.fillStyle = '#ff5a72'; for (let i = 0; i < 2; i++) c.fillRect(x + 8 + k, y + 4 + i * 14, 56 - k, 3); box(c, x - 6 + k, y + 28, 28); G(c, x - 32 + k, y + 28, 0); G(c, x - 50 + k, y + 28, 1); },
+    fan(c, x, y, t, bub) { bub(130, 112); const on = Math.sin(t * 1.4) > -0.3; bar(c, x - 56, y + 38, 32, on ? '#7fe8a0' : '#55508a'); if (on) G(c, x - 40, y + 38, 0); c.strokeStyle = '#c9d6ff'; c.lineWidth = 4; const r = on ? Math.cos(t * 20) * 14 : 14; c.beginPath(); c.moveTo(x + 10 - r, y + 38); c.lineTo(x + 10 + r, y + 38); c.stroke(); if (on) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 3; i++) { const yy = y + 30 - ((t * 50 + i * 22) % 66); c.moveTo(x + 2 + i * 8, yy); c.lineTo(x + 2 + i * 8, yy + 10); } c.stroke(); } G(c, x + 10, on ? y - 14 + Math.sin(t * 5) * 3 : y + 34, 1); c.fillStyle = '#8a86b8'; c.fillRect(x + 32, y - 8, 26, 56); },
+    wind(c, x, y, t, bub) { bub(140, 84); const p = cyc(t, 2); bar(c, x - 62, y + 26, 34, '#8a86b8'); bar(c, x + 34, y + 26, 28, '#8a86b8'); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 4; i++) { const xx = x - 40 + ((t * 70 + i * 27) % 80); c.moveTo(xx, y - 24 + i * 12); c.lineTo(xx + 14, y - 24 + i * 12); } c.stroke(); const k = clamp(p * 1.4, 0, 1); G(c, lerp(x - 44, x + 48, k), y + 26 - Math.sin(k * Math.PI) * 32, 0); },
+    fanh(c, x, y, t, bub) { bub(140, 116); const n = 1 + Math.floor(cyc(t, 4) * 2); bar(c, x - 62, y + 42, 50, '#7fe8a0'); for (let i = 0; i < n; i++) G(c, x - 50 + i * 24, y + 42, i + 1, 0.5); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 3; i++) { c.moveTo(x + 12 + i * 8, y + 42); c.lineTo(x + 12 + i * 8, y + 42 - n * 30); } c.stroke(); G(c, x + 20, y + 40 - n * 30 + Math.sin(t * 5) * 2, 0, 0.55); c.fillStyle = '#8a86b8'; for (let i = 1; i <= 2; i++) c.fillRect(x + 40, y + 44 - i * 30, 26, 4); c.fillStyle = '#ff5a72'; for (let i = 1; i <= 2; i++) c.fillRect(x + 50, y + 39 - i * 30, 10, 5); },
+    timer(c, x, y, t, bub) { bub(140, 84); const p = cyc(t, 2.6), on = p > 0.15 && p < 0.75; clockIc(c, x - 42, y - 20, on ? 1 - (p - 0.15) / 0.6 : 0, t, '#7fe8c8'); bar(c, x - 58, y + 26, 32, on ? '#7fe8a0' : '#55508a'); G(c, x - 42, y + 26 - (p < 0.15 ? 10 : 0), 0); gate(c, x + 28, y - 20, y + 28, on); G(c, on ? lerp(x + 8, x + 54, clamp((p - 0.2) * 3, 0, 1)) : p < 0.2 ? x + 8 : x + 54, y + 26, 1); },
+    echo(c, x, y, t, bub) { bub(140, 92); const p = cyc(t, 4), r = p < 0.45, k = r ? p / 0.45 : (p - 0.45) / 0.4; bar(c, x - 60, y + 30, 28, '#c9a2ff'); bar(c, x + 14, y + 30, 46, r || k < 1 ? '#55508a' : '#7fe8a0'); const xx = lerp(x - 46, x + 28, clamp(k, 0, 1)); if (r) { G(c, xx, y + 30, 0); c.fillStyle = '#ff5a72'; c.beginPath(); c.arc(x - 46, y - 24, 6, 0, 6.283); c.fill(); } else { G(c, x + 48, y + 30, 0); c.save(); c.globalAlpha *= 0.55; G(c, xx, y + 30, 0); c.restore(); } },
+  };
+})();
+const LS2 = (t, k) => (k ? clamp(Math.sin(t * 1.4) * 4, 0, 1) : 0);
 function drawFinger(c, x, y, t) {
   const b = Math.abs(Math.sin(t * 4)) * 8;
   c.font = '26px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'bottom';
@@ -2413,7 +3039,7 @@ function render(dt) {
   drawBg(c, th, t);
   if (!L) return;
   resolveLooks(); // 隊友改色、改造型隨時會到
-  const z = CAM.z, sh = CAM.shake > 0 ? (Math.random() - 0.5) * CAM.shake * 6 : 0;
+  const z = CAM.z, z0 = z, sh = CAM.shake > 0 ? (Math.random() - 0.5) * CAM.shake * 6 : 0;
   const ox = Math.round((VW / 2 - CAM.x * z + sh) * DPR) / DPR, oy = Math.round((VH / 2 - CAM.y * z) * DPR) / DPR; // 對正螢幕點
   c.setTransform(DPR * z, 0, 0, DPR * z, DPR * ox, DPR * oy);
   const x0 = CAM.x - VW / 2 / z - TILE, x1 = CAM.x + VW / 2 / z + TILE, y0 = CAM.y - VH / 2 / z - TILE, y1 = CAM.y + VH / 2 / z + TILE;
@@ -2421,9 +3047,21 @@ function render(dt) {
   for (const f of L.cps) { f.on = f.id <= L.cp; if (f.x > x0 - 40 && f.x < x1 + 40) drawFlag(c, f, t); }
   const inside = L.doors.length ? PLAYERS.filter((p) => p.inDoor).map(pcol) : [];
   for (const d of L.doors) if (vis(d, 80)) drawDoor(c, d, t, inside);
-  for (const l of L.lifts) drawLift(c, l, t);
+  if (L.adv) {
+    for (const f of L.fans) if (vis(f, 40)) drawFan(c, f, t);
+    for (const z of L.puz) if (Math.abs(z.x - CAM.x) < VW / z0 / 2 + 260 && z.kind !== 'echo') drawPuz(c, z, L, t);
+    for (const b of L.beams) if (b.x1 > x0 && b.x0 < x1) drawBeam(c, b, t);
+  }
+  for (const l of L.lifts) if (vis(l, 200)) drawLift(c, l, t);
   for (const g of L.gates) if (vis(g, 20)) drawGate(c, g, t);
   drawGround(c, L, th, x0, y0, x1, y1, DPR * ox, DPR * oy);
+  if (L.adv) {
+    for (const b of L.cb) if (b.sty !== 's' && vis(b, 80)) drawCb(c, b, L, t, th);
+    for (const b of L.stones) if (vis(b, 30)) drawStone(c, b, L, t);
+    for (const q of L.pts) if (q.cx > x0 - 60 && q.cx < x1 + 60) drawPortal(c, q, t);
+    for (const b of L.bells) if (vis(b, 40)) drawBell(c, b, L, t);
+    for (const q of L.puz) if (q.kind === 'echo' && q.x > x0 - 500 && q.x < x1 + 200) drawPuz(c, q, L, t);
+  }
   for (const s of L.springs) if (vis(s, 20)) drawSpring(c, s, dt);
   for (const p of L.plates) if (vis(p, 40)) drawPlate(c, p, t);
   for (const m of L.movers) if (vis(m, 20)) drawMover(c, m);
@@ -2684,7 +3322,7 @@ function seatCount() { return S.mode === 'local' ? S.locals.length : Object.keys
 function loadRun(M) {
   const def = M.ph === 'lobby' ? LOBBY : LEVELS[clamp(M.lv | 0, 0, LEVELS.length - 1)];
   S.run = M.run; S.wbuf.length = 0; S.phSeen = M.ph;
-  LV = parseLevel(def, M.n || 1); LV.ls = M.ls || Date.now();
+  LV = parseLevel(def, M.n || 1, (M.run | 0) * 31 + (M.ls % 100003)); LV.ls = M.ls || Date.now();
   PARTS = [];
   rebuildPlayers(true);
   updMovers(); updCam(0, true);
@@ -2735,8 +3373,13 @@ function hostPhaseTick() {
       const pr = S.peers.get(peer);
       if (!pr || now - pr.last > 7000) { delete seats[peer]; changed = true; }
     }
-    if (changed) { S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); }
+    if (changed) { S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); leftTip('有人'); }
   }
+}
+// 有人中途走咗：機關仲計緊舊人數，問房主要唔要跟返而家人數重開（佢返嚟就自動收起）
+function leftTip(name) {
+  toast(name + ' 走咗'); SFX.leave();
+  if (S.M.ph === 'play' && seatCount() < S.M.n && !$('#sm-pop').classList.contains('sm-on')) pop(`<h3 class="sm-leftp">👋 ${esc(name)} 走咗</h3><div class="sm-row"><button class="sm-pbtn sm-y" data-act="restart">🔁 ${seatCount()} 個人重新開始呢關</button><button class="sm-pbtn" data-act="close">⏳ 等佢返嚟</button></div>`);
 }
 function onPhase(ph) {
   S.phSeen = ph;
@@ -2789,7 +3432,7 @@ function onNetMsg(peer, p, t, via) {
 function onNetGone(peer) {
   const pr = S.peers.get(peer); if (pr) pr.last = 0;
   if (S.isHost) {
-    if (S.M.seats[peer] != null) { const seats = Object.assign({}, S.M.seats); delete seats[peer]; S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); toast(((pr && pr.name) || '有人') + ' 走咗'); SFX.leave(); }
+    if (S.M.seats[peer] != null) { const seats = Object.assign({}, S.M.seats); delete seats[peer]; S.M = Object.assign({}, S.M, { seats }); rebuildPlayers(false); updateHud(true); leftTip((pr && pr.name) || '有人'); }
   } else if (peer === S.hostPeer) endSession('房主走咗，間房冇咗');
 }
 function hostSeat(peer) {
@@ -2799,7 +3442,7 @@ function hostSeat(peer) {
   for (let i = 0; i < MAX_SEATS; i++) if (!used.has(i)) {
     S.M = Object.assign({}, S.M, { seats: Object.assign({}, seats, { [peer]: i }) });
     rebuildPlayers(false); updateHud(true);
-    const pr = S.peers.get(peer); toast(((pr && pr.name) || '有人') + ' 入咗房'); SFX.join();
+    const pr = S.peers.get(peer); toast(((pr && pr.name) || '有人') + ' 入咗房'); SFX.join(); if ($('#sm-pop .sm-leftp') && seatCount() >= S.M.n) closePop();
     return;
   }
 }
@@ -3110,15 +3753,15 @@ function openMenu() {
   h += `<button class="sm-pbtn sm-r" data-act="leave">🚪 離開房間</button></div>`;
   pop(h);
 }
-// 揀關分兩步：wi < 0 ＝ 揀世界（8 個），wi ＝ 0–7 ＝ 揀嗰個世界嘅 5 關
+// 揀關分兩步：wi < 0 ＝ 揀世界（16 個），wi ＝ 0–15 ＝ 揀嗰個世界嘅 5 關
 function openPick(wi) {
   const prog = progress(), cur = LEVELS[S.lvSel | 0] || LEVELS[0];
   if (wi == null) wi = cur.wi;
   let h = `<button class="sm-x" data-act="close">✕</button>`;
   if (wi < 0) {
-    h += `<h3>揀世界</h3><div class="sm-lvgrid">` + WORLDS.map((w, i) => {
+    h += `<h3>揀世界</h3><div class="sm-lvgrid sm-wg">` + WORLDS.map((w, i) => {
       const lock = i * 5 > prog, done = clamp(prog - i * 5, 0, 5), cls = (i === cur.wi ? ' sm-sel' : '') + (lock ? ' sm-lock' : '');
-      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'w-' + i}"><b>${lock ? '🔒' : w.icon}</b><span>${i + 1}. ${esc(w.name)}</span><span class="sm-star">${'★'.repeat(done)}${'☆'.repeat(5 - done)}</span></button>`;
+      return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'w-' + i}"><b>${lock ? '🔒' : w.icon}</b><span><em>${i + 1}.</em> ${esc(w.name)}</span><span class="sm-star">${'★'.repeat(done)}${'☆'.repeat(5 - done)}</span></button>`;
     }).join('') + `</div>`;
   } else {
     const w = WORLDS[wi];
@@ -3127,7 +3770,7 @@ function openPick(wi) {
       return `<button class="sm-lv${cls}" data-act="${lock ? 'locked' : 'lv-' + i}"><b>${lock ? '🔒' : esc(d.icon)}</b><span class="sm-code">${lvCode(i)}</span><span>${esc(d.name)}</span>${i < prog ? '<span class="sm-star">★</span>' : ''}</button>`;
     }).join('') + `</div>`;
   }
-  pop(h);
+  pop(h, wi < 0 ? 'sm-wcard' : '');
 }
 let _code = '';
 function openJoin(pre) {
@@ -3173,7 +3816,9 @@ function openHow() {
     ['◀ ▶', '行'], ['⤒', '跳'], ['🗼', '企上隊友個頭疊高'], ['📦', '箱上面個數 ＝ 要幾多人一齊推'],
     ['🔘', '踩掣：夠重量閘門先開'], ['🛗', '升降台：夠人企上去先升'], ['🔑', '拎鎖匙開門'], ['🚪', '全部人入門（⬆）就過關'],
     ['🌀', '彈床：彈去高處'], ['☁️', '浮台：企上去搭過去，喺兩頭會停一停'], ['🚩', '旗：跌落去喺呢度重生'],
-    ['👑', '8 個世界，每個 5 關；第 5 關最長最難'],
+    ['🎨', '有樣嘅掣、有色嘅磚：只有嗰個人用得'], ['🔔', '跳高頂鐘：一齊頂，或者跟住佢示範嘅次序頂'], ['⚖️', '「＝2」：要啱啱好 2 個人，多咗都唔得'], ['🔮', '傳送門：分頭試，搵啱嗰道'],
+    ['💡', '掣上面嘅點 ＝ 會轉邊幾盞燈；全部着晒先開門'], ['🌬️', '有人踩掣就有風，吹隊友飛上去'], ['⏺️', '分身機：錄低你 4 秒動作，分身會照做'],
+    ['👑', '16 個世界，每個 5 關；第 9 個世界開始要合作解謎，答案每次都唔同'],
     ['😄', '右上角撳一下出 Sticker，話俾隊友知你心情'], ['🎨', '等候區揀自己嘅顏色同頭頂造型'],
   ];
   pop(`<button class="sm-x" data-act="close">✕</button><h3>玩法</h3><div class="sm-how">` +
@@ -3314,9 +3959,14 @@ function trackEvents() {
   TRK.cp = L.cp;
   L.plates.forEach((p, i) => { if (TRK.pl[i] === false && p.on) SFX.plate(); else if (TRK.pl[i] === true && !p.on) SFX.unplate(); TRK.pl[i] = p.on; });
   L.gates.forEach((g) => { const d = g.open - (g.o0 || 0); if (d > 0.001) { if (g.sd !== 1) { g.sd = 1; SFX.gate(); } } else if (d < -0.001) { if (g.sd !== -1) { g.sd = -1; SFX.shut(); } } else g.sd = 0; g.o0 = g.open; });
-  L.lifts.forEach((l) => { const up = l.cnt >= l.need && l.y > l.y1 + 2; if (up && !l.upS) SFX.lift(); l.upS = up; });
+  if (L.adv) {
+    L.lks.forEach((K, i) => { if (TRK.lk[i] === false && K.on && (K.pz || K.latch)) SFX.solve(); TRK.lk[i] = K.on; });
+    L.fans.forEach((f) => { const on = f.pw > 0.5; if (on && !f.sd) SFX.wind(); f.sd = on; });
+    L.puz.forEach((z) => { if (!z.cl) return; const r = !!z.rec, n = z.cl.length; if (r !== !!z.r0) { if (r) SFX.rec(); z.r0 = r; } if (n > (z.n0 || 0)) SFX.clone(); z.n0 = n; });
+  }
+  L.lifts.forEach((l) => { const up = l.pair ? l.mdy < -0.3 : l.cnt >= l.need && l.y > l.y1 + 2; if (up && !l.upS) SFX.lift(); l.upS = up; });
 }
-function resetTrack() { TRK.k = LV.keys.map((k) => (k.holder ? k.holder.slot : -1)); TRK.d = LV.doors.map((d) => d.open); TRK.cp = LV.cp; TRK.pl = LV.plates.map((p) => p.on); }
+function resetTrack() { TRK.k = LV.keys.map((k) => (k.holder ? k.holder.slot : -1)); TRK.d = LV.doors.map((d) => d.open); TRK.cp = LV.cp; TRK.pl = LV.plates.map((p) => p.on); TRK.lk = LV.lks.map((K) => K.on); }
 let _trkRun = -1;
 function step(dt) {
   if (!LV) return;
@@ -3328,6 +3978,7 @@ function step(dt) {
   if (S.isHost) hostWorld(dt); else interpWorld(now);
   for (const p of PLAYERS) if (!p.local) { renderRemote(p, now, stamp); const pr = S.peers.get(p.peer); if (pr) p.name = pr.name; }
   if (S.mode === 'demo') botThink(dt);
+  advTick(dt);
   localJoinCheck(); clearIdleSrcs();
   const locals = PLAYERS.filter((p) => p.local).sort((a, b) => b.y - a.y);
   for (const p of locals) { if (p.src && S.mode === 'local') p.inp = SRCS[p.src] || p.inp; stepPlayer(p, dt); }
