@@ -4063,7 +4063,7 @@ function render(dt) {
   for (const p of L.plates) if (vis(p, 40)) drawPlate(c, p, t);
   for (const m of L.movers) if (vis(m, 20)) drawMover(c, m);
   for (const b of L.boxes) { if (b.thudFx) { b.thudFx = 0; SFX.thud(b.big ? 1 : 0.5); fxDust(b.x + b.w / 2, b.y + b.h, 8); CAM.shake = Math.max(CAM.shake, b.big ? 0.8 : 0.3); } if (vis(b, 10)) drawBox(c, b); }
-  for (const h of L.hints) drawHint(c, h, t);
+  for (const h of L.hints) if (Math.abs((h.d || h).x - CAM.x) < VW / CAM.z / 2 + 130) drawHint(c, h, t);
   if (L.mz) {
     for (const h of L.hz) if ((h.pop || h.fake) && vis(h, 30)) drawPops(c, h);
     for (const o of L.tks) if (o.x + o.w > x0 - 220 && o.x < x1 + 220 && o.y > y0 && o.y < y1 + 130) drawTrick(c, o, L, t);
