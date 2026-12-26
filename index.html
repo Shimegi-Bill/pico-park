@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-64.png">
 <title>疊疊麻糬</title>
-<script>window.__SM_VER='2026-12-24-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
+<script>window.__SM_VER='2026-12-26-01'; /* 版本號：每次上載前一定要改（WEB-07） */</script>
 <style>
 :root{--app-h:100vh;--bg:#151633;--ink:#fff;--gold:#ffd166;--pink:#ff8fb8;--mint:#7fe8c8;--violet:#8f7cff;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
@@ -178,6 +178,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sm-lv.sm-lock{opacity:.45}
 .sm-kc{font-size:15px;color:var(--gold);margin-left:4px}
 #sm-mbtn.sm-nudge::after{content:'🚩';position:absolute;right:-12px;bottom:-10px;font-size:22px;animation:sm-nud 1.1s ease-in-out infinite}
+#sm-hbtn.sm-nudge{animation:sm-hnud 1s ease-in-out infinite;border-color:var(--gold);box-shadow:0 0 16px rgba(255,214,102,.75)}
+#sm-hbtn.sm-lit{background:linear-gradient(180deg,#ffd98a,#ffb24d);border-color:#fff}
+@keyframes sm-hnud{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(5px) rotate(-10deg)}65%{transform:translateY(-2px) rotate(10deg)}}
 @keyframes sm-nud{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(8deg)}}
 .sm-lkp{text-align:center;font-size:16px;line-height:1.6;opacity:.9;margin:4px 0 6px}
 .sm-lv .sm-star{font-size:14px;color:var(--gold)}
@@ -548,6 +551,7 @@ const SFX = (() => {
     solve() { notes([659, 831, 988, 1319], 'triangle', 0.11, 0.09); tone(330, 0, 0.5, 'sine', 0.07); },
     giggle() { [880, 1175, 988, 1319, 1109, 1480].forEach((f, i) => tone(f, f * 1.12, 0.07, 'square', 0.035, i * 0.075)); }, // 整蠱：嘻嘻笑
     boing() { tone(160, 620, 0.16, 'sine', 0.13); tone(620, 240, 0.22, 'sine', 0.09, 0.14); tone(240, 420, 0.18, 'sine', 0.05, 0.34); },
+    hint(ok) { if (ok) notes([988, 1319, 1661], 'triangle', 0.1, 0.07); else { tone(1319, 1760, 0.12, 'sine', 0.09); tone(1976, 0, 0.3, 'sine', 0.05, 0.1); } }, // 💡 提示
     sw() { tone(740, 0, 0.06, 'square', 0.05); tone(1109, 0, 0.12, 'square', 0.045, 0.06); noise(0.05, 0.06, 2600); },
     crumble() { noise(0.35, 0.14, 420); noise(0.2, 0.08, 900, 0.08); tone(300, 90, 0.4, 'sine', 0.08); },
     squeak() { tone(900, 1500, 0.07, 'sine', 0.07); tone(1500, 1000, 0.08, 'sine', 0.05, 0.07); },
@@ -1302,6 +1306,7 @@ function buildCourse(def) {
  */
 const MZ_TH = { liftPit: 5, dive: 6, buoy: 6, twin: 6 }, MZ_HD = { fantune: 13, fanlift: 12, ufo: 13 }; // 樓板厚度、層高要多啲嘅段
 const MZ_W = new Set(['plate', 'lift', 'cb', 'mover', 'box', 'fan', 'gz', 'wf', 'wat', 'hny', 'hop', 'stone', 'beam', 'lp', 'ps', 'tk']); // 呢啲嘢個 w 係闊度
+const MZ_HN = { liftPit: 'lift', elev: 'lift', springs: 'spring', springKey: 'spring', pillar: 'spring', perch: 'stack', cage: 'plate', ccage: 'color', bigStep: 'push', bridge: 'push', ferry: 'jump', pair: 'jump' }; // 冇自己示範圖嘅段借用邊個
 const SGN = (dir, lie) => (B) => { B.gr(0, 1); B.o(0, B.f - 1, { t: 'tk', k: 'sg', w: 2, dir, lie }); B.c += 2; };
 const FKO = (k, w, ped) => (B) => { B.gr(0, w - 1); if (ped) B.fill(1, B.f - 1, 1, B.f - 1); B.o(1, B.f - 1 - (ped ? 1 : 0), { t: 'tk', k }); B.c += w; };
 const MZI = {
@@ -1359,7 +1364,7 @@ function mirSpec(e) { // 左右反轉一件嘢（位置之外嘅方向）
 }
 function buildMaze(def) {
   const lanes = def.mz.map((s) => ({ it: mzParse(s) })), objs = []; def._bx = []; const cnt = { nl: 0, nq: 0, ncs: 0 };
-  const mkB = (m, ln, c0, w, mir, out, holes) => {
+  const mkB = (m, ln, c0, w, mir, out, holes, rec) => {
     const X = (a) => (mir ? c0 + w - 1 - B.c - a : c0 + B.c + a);
     const B = {
       m, c: 0, f: ln.f,
@@ -1373,7 +1378,7 @@ function buildMaze(def) {
         if ((e.t === 'ar' || e.t === 'wf' || e.t === 'gz' || e.t === 'fan') && r + 1 - e.h < ln.t) e.h = r + 1 - ln.t;
         out.push([mir ? mirSpec(e) : e, mir ? X(a) - ow + 1 : X(a), r]);
       },
-      hint() { /* 迷宮關唔再逐樣教 */ },
+      hint(a, k, dy) { if (rec && k) (rec.hn = rec.hn || []).push({ k, x: X(a) * TILE + 16, y: (B.f - (dy || 4)) * TILE + 16 }); }, // 迷宮關唔會自動教；撳兩次 💡 先播
       stack(a, b) { const f = B.f; B.fill(a, f - 2, b, f - 2); B.fill(a, f - 3, b, f - 3, '2'); B.fill(a, f - 4, b, f - 4, '3'); },
       link() { const k = cnt.nl++; return 'abcd'[k % 4] + k; }, q() { return ++cnt.nq; }, pz() { return 'z' + (++cnt.nq); },
       who() { const k = cnt.ncs++; return (n, R) => R.perm(0, n)[k % n]; },
@@ -1409,8 +1414,9 @@ function buildMaze(def) {
     const holes = new Set();
     for (const it of ln.it) {
       m.clear(it.c, ln.f, it.c + it.w - 1, ln.b);
-      const B = mkB(m, ln, it.c, it.w, it.mir, objs, holes); it.fn(B, it.o, ln);
+      const B = mkB(m, ln, it.c, it.w, it.mir, objs, holes, it); it.fn(B, it.seg ? { ...it.o, hint: 1 } : it.o, ln);
       if (it.seg && ONEWAY.has(it.nm)) B.put(-2, B.f - 1, 'C');
+      if (it.seg && !it.hn && MZ_HN[it.nm]) { B.c = 0; B.hint(Math.min(4, it.w >> 1), MZ_HN[it.nm], 6); }
       if (it.seg) def._bx.push([it.c, it.c + it.w, ln.t, ln.b + 1]);
       it.f1 = B.f;
     }
@@ -2522,6 +2528,143 @@ function tickMaze(dt) { // 每部機都行：旗、假嘢嘅反應
     if ((o.k === 'door' || o.k === 'fist') && near.some((p) => !p.local && p.vy < -420 && Math.abs(p.x + 13 - o.x - 16) < 40 && Math.abs(p.y + p.h - o.y) < 40)) { o.st = 1; o.t = 0; }
   }
 }
+/* ---- 迷宮提示（撳 💡）：將成層地圖變做一張圖，由自己企緊嘅位、而家嘅開關狀態開始搜，搵出最短嘅下一步 ----
+ *   呢個搜尋同出關之前證明「冇死局」嗰個係同一套規矩，所以提示一定行得通。
+ *   MZSEM：每段謎題［全隊向前、向後｜一個人向前、向後］　f 自由行　r 要有隊友　L 一齊解，解咗之後自由行　O 每次都要一齊　l 解咗先行得　x 行唔到　K／k 入面有鎖匙 */
+const MZSEM = {};
+for (const [t, l] of [['Ll Ll', 'cstone faces chime highbell melody exact weigh pulley lights beam fantune echo chain tiny heavyscale ufo relay curtain twin hopcount shyroom grand boxGate bridge pbox flipbox'],
+  ['rR Ll', 'swap'], ['rR fF', 'timer dive flipweave'], ['rx Lx', 'pswitch fanlift tail'], ['rR fx', 'buoy'], ['fx fx', 'boxStep spring pillar elev pmaze'], ['fF fF', 'springs ferry pair'], ['ff ff', 'spikes gap'],
+  ['Lx Lx', 'bigStep torchup giant ctower flipduo'], ['Ox ff', 'wall perch'], ['Ox Ox', 'lift liftPit balance shield haunt'], ['OR fR', 'fake hopflip'], ['OR fF', 'honey'], ['OR OR', 'lure rcferry leancar'], ['Kk Kk', 'tower cage ccage'], ['kk kk', 'springKey']]) for (const k of l.split(' ')) MZSEM[k] = t;
+function mzGraph(def) { // 節點 ＝ 企得低嘅位；邊 ＝ 行得去邊
+  const { lanes } = def._mz, N = [], E = [], g = { lanes, N, E, tog: [], lat: [], keys: [], S: -1, D: [], segs: [] }, conn = {}, port = {}, togs = new Set();
+  const node = (o) => { N.push(Object.assign({ id: N.length }, o)); return N.length - 1; }, bit = (a, k) => { let i = a.indexOf(k); if (i < 0) i = a.push(k) - 1; return i; };
+  for (const ln of lanes) for (const it of ln.it) if (it.nm === 'X') togs.add(it.id);
+  const cond = (id, inv) => (togs.has(id) ? { tog: bit(g.tog, id), inv } : { lat: bit(g.lat, 'L' + id), inv });
+  for (const ln of lanes) {
+    let prev = -1, pend = null;
+    const link = (n) => { if (prev >= 0) E.push(pend ? Object.assign(pend, { a: prev, b: n }) : { a: prev, b: n, k: 'free' }); prev = n; pend = null; };
+    const bar = (e) => { if (prev < 0) prev = node({ ln: ln.i, c: e.it.c - 0.2 }); if (pend) link(node({ ln: ln.i, c: e.it.c })); pend = e; };
+    for (const it of ln.it) {
+      if (it.nm === '|') bar({ k: 'wall', it }); else if (it.nm === '%') bar({ k: 'fakewall', it });
+      else if (it.nm === 'G' || it.nm === 'N') bar(Object.assign({ k: 'gate', it }, cond(it.id, it.nm === 'N')));
+      else if (it.nm === 'Q') bar(Object.assign({ k: 'loop', it, dir: it.mir ? -1 : 1 }, cond(it.id, false)));
+      else if (it.seg) {
+        const q = MZSEM[it.nm] || 'ff ff', e = { k: 'seg', it, nm: it.nm, dir: it.mir ? -1 : 1 }, id = it.nm + '@' + ln.i + '.' + it.c;
+        if (/[LlK]/.test(q)) e.lat = bit(g.lat, id); if (q[0] === 'K' || q[0] === 'k') e.key = bit(g.keys, id); g.segs.push(Object.assign(e, { ln: ln.i })); bar(e);
+      } else {
+        const n = node({ ln: ln.i, c: it.c + it.w / 2, it }), o = N[n]; link(n);
+        if (it.nm === 'S') g.S = n; else if (it.nm === 'D') g.D[it.o.k > 1 ? it.o.k - 1 : 0] = n; else if (it.nm === 'K' || it.nm === 'Kh') o.key = bit(g.keys, 'K@' + ln.i + '.' + it.c);
+        else if (it.nm === 'X') o.sw = bit(g.tog, it.id); else if (it.nm === 'L') o.lat = bit(g.lat, 'L' + it.id); else if (it.nm === 'p') (port[it.id] = port[it.id] || []).push(n);
+        if (it.id && '^vudo_twW'.includes(it.nm)) { const up = '^_uw'.includes(it.nm), k = (up ? ln.i - 1 : ln.i) + it.id; (conn[k] = conn[k] || {})[up ? 'lo' : 'hi'] = { n, it }; }
+      }
+    }
+    if (pend) { const z = ln.it[ln.it.length - 1]; link(node({ ln: ln.i, c: z.c + z.w + 0.2 })); }
+  }
+  for (const c of Object.values(conn)) { const t = c.hi.it.nm, lo = c.lo.n, hi = c.hi.n; if (t === 'v') E.push({ a: lo, b: hi, k: 'stair' }); else if (t === 'o') E.push({ a: lo, b: hi, k: 'spr' }); else if (t === 'W') { E.push({ a: lo, b: hi, k: 'tlift' }); N[hi].W = lo; } else E.push({ a: hi, b: lo, k: 'drop' }); }
+  for (const p of Object.values(port)) E.push({ a: p[0], b: p[1], k: 'port' });
+  g.adj = N.map(() => []); for (const e of E) { g.adj[e.a].push({ e, to: e.b, f: 1 }); g.adj[e.b].push({ e, to: e.a, f: -1 }); }
+  return g;
+}
+function mzPass(m, s, solo, hard) { // 0 行唔到、1 自己過、2 要全隊一齊；hard ＝ 連倒轉行好難嘅段都計
+  const e = m.e, fw = m.f === (e.dir || 1), on = () => !!(e.tog != null ? s.tog >> e.tog & 1 : s.lat >> e.lat & 1) !== !!e.inv;
+  if (e.k === 'wall') return 0; if (e.k === 'gate') return on() ? 1 : 0; if (e.k === 'loop') return !fw || on() ? 1 : 0; if (e.k === 'drop') return m.f > 0 ? 1 : 0; if (e.k === 'tlift') return m.f < 0 ? 1 : 2; if (e.k !== 'seg') return 1;
+  const q = (MZSEM[e.nm] || 'ff ff').split(' ')[solo ? 1 : 0][fw ? 0 : 1], L = e.lat != null && s.lat >> e.lat & 1;
+  return q === 'f' || q === 'K' || q === 'k' ? 1 : q === 'l' ? (L ? 1 : 0) : q === 'L' ? (L ? 1 : 2) : q === 'O' || q === 'r' || (hard && q === 'R') ? 2 : hard && q === 'F' ? 1 : 0;
+}
+function mzSolve(g, solo, from, hard) { // Dijkstra：最短做法
+  const nN = g.N.length, K = (1 << g.keys.length) - 1, last = g.D.length - 1, seen = new Map(), bk = [], id = (s) => s.p + nN * (s.tog + 8 * (s.key + 32 * (s.hop + 4 * s.lat)));
+  const push = (d, s, from, act) => { const k = id(s), o = seen.get(k); if (o && o.d <= d) return; seen.set(k, { d, s, from, act }); (bk[d] = bk[d] || []).push(k); };
+  const enter = (s) => { const n = g.N[s.p]; if (n.key != null) s.key |= 1 << n.key; if (n.lat != null) s.lat |= 1 << n.lat; if (s.p === g.D[s.hop] && s.hop < last) s.hop++; return s; };
+  push(0, { ...from }, null, null);
+  for (let d = 0; d < bk.length; d++) for (let i = 0; bk[d] && i < bk[d].length; i++) {
+    const k = bk[d][i], r = seen.get(k), s = r.s; if (r.d !== d || r.done) continue; r.done = 1;
+    if (s.key === K && s.hop === last && s.p === g.D[last]) { const path = []; for (let q = k; q != null;) { const o = seen.get(q); if (o.act) path.unshift({ ...o.act, s: o.s, d: o.d }); q = o.from; } return { cost: d, path }; }
+    const n = g.N[s.p]; if (n.sw != null) push(d + 4, enter({ ...s, tog: s.tog ^ (1 << n.sw) }), k, { k: 'sw', n: s.p });
+    for (const m of g.adj[s.p]) {
+      const e = m.e; if (e.key != null && !(s.key >> e.key & 1) && m.f === e.dir) push(d + 20, enter({ ...s, p: m.to, key: s.key | 1 << e.key, lat: e.lat != null ? s.lat | 1 << e.lat : s.lat }), k, { k: 'edge', m, solve: 1 });
+      const r2 = mzPass(m, s, solo, hard); if (!r2) continue; const to = g.N[m.to].W != null && e.k !== 'tlift' ? g.N[m.to].W : m.to, first = r2 === 2 && !(e.lat != null && s.lat >> e.lat & 1); // 行去升降台個窿 ＝ 跌返落去
+      push(d + Math.max(1, Math.round(Math.abs(g.N[to].c - n.c) + Math.abs(g.N[to].ln - n.ln) * 13)) + (first && e.k === 'seg' ? 15 : 0), enter({ ...s, p: to, lat: first && e.lat != null ? s.lat | 1 << e.lat : s.lat }), k, { k: 'edge', m, solve: first && e.k === 'seg' });
+    }
+  }
+  return null;
+}
+const mzWay = (g, solo, s) => { const k = { ...s, lat: s.lat | g.kb }; return mzSolve(g, solo, s) || mzSolve(g, solo, k) || mzSolve(g, solo, s, 1) || mzSolve(g, solo, k, 1); }; // 先搵易行嘅，冇先用難嘅
+/* 而家嘅世界 → 搜尋用嘅狀態 */
+const mzLane = (g, y) => { let b = 0, bd = 1e9; for (const l of g.lanes) { const d = y < l.t ? l.t - y : y > l.b + 1 ? y - l.b - 1 : 0; if (d < bd) { bd = d; b = l.i; } } return b; };
+function mzG(L) { // 每關第一次用先砌張圖，順手對返每條鎖匙係邊條
+  if (L._g) return L._g; const g = L._g = mzGraph(L.def); g.done = 0; g.kb = 0;
+  g.segs.forEach((e) => { if (e.lat != null) g.kb |= 1 << e.lat; });
+  g.ko = g.keys.map((_, i) => { const e = g.segs.find((q) => q.key === i), n = g.N.find((q) => q.key === i), it = e ? e.it : n.it, ln = e ? e.ln : n.ln; return L.keys.find((k) => k.hx / TILE > it.c - 0.5 && k.hx / TILE < it.c + it.w && mzLane(g, k.hy / TILE) === ln); });
+  return g;
+}
+const mzOn = (L, id) => !!(L.lk[id + '_'] && L.lk[id + '_'].on);
+function mzNode(L, g, p) { // 我而家喺邊個節點：同一層、中間冇關卡隔住、最近嗰個
+  const l = mzLane(g, (p.y + p.h - 2) / TILE), c = (p.x + p.w / 2) / TILE; let a = -1e9, z = 1e9, b = g.S, bd = 1e9;
+  const wall = (x) => { if (x <= c) a = Math.max(a, x); else z = Math.min(z, x); };
+  for (const it of g.lanes[l].it) { const m = it.c + it.w / 2; if (it.nm === '|' || it.nm === 'Q' || ((it.nm === 'G' || it.nm === 'N') && mzOn(L, it.id) === (it.nm === 'N'))) wall(m); }
+  for (const e of g.segs) if (e.ln === l) { // 喺謎題段入面：未解就當仲喺入嚟嗰邊，行到盡頭先算過咗
+    const it = e.it, sd = p.mzs && p.mzs.l === l && p.mzs.m.get(e) || 0, ok = e.lat != null && g.done >> e.lat & 1; wall(sd && !ok ? (sd < 0 ? it.c + it.w - 0.6 : it.c + 0.6) : it.c + it.w / 2);
+  }
+  for (const n of g.N) if (n.ln === l) { const d = Math.abs(n.c - c) + (n.c < a || n.c > z ? 500 : 0); if (d < bd) { bd = d; b = n.id; } }
+  return b;
+}
+function mzSense(L, g, p) {
+  const s = { p: mzNode(L, g, p), tog: 0, lat: g.done, key: 0, hop: L.doors[0].spots ? L.doors[0].hop : 0 };
+  g.tog.forEach((id, i) => { if (mzOn(L, id)) s.tog |= 1 << i; }); g.lat.forEach((k, i) => { if (k[0] === 'L' && mzOn(L, k.slice(1))) s.lat |= 1 << i; }); g.ko.forEach((k, i) => { if (k && (k.holder || k.used)) s.key |= 1 << i; });
+  return s;
+}
+function mzTrack(L, g) { // 記住每個人由謎題段邊一邊入去；喺另一邊出返嚟 ＝ 解咗
+  for (const p of PLAYERS) {
+    if (!(p.local || p.shown) || p.inDoor || p.dead > 0) { p.mzs = null; continue; }
+    const l = mzLane(g, (p.y + p.h - 2) / TILE), c = (p.x + p.w / 2) / TILE; let q = p.mzs; if (!q || q.l !== l || q.L !== L || Math.abs(q.c - c) > 4) q = p.mzs = { l, L, m: new Map() }; q.c = c;
+    for (const e of g.segs) if (e.ln === l) { const sd = c < e.it.c + 0.6 ? -1 : c > e.it.c + e.it.w - 0.6 ? 1 : 0, o = q.m.get(e); if (!sd) continue; if (o && o !== sd && e.lat != null) g.done |= 1 << e.lat; q.m.set(e, sd); }
+  }
+}
+/* 下一步：trail ＝ 點樣行（像素點），goal ＝ 去到要做乜 */
+function mzNext(L, me) {
+  const g = mzG(L), s0 = mzSense(L, g, me), solo = L.n === 1, n0 = g.N[s0.p], D = L.doors[0], fl = (ln) => g.lanes[ln].f * TILE - 14, pts = [{ x: me.x + me.w / 2, y: me.y + me.h - 14 }]; let seg = null;
+  const add = (x, y) => { const o = pts[pts.length - 1]; if (Math.abs(o.x - x) + Math.abs(o.y - y) > 3) pts.push({ x, y }); return pts[pts.length - 1]; }, addN = (id) => add(g.N[id].c * TILE, fl(g.N[id].ln));
+  const out = (k, x, y, key, o) => Object.assign({ pts, k, x, y, key, sg: s0, g, seg }, o);
+  const door = () => { add(D.x + 20, fl(mzLane(g, (D.y + 40) / TILE))); return out('door', D.x + 20, D.y - 28, 'd' + s0.hop); };
+  const key = (i) => { const k = g.ko[i]; add(k.hx + 12, fl(mzLane(g, k.hy / TILE))); return out('key', k.hx + 12, k.hy - 28, 'k' + i); };
+  if (n0.key != null && !(s0.key >> n0.key & 1)) return key(n0.key);
+  if (s0.p === g.D[s0.hop] && s0.hop < g.D.length - 1) return door();
+  const r = mzWay(g, solo, s0); if (!r) return { pts: [], k: 'flag', x: me.x + 13, y: me.y - 50, key: 'f', sg: s0, g };
+  let s = s0;
+  for (let i = 0; i < r.path.length; i++) {
+    const x = r.path[i];
+    if (x.k === 'sw') { const n = g.N[x.n], id = g.tog[n.sw], b = L.bells.find((q) => q.sw === id + '_' && Math.abs((q.x + 13) / TILE - n.c) < 3 && mzLane(g, q.y / TILE) === n.ln), bx = b ? b.x + 13 : n.c * TILE; add(bx, fl(n.ln)); return out('sw', bx, b ? b.y - 26 : fl(n.ln) - 120, 's' + id + (s.tog >> n.sw & 1), { id }); }
+    const m = x.m, e = m.e, f = m.f, fr = f > 0 ? e.a : e.b;
+    if (e.k === 'seg') {
+      const it = e.it, x0 = it.c * TILE, x1 = (it.c + it.w) * TILE, X = me.x + 13, inn = !i && X > x0 && X < x1 && mzLane(g, (me.y + me.h - 2) / TILE) === e.ln; seg = seg || e;
+      if (x.solve) { if (!inn) add(f > 0 ? x0 + 40 : x1 - 40, fl(e.ln)); return out('seg', inn ? clamp(X, x0 + 60, x1 - 60) : f > 0 ? x0 + 90 : x1 - 90, fl(e.ln) - 150, 'g' + e.nm + e.ln + '.' + it.c + f, { seg: e, ex: m.to }); }
+      if (!inn) add(f > 0 ? x0 : x1, fl(e.ln)); add(f > 0 ? x1 : x0, fl(e.ln));
+    } else if (!['free', 'gate', 'loop', 'fakewall'].includes(e.k)) addN(fr); // 樓梯、窿、彈床、任意門：先行到入口
+    const nk = x.s.key & ~s.key, nl = x.s.lat & ~s.lat, to = x.s.p; if (nk) return key(31 - Math.clz32(nk & -nk));
+    if (x.s.hop !== s.hop || i === r.path.length - 1) return door();
+    const o = pts[pts.length - 1], t = addN(to); if (e.k === 'port' && t !== o) t.jp = 1; // 任意門：中間唔畫線
+    if (nl) return out('btn', t.x, t.y - 64, 'b' + nl, { bit: nl }); s = x.s;
+  }
+  return door();
+}
+/* 撳 💡：第一下 ＝ 條路同去到要做乜；同一步再撳 ＝ 拆穿附近啲假嘢，再播點做 */
+const mzMe = () => S.locals.find((p) => !p.inDoor && !(p.dead > 0)) || null;
+function mzHint() {
+  const L = LV, me = L && L.mz && S.M.ph === 'play' ? mzMe() : null; if (!me) return; const q = mzNext(L, me), o = L.hn, same = o && o.q.key === q.key;
+  L.hn = { q, lv: q.k === 'flag' ? 1 : same ? 2 : 1, t: 0, dur: same ? 20 : 16, me, a: same ? o.a : 0, ck: 0, end: 0, n: (same ? o.n : 0) + 1 }; L._ht = Date.now();
+  if (q.k === 'flag') toast('🚩 返去支旗再試'); SFX.hint();
+}
+const mzDone = (L, h, s) => { const q = h.q, a = q.sg; if (q.k === 'key') return s.key !== a.key && (s.key >> +q.key.slice(1) & 1); if (q.k === 'sw') return (s.tog ^ a.tog) >> q.g.tog.indexOf(q.id) & 1; if (q.k === 'btn') return s.lat & q.bit; if (q.k === 'seg') return s.p === q.ex || (q.seg.lat != null && s.lat >> q.seg.lat & 1) || (q.seg.key != null && s.key >> q.seg.key & 1); if (q.k === 'door') return s.hop !== a.hop || h.me.inDoor; return h.me.dead > 0; };
+function tickHint(dt) { // 提示開緊：邊行邊重新計，做到就收
+  const L = LV; if (!L.mz) return; L._tk = (L._tk || 0) + dt; if (L._tk > 0.15) { L._tk = 0; mzTrack(L, mzG(L)); }
+  const h = L.hn; if (!h || h.off) return; h.t += dt; h.ck += dt; h.a = approach(h.a, h.end || h.t > h.dur ? 0 : 1, dt * 3.5); if ((h.end || h.t > h.dur) && h.a <= 0) { h.off = 1; return; } if (h.end || h.t > h.dur) return;
+  if (h.ck > 0.2) {
+    h.ck = 0; const me = h.me, g = h.q.g; if (me.inDoor) { h.end = 1; return; } if (me.dead > 0) { if (h.q.k === 'flag') h.end = 1; return; }
+    const s = mzSense(L, g, me); if (mzDone(L, h, s)) { h.end = 1; fxSparkle(me.x + 13, me.y, '#ffe08a', 12); SFX.hint(1); return; }
+    const sg = [s.p, s.tog, s.lat, s.key, s.hop].join(); if (sg !== h.sg && me.gr) { if (h.sg != null) { const q = mzNext(L, me); if (q.key === h.q.key) q.sg = h.q.sg; else h.lv = 1; h.q = q; } h.sg = sg; } if (h.q.pts.length) h.q.pts[0] = { x: me.x + me.w / 2, y: me.y + me.h - 14 };
+  }
+  if (h.q.pts.length) { const p = h.q.pts[0]; p.x = h.me.x + h.me.w / 2; p.y = h.me.y + h.me.h - 14; }
+}
 const AR_COL = { '-1': '#7cc8ff', 0: '#7fe8a0', 1: '#ffb052' };
 const PT_COL = ['#7cc8ff', '#ffb052', '#c98bff', '#ff7d92', '#7fe8a0'];
 function stepPlayer(p, dt) {
@@ -3491,6 +3634,45 @@ function drawTrick(c, o, L, t) {
     drawMochi(c, g.x, g.y - bob, PW, PH, pcol(q), g.face, 0, { blink: Math.sin(t * 1.3 + o.x) > 0.985, push: false, air: g.air, t, acc: q.acc, mood: -1 }); const nm = S.mode === 'local' ? `${q.slot + 1}P` : q.name; if (nm) outText(c, nm, g.x + 13, g.y - 11 - Math.max(0, ACC_H[q.acc | 0] - 4), 10, pcol(q).b);
   }
 }
+/* ---- 💡 提示嘅畫面 ---- */
+const HN_IC = { key: '🔑', btn: '🔘', seg: '🧩', door: '🚪', flag: '🚩' };
+function emo(c, s, x, y, size) { dspr(c, spr('e|' + size + s, size * 1.6, size * 1.6, size * 0.8, size * 0.8, (g) => { g.font = size + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, size * 0.06); }), x, y); }
+function guideIc(c, q, x, y) { // 圓圈入面畫去到要做乜
+  c.fillStyle = 'rgba(30,20,60,.88)'; c.strokeStyle = '#ffd34d'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 20, 0, 6.283); c.fill(); c.stroke();
+  if (q.k !== 'sw') { emo(c, HN_IC[q.k], x, y, 21); return; }
+  const tc = TG_COL[q.id]; c.save(); c.translate(x, y); rr(c, -10, -10, 20, 20, 5); c.clip(); c.fillStyle = tc[1]; c.fillRect(-10, -10, 20, 20); c.fillStyle = tc[0]; c.beginPath(); c.moveTo(-11, -11); c.lineTo(11, -11); c.lineTo(-11, 11); c.fill(); c.restore(); c.strokeStyle = '#fff'; c.lineWidth = 2; rr(c, x - 10, y - 10, 20, 20, 5); c.stroke();
+}
+function guideHops(L, u, v, x0, x1) { // 條路要跳過嘅窿同假地（畫成弧線）；行到窿中間先停嘅 ＝ 真係要跌落去，唔算
+  const r = Math.floor((u.y + 20) / TILE), a = Math.min(u.x, v.x), b = Math.max(u.x, v.x), c0 = Math.floor(Math.max(a, x0 - 200) / TILE), c1 = Math.floor(Math.min(b, x1 + 200) / TILE), o = []; let s = -1;
+  for (let k = c0; k <= c1 + 1; k++) { const g = k > c1 ? 1 : L.grid[r * L.W + k], e = g === 0 || g === 5; if (e && s < 0) s = k; else if (!e && s >= 0) { if (k - s <= 6 && s * TILE > a + 4 && k * TILE < b - 4) o.push([s * TILE - 30, k * TILE + 30]); s = -1; } }
+  return o.length ? o : null;
+}
+function drawGuide(c, L, t, x0, y0, x1, y1) {
+  const h = L.hn, q = h.q, a = h.a, me = h.me; if (a <= 0) return;
+  if (h.lv > 1) { // 拆穿：真路 ＝ 綠框、假嘢 ＝ 紅交叉同小丑
+    const c0 = Math.max(0, Math.floor(x0 / TILE)), c1 = Math.min(L.W - 1, Math.floor(x1 / TILE)), r0 = Math.max(0, Math.floor(y0 / TILE)), r1 = Math.min(L.H - 1, Math.floor(y1 / TILE)); c.lineWidth = 2;
+    for (let r = r0; r <= r1; r++) for (let k = c0; k <= c1; k++) { const v = L.grid[r * L.W + k]; if (v !== 5 && v !== 6) continue; const x = k * TILE, y = r * TILE; c.globalAlpha = a * (0.55 + 0.2 * Math.sin(t * 5)); c.fillStyle = c.strokeStyle = v === 5 ? '#ff5a7a' : '#7fe8a0'; if (v === 5) { c.beginPath(); c.moveTo(x + 8, y + 8); c.lineTo(x + 24, y + 24); c.moveTo(x + 24, y + 8); c.lineTo(x + 8, y + 24); c.stroke(); c.globalAlpha *= 0.4; c.fillRect(x + 1, y + 1, 30, 30); } else { c.strokeRect(x + 3, y + 3, 26, 26); c.globalAlpha *= 0.45; c.fillRect(x + 3, y + 3, 26, 26); } }
+    c.globalAlpha = a; const b = Math.sin(t * 5) * 2;
+    for (const o of L.tks) { if (o.st || (o.k === 'sg' && !o.lie)) continue; let x = o.x + 16, y = o.y - 48; if (o.k === 'clone') { const w = cloneAt(o); x = w.x + 13; y = w.y - 30; } else if (o.k === 'sw') y = o.y - 128; else if (o.k === 'door') y = o.y - 76; else if (o.k === 'sg') { x += 16; y = o.y - 88; } else if (o.k === 'fist') y = o.y - 30; if (x > x0 && x < x1 && y > y0 - 40 && y < y1 + 40) emo(c, '🤡', x, y + b, 22); }
+    for (const z of L.hz) if ((z.fake || z.pop) && z.x < x1 && z.x + z.w > x0) emo(c, z.fake ? '🤡' : '⚠️', z.x + z.w / 2, z.y - 16 + b, 18);
+    for (const z of L.lps) z.k = Math.max(z.k, 2);
+    if (q.seg && q.seg.it.hn) { const it = q.seg.it; for (const d of it.hn) if (d.x > x0 - 60 && d.x < x1 + 60) drawHint(c, d, t); } else if (q.k === 'sw') drawHint(c, { k: 'tog', x: q.x + 96, y: q.y + 6 }, t);
+  }
+  // 路線：一粒粒箭咀由自己流去目標
+  const G = 30, P = q.pts; let d = G - (t * 70) % G, n = 0; h.lx = null; c.globalAlpha = a; c.fillStyle = '#ffe08a'; c.strokeStyle = 'rgba(60,30,0,.75)'; c.lineWidth = 2.5; c.lineJoin = 'round';
+  for (let i = 1; i < P.length; i++) {
+    const u = P[i - 1], v = P[i], dx = v.x - u.x, dy = v.y - u.y, len = Math.hypot(dx, dy); if (v.jp || len < 1) continue; const cs = dx / len, sn = dy / len, hop = Math.abs(dy) < 2 ? guideHops(L, u, v, x0, x1) : null;
+    for (; d < len; d += G) { const x = u.x + cs * d; let y = u.y + sn * d, an = Math.atan2(sn, cs); if (hop) for (const [a, b] of hop) if (x > a && x < b) { const k = (x - a) / (b - a); y -= Math.sin(k * Math.PI) * 58; an = Math.atan2(-Math.cos(k * Math.PI) * 182 / (b - a) * cs, cs); } if (n && !h.lx && (Math.abs(x - CAM.x) > VW / 2 / CAM.z || y > CAM.y + VH / 2 / CAM.z || y < CAM.y - (VH / 2 - 62) / CAM.z)) h.lx = [x, y, an]; if (x < x0 - 10 || x > x1 + 10 || y < y0 - 10 || y > y1 + 10) continue; n++; c.save(); c.translate(x, y); c.rotate(an); c.beginPath(); c.moveTo(8, 0); c.lineTo(-5, -8); c.lineTo(-1, 0); c.lineTo(-5, 8); c.closePath(); c.stroke(); c.fill(); c.restore(); }
+    d -= len;
+  }
+  if (!(h.lv > 1 && q.k === 'seg' && q.seg.it.hn)) { const y = hudY(q.y + Math.sin(t * 4) * 4, 24), x = q.k === 'flag' ? me.x + 13 : q.x; if (x > x0 - 30 && x < x1 + 30 && q.y > y0 - 60 && q.y < y1 + 40) { guideIc(c, q, x, q.k === 'flag' ? me.y - 52 : y); c.fillStyle = '#ffd34d'; c.beginPath(); c.moveTo(x - 7, y + 23); c.lineTo(x + 7, y + 23); c.lineTo(x, y + 31); c.fill(); } }
+  c.globalAlpha = 1;
+}
+function drawGuideEdge(c, L, z, ox, oy, t) { // 目標喺畫面外：喺條路出畫面嗰度貼住邊
+  const h = L.hn, q = h.q; h.ex = null; if (h.a <= 0 || q.k === 'flag') return; const gx = q.x * z + ox, gy = q.y * z + oy; if (gx > 0 && gx < VW && gy > 0 && gy < VH) return;
+  const l = h.lx || [q.x, q.y, Math.atan2(gy - VH / 2, gx - VW / 2)], x = clamp(l[0] * z + ox, 44, VW - 44), y = clamp(l[1] * z + oy, 96, VH - 40); h.ex = [x, y]; const r = 27 + Math.sin(t * 6) * 3;
+  c.save(); c.globalAlpha = h.a; c.translate(x, y); c.save(); c.rotate(l[2]); c.fillStyle = '#ffd34d'; c.beginPath(); c.moveTo(r + 8, 0); c.lineTo(r - 3, -9); c.lineTo(r - 3, 9); c.fill(); c.restore(); guideIc(c, q, 0, 0); c.restore();
+}
 function wings(c, x, y, t) { const f = Math.sin(t * 26) * 0.6; c.fillStyle = 'rgba(255,255,255,.92)'; c.strokeStyle = '#8a80b8'; c.lineWidth = 1.3; for (const s of [-1, 1]) { c.save(); c.translate(x + s * 7, y); c.rotate(s * (0.3 + f)); c.beginPath(); c.ellipse(s * 9, -3, 10, 5, s * -0.4, 0, 6.283); c.fill(); c.stroke(); c.restore(); } }
 function drawDoorX(c, d, t) { // 迷宮關真門：上面有鎖匙格；走佬門有腳、會緊張
   const n = d.need, x = d.x + 20, on = LV.keys.filter((k) => k.used).length; if (n > 0 && !d.open) { const w = n * 19 + 8; c.fillStyle = 'rgba(20,16,50,.82)'; rr(c, x - w / 2, d.y - 31, w, 22, 11); c.fill(); c.strokeStyle = on ? '#7fe8c8' : 'rgba(255,255,255,.45)'; c.lineWidth = 2; c.stroke(); for (let i = 0; i < n; i++) keyIc(c, x + (i - (n - 1) / 2) * 19, d.y - 20, i < on); }
@@ -3982,9 +4164,29 @@ function drawArrowUp(c, x, y, t, col) {
 }
 
 /* ---- 鏡頭 ---- */
-let _zq = 0;
+let _zq = 0, _zt = 0, _zm = 0;
+/* 連線：畫面永遠跟住自己。隊友行遠咗就拉遠（分級，最多去 CAM_FAR）；再遠過呢個就唔理佢，淨係喺畫面邊出標示。
+ *   p.cn ＝ 而家當唔當佢係「附近」：入嚟要影得到有多，出去要真係影唔到，喺界線行嚟行去唔會一時遠一時近 */
+const CAM_FAR = 5, CAM_CAR = 8; // 車、小飛船可以再拉遠啲：揸嗰個要見到架車
+function camMe(L, me, zBase) {
+  const W = L.W * TILE, H = L.H * TILE, mx = me.x + me.w / 2, my = me.y + me.h / 2 - TILE;
+  if (me.gr || me.cg == null || me.inDoor) me.cg = me.y + me.h;
+  const at = (z) => { // 觸控機：最底嗰層拉遠咗會俾兩邊啲掣遮住，所以可以望低過地圖底少少（最多 5 格）
+    const hw = VW / 2 / z, hh = VH / 2 / z, yb = Math.max(H - hh, IS_TOUCH ? Math.min(me.cg - (VH / 2 - 132) / z, H - hh + 5 * TILE) : 0);
+    return { x: W <= hw * 2 ? W / 2 : clamp(mx, hw, W - hw), y: H <= hh * 2 ? yb : clamp(my, hh, yb), z, hw, hh };
+  };
+  const A = []; for (let q = 0; q <= CAM_CAR; q++) A.push(at(zBase * Math.exp(-0.1195 * q)));
+  const see = (v, b, m) => b.x > v.x - v.hw + m / v.z && b.x + b.w < v.x + v.hw - m / v.z && b.y > v.y - v.hh + (m + 34) / v.z && b.y + b.h < v.y + v.hh - m / v.z; // 頂部留位俾嗰排掣
+  const need = (b, m, top) => { for (let q = 0; q <= top; q++) if (see(A[q], b, m)) return q; return 99; };
+  let q = 0;
+  for (const p of PLAYERS) if (p !== me) { if (p.inDoor || !(p.local || p.shown)) { p.cn = 0; continue; } const k = need(p, p.cn ? 14 : 52, CAM_FAR); p.cn = k < 99 ? 1 : 0; if (p.cn) q = Math.max(q, Math.min(CAM_FAR, need(p, 40, CAM_FAR))); }
+  for (const o of L.rcs) if (!(o.link && L.lk[o.link].on) && mx > o.bx0 - 330 && mx < o.bx1 + o.w + 330 && my > o.y0 - 10 * TILE && my < o.y1) { const k = need(o, 40, CAM_CAR); q = Math.max(q, k < 99 ? k : CAM_CAR); if (o.mode === 'ufo') q = Math.max(q, Math.min(CAM_CAR, need({ x: o.x, y: Math.min(o.y, o.by0 + 40), w: o.w, h: o.h }, 24, CAM_CAR))); }
+  if (q >= _zq) { _zq = q; _zt = _rt; _zm = 0; } else { _zm = Math.max(_zm, q); if (_rt - _zt > (_zq - _zm > 1 ? 1.4 : 4)) { _zq = _zm; _zt = _rt; _zm = 0; } } // 拉遠即刻；拉返近要等：呢段時間都用唔著咁遠先拉（差一級就再等耐啲），唔會成日一時遠一時近
+  return { x: A[_zq].x, y: A[_zq].y, z: A[_zq].z, at };
+}
 function camTarget() {
   const L = LV, pts = [];
+  if (S.mode === 'online') { const m = PLAYERS.find((p) => p.local); if (m) return camMe(L, m, Math.min(VH / (11.5 * TILE), VW / (17 * TILE))); }
   for (const p of PLAYERS) if (!p.inDoor && (p.local || p.shown)) pts.push(p);
   const zBase = Math.min(VH / (11.5 * TILE), VW / (17 * TILE));
   const zMin = zBase * (L.mz && S.mode === 'local' ? 0.36 : 0.62); // 同一部機玩迷宮關：人喺唔同樓層都要影到
@@ -3999,26 +4201,53 @@ function camTarget() {
   // 遠近分 5 級（有少少黏性），唔會跟住隊友每步都縮放
   const lv = (v) => clamp(Math.ceil(Math.log(zBase / v) / 0.1195 - 1e-6), 0, 9);
   let q = lv(clamp(zFit, zMin, zBase)); if (_zq > q && lv(clamp(zFit * 0.95, zMin, zBase)) >= _zq) q = _zq; _zq = q;
-  let z = zBase * Math.exp(-0.1195 * q), cx = (minx + maxx) / 2, cy = (miny + maxy) / 2 - TILE;
-  const me = PLAYERS.filter((p) => p.local && !p.inDoor);
-  if (zFit < zMin && me.length && S.mode === 'online') {
-    const m = me[0], hw = VW / 2 / z - 3 * TILE, hh = VH / 2 / z - 2 * TILE;
-    cx = clamp(cx, m.x + m.w / 2 - hw, m.x + m.w / 2 + hw); cy = clamp(cy, m.y + m.h / 2 - hh, m.y + m.h / 2 + hh);
-  }
-  const W = L.W * TILE, H = L.H * TILE, hw = VW / 2 / z, hh = VH / 2 / z;
-  cx = W <= hw * 2 ? W / 2 : clamp(cx, hw, W - hw);
-  cy = H <= hh * 2 ? H - hh : clamp(cy, hh, H - hh);
-  return { x: cx, y: cy, z };
+  const z = zBase * Math.exp(-0.1195 * q); let cx = (minx + maxx) / 2, cy = (miny + maxy) / 2 - TILE;
+  const W = L.W * TILE, H = L.H * TILE, at = (z) => { const hw = VW / 2 / z, hh = VH / 2 / z; return { x: W <= hw * 2 ? W / 2 : clamp(cx, hw, W - hw), y: H <= hh * 2 ? H - hh : clamp(cy, hh, H - hh) }; }, o = at(z);
+  return { x: o.x, y: o.y, z, at };
 }
 function updCam(dt, snap) {
+  if (snap) { _zq = 0; _zt = _rt; } // 轉關：唔好帶住上一關嘅遠近
   const t = camTarget();
   if (snap) { CAM.x = t.x; CAM.y = t.y; CAM.z = t.z; CAM.still = true; return; }
-  const k = 1 - Math.exp(-dt * 4.5), kz = 1 - Math.exp(-dt * 2.2);
-  CAM.x = lerp(CAM.x, t.x, k); CAM.y = lerp(CAM.y, t.y, k); CAM.z = lerp(CAM.z, t.z, kz);
-  CAM.still = Math.abs(CAM.z - t.z) < t.z * 0.003; if (CAM.still) CAM.z = t.z;
+  const m = S.locals.length === 1 ? S.locals[0] : null, r = m ? Math.max(Math.abs(m.x + 13 - CAM.x) * CAM.z / VW, Math.abs(m.y + 14 - CAM.y) * CAM.z / VH) : 0; // 自己跌得快、傳送咗：離中間越遠追得越快，唔會走出畫面
+  const k = 1 - Math.exp(-dt * (4.5 + 16 * clamp((r - 0.2) / 0.2, 0, 1))), kz = 1 - Math.exp(-dt * 2.2);
+  CAM.z = lerp(CAM.z, t.z, kz); CAM.still = Math.abs(CAM.z - t.z) < t.z * 0.003; if (CAM.still) CAM.z = t.z;
+  const o = t.at(CAM.z); CAM.x = lerp(CAM.x, o.x, k); CAM.y = lerp(CAM.y, o.y, k); // 縮放追得慢過位置：貼邊要用「而家」嘅縮放計，用目標縮放計就會有半秒將自己擠出畫面
   CAM.shake = Math.max(0, CAM.shake - dt * 3);
 }
 
+/* ---- 畫面外嘅隊友標示：佢嘅顏色、個名、箭咀指住邊；唔會互相疊住，亦唔會俾觸控掣遮住 ---- */
+let _mkS = null, _mkT = -9;
+function drawMarks(c, z, ox, oy) {
+  const R = 15, M = [];
+  for (const p of PLAYERS) {
+    if (p.inDoor || p.dead > 0 || !(p.local || p.shown)) continue;
+    const sx = (p.x + p.w / 2) * z + ox, sy = (p.y + p.h / 2) * z + oy; if (sx > -6 && sx < VW + 6 && sy > -6 && sy < VH + 6) continue;
+    M.push({ p, sx, sy });
+  }
+  if (!M.length) return;
+  if (_rt - _mkT > 1) { _mkT = _rt; _mkS = { i: safeIn(), r: IS_TOUCH ? Object.keys(TB).filter((k) => k !== 'up' || _upKey).map(tbRect) : [] }; } // 安全區同觸控掣位：一秒問一次就夠
+  const I = _mkS.i, x0 = I.l + R + 11, x1 = VW - I.r - R - 11, y0 = I.t + 62 + R, y1 = VH - I.b - R - 20, mx = VW / 2, my = VH / 2;
+  for (const m of M) { // 由畫面中間指去佢嗰邊，撞到邊就停
+    const dx = m.sx - mx, dy = m.sy - my, k = Math.min(dx > 0 ? (x1 - mx) / dx : dx < 0 ? (x0 - mx) / dx : 9, dy > 0 ? (y1 - my) / dy : dy < 0 ? (y0 - my) / dy : 9);
+    m.x = clamp(mx + dx * k, x0, x1); m.y = clamp(my + dy * k, y0, y1); m.sd = m.x <= x0 + 1 || m.x >= x1 - 1; // sd ＝ 喺左右兩邊
+    for (const r of _mkS.r) if (m.x > r.x - R - 4 && m.x < r.x + r.w + R + 4 && m.y > r.y - R - 18 && m.y < r.y + r.h + R) { m.y = Math.max(y0, r.y - R - 20); m.sd = false; }
+  }
+  const gd = LV.hn && !LV.hn.off && LV.hn.ex; if (gd) for (const m of M) if (Math.abs(m.x - gd[0]) < 50 && Math.abs(m.y - gd[1]) < 52) { if (m.sd) m.y = clamp(m.y <= gd[1] && gd[1] - 52 > y0 ? gd[1] - 52 : gd[1] + 52, y0, y1); else m.x = clamp(gd[0] + (m.x < gd[0] ? -52 : 52), x0, x1); } // 讓開 💡 目標
+  M.sort((a, b) => a.y - b.y || a.x - b.x);
+  for (let g = 0; g < 4; g++) for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) {
+    const a = M[i], b = M[j], gx = 50 - Math.abs(a.x - b.x), gy = 46 - Math.abs(a.y - b.y); if (gx <= 0 || gy <= 0) continue;
+    if (a.sd && b.sd) { a.y = clamp(a.y - gy / 2, y0, y1); b.y = clamp(a.y + 46, y0, y1); } else { const s = a.x <= b.x ? 1 : -1; a.x = clamp(a.x - s * gx / 2, x0, x1); b.x = clamp(a.x + s * 50, x0, x1); if (Math.abs(a.x - b.x) < 50) a.x = clamp(b.x - s * 50, x0, x1); }
+  }
+  for (const { p, sx, sy, x, y } of M) {
+    const a = Math.atan2(sy - y, sx - x), col = pcol(p), pu = 1 + 0.05 * Math.sin(_rt * 5);
+    c.save(); c.translate(x, y); c.fillStyle = col.b; c.strokeStyle = '#2a1d5c'; c.lineWidth = 2.5; c.save(); c.rotate(a); c.beginPath(); c.moveTo((R + 11) * pu, 0); c.lineTo(R - 2, -9); c.lineTo(R - 2, 9); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.beginPath(); c.arc(0, 0, R, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.stroke();
+    if (stkAge(p) < STK_T) { c.scale(0.68, 0.68); drawSticker(c, p.stk.id, stkAge(p)); } else { c.fillStyle = '#2a1d3a'; const ex = Math.cos(a) * 3, ey = Math.sin(a) * 2; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 4.5 + ex, -1 + ey, 1.9, 2.9, 0, 0, 6.283); c.fill(); } }
+    c.restore();
+    const nm = S.mode === 'local' ? `${p.slot + 1}P` : p.name ? (p.name.length > 5 ? p.name.slice(0, 5) + '…' : p.name) : ''; if (nm) outText(c, nm, clamp(x, x0 + 6, x1 - 6), y + R + 10, 10, col.b);
+  }
+}
 /* ---- 成個畫面 ---- */
 let _rt = 0;
 function render(dt) {
@@ -4050,6 +4279,7 @@ function render(dt) {
   for (const l of L.lifts) if (vis(l, 200)) drawLift(c, l, t);
   for (const g of L.gates) if (vis(g, 20)) drawGate(c, g, t);
   drawGround(c, L, th, x0, y0, x1, y1, DPR * ox, DPR * oy);
+  if (y1 > L.H * TILE) { c.fillStyle = th.dark; const r = (L.H - 1) * L.W; for (let k = Math.max(0, Math.floor(x0 / TILE)), e = Math.min(L.W - 1, Math.floor(x1 / TILE)), a = -1; k <= e + 1; k++) { const v = k <= e && (L.grid[r + k] === 1 || L.grid[r + k] === 4); if (v && a < 0) a = k; else if (!v && a >= 0) { c.fillRect(a * TILE, L.H * TILE - 1, (k - a) * TILE, y1 - L.H * TILE + 2); a = -1; } } } // 地圖底下面：接住畫落去
   if (L.adv) {
     for (const b of L.cb) if (b.sty !== 's' && vis(b, 80)) drawCb(c, b, L, t, th);
     for (const h of L.hny) if (h.x < x1 && h.x + h.w > x0) drawHoney(c, h, t);
@@ -4063,13 +4293,14 @@ function render(dt) {
   for (const p of L.plates) if (vis(p, 40)) drawPlate(c, p, t);
   for (const m of L.movers) if (vis(m, 20)) drawMover(c, m);
   for (const b of L.boxes) { if (b.thudFx) { b.thudFx = 0; SFX.thud(b.big ? 1 : 0.5); fxDust(b.x + b.w / 2, b.y + b.h, 8); CAM.shake = Math.max(CAM.shake, b.big ? 0.8 : 0.3); } if (vis(b, 10)) drawBox(c, b); }
-  for (const h of L.hints) if (Math.abs((h.d || h).x - CAM.x) < VW / CAM.z / 2 + 130) drawHint(c, h, t);
+  for (const h of L.hints) if (Math.abs((h.d || h).x - CAM.x) < VW / CAM.z / 2 + 130 && !(L.mz && (h.d ? h.d.y - 84 : h.y) < y0 - 30)) drawHint(c, h, t); // 迷宮關：樓上嗰層嘅示範圖唔好擠落嚟
   if (L.mz) {
     for (const h of L.hz) if ((h.pop || h.fake) && vis(h, 30)) drawPops(c, h);
     for (const o of L.tks) if (o.x + o.w > x0 - 220 && o.x < x1 + 220 && o.y > y0 && o.y < y1 + 130) drawTrick(c, o, L, t);
     for (const z of L.lps) drawLoop(c, z, t);
     for (const i of L.hid) if (L.grid[i] === 6) { const u = (t * 0.45 + (i % 7) * 0.31) % 1, x = (i % L.W) * TILE + 6 + (i * 13 % 20), y = Math.floor(i / L.W) * TILE + 6 + (i * 7 % 20); if (u < 0.3 && x > x0 && x < x1) { c.globalAlpha = Math.sin(u / 0.3 * Math.PI) * 0.75; c.fillStyle = '#fff6c0'; c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x + 1.5, y - 1.5); c.lineTo(x + 5, y); c.lineTo(x + 1.5, y + 1.5); c.lineTo(x, y + 5); c.lineTo(x - 1.5, y + 1.5); c.lineTo(x - 5, y); c.lineTo(x - 1.5, y - 1.5); c.fill(); c.globalAlpha = 1; } } // 隱形磚：間中閃一閃
   }
+  if (L.mz && L.hn && !L.hn.off) drawGuide(c, L, t, x0, y0, x1, y1);
   // 鎖匙
   for (const k of L.keys) {
     let tx = k.x, ty = k.y;
@@ -4091,10 +4322,11 @@ function render(dt) {
     if (p.gv < 0) c.restore();
   }
   if (L.adv) { for (const g of L.gho) if (vis(g, 40)) drawGho(c, g, t); for (const w of L.wat) if (w.x < x1 && w.x + w.w > x0) drawWater(c, w, t); for (const o of L.tor) if (o.holder || o.used) drawTorHeld(c, o, t); }
+  const ns = Math.min(17, Math.round(10 * Math.max(1, 0.85 * Math.exp(0.1195 * _zq)))); // 拉遠咗個名照樣睇到
   for (const p of order) {
     if (order.some((q) => q !== p && q.gr && q.gref === p)) continue; // 有人企喺頭頂：唔畫名，唔好遮住人哋塊面
     const label = S.mode === 'local' ? `${p.slot + 1}P` : p.name;
-    if (label) outText(c, label, p.x + p.w / 2, p.gv < 0 ? p.y + p.h + 12 + Math.max(0, ACC_H[p.acc | 0] - 4) : p.y - 11 - Math.max(0, ACC_H[p.acc | 0] - 4), 10, pcol(p).b);
+    if (label) outText(c, label, p.x + p.w / 2, p.gv < 0 ? p.y + p.h + 7 + ns / 2 + Math.max(0, ACC_H[p.acc | 0] - 4) : p.y - 6 - ns / 2 - Math.max(0, ACC_H[p.acc | 0] - 4), ns, pcol(p).b);
   }
   // 教學提示
   if (L.def.tut) {
@@ -4104,20 +4336,10 @@ function render(dt) {
   }
   for (const p of PLAYERS) if (p.local && p.atDoor && !p.inDoor) drawArrowUp(c, p.x + p.w / 2, p.y - 26, t, pcol(p).b);
   drawParts(c);
-  // 出咗畫面嘅隊友：邊位畫箭咀
+  // 出咗畫面嘅隊友：邊位畫標示
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  for (const p of PLAYERS) {
-    if (p.inDoor || p.dead > 0 || !(p.local || p.shown)) continue;
-    const sx = (p.x + p.w / 2) * z + ox, sy = (p.y + p.h / 2) * z + oy;
-    if (sx > -10 && sx < VW + 10 && sy > -10 && sy < VH + 10) continue;
-    const ex = clamp(sx, 28, VW - 28), ey = clamp(sy, 70, VH - 28), a = Math.atan2(sy - ey, sx - ex);
-    c.save(); c.translate(ex, ey); c.fillStyle = pcol(p).b; c.strokeStyle = '#2a1d5c'; c.lineWidth = 2;
-    c.beginPath(); c.arc(0, 0, 13, 0, 6.283); c.fill(); c.stroke();
-    c.rotate(a); c.beginPath(); c.moveTo(22, 0); c.lineTo(13, -7); c.lineTo(13, 7); c.closePath(); c.fill(); c.stroke();
-    c.restore();
-    if (stkAge(p) < STK_T) { c.save(); c.translate(ex, ey); c.scale(0.62, 0.62); drawSticker(c, p.stk.id, stkAge(p)); c.restore(); }
-    else { c.fillStyle = '#2a1d3a'; c.fillRect(ex - 4, ey - 2, 2, 3); c.fillRect(ex + 2, ey - 2, 2, 3); }
-  }
+  if (L.mz && L.hn && !L.hn.off) drawGuideEdge(c, L, z, ox, oy, t);
+  drawMarks(c, z, ox, oy);
   drawStkBubbles(c, z, ox, oy);
 }
 
@@ -4175,6 +4397,7 @@ addEventListener('keydown', (e) => {
   if (S.mode === 'online' || S.mode === 'local') {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (e.code === 'Escape') { if ($('#sm-pop').classList.contains('sm-on')) closePop(); else openMenu(); }
+    if (e.code === 'KeyH' && !e.repeat && !$('#sm-pop').classList.contains('sm-on')) mzHint();
     const dg = /^(Digit|Numpad)([1-8])$/.exec(e.code);
     if (dg && !$('.sm-codebox')) { sendSticker(+dg[2] - 1, $('.sm-stkgrid') ? _stkP : S.locals[0]); if ($('.sm-stkgrid')) closePop(); }
   }
@@ -4660,9 +4883,14 @@ function updateHud(force) {
   }
   fitLbar();
   const inLobby = M.ph === 'lobby' || !M.ph;
-  topr.innerHTML = (S.mode === 'online' ? `<span class="sm-cnt">👥 ${seatCount()}</span><span class="sm-net"></span>` : '') +
-    (inLobby ? '<button class="sm-tbtn" data-act="look">🎨</button>' : '') + '<button class="sm-tbtn" data-act="stk">😄</button>';
-  _netKey = '';
+  topr.innerHTML = (S.mode === 'online' ? (inLobby || !(LEVELS[M.lv | 0] || {}).mz ? `<span class="sm-cnt">👥 ${seatCount()}</span>` : '') + '<span class="sm-net"></span>' : '') + // 迷宮關多咗 💡 同鎖匙數，人數睇關名隔籬啲頭就得
+    (inLobby ? '<button class="sm-tbtn" data-act="look">🎨</button>' : LEVELS[M.lv | 0] && LEVELS[M.lv | 0].mz ? '<button id="sm-hbtn" class="sm-tbtn" data-act="hint">💡</button>' : '') + '<button class="sm-tbtn" data-act="stk">😄</button>';
+  _netKey = ''; fitTop();
+}
+// 頂欄中間嗰塊唔好撞到兩邊啲掣：移開少少，仲係唔夠位先縮細
+function fitTop() {
+  const el = $('#sm-topc'); el.style.transform = ''; if (!el.firstChild) return; const w = el.offsetWidth, a = $('#sm-mbtn').getBoundingClientRect().right + 8, b = ($('#sm-topr').firstChild ? $('#sm-topr').getBoundingClientRect().left : VW) - 8, x = VW / 2;
+  if (x - w / 2 >= a && x + w / 2 <= b) return; const k = Math.min(1, (b - a) / w), h = w * k / 2; el.style.transform = `translateX(calc(-50% + ${Math.round(clamp(x, a + h, b - h) - x)}px))${k < 1 ? ` scale(${k.toFixed(3)})` : ''}`;
 }
 // 觸控機：等候區條放喺兩邊觸控掣中間；位唔夠就升高
 function fitLbar() {
@@ -4675,7 +4903,7 @@ function fitLbar() {
   }
   if (IS_TOUCH && l.firstChild && l.scrollWidth > l.clientWidth + 1) l.classList.add('sm-up');
 }
-addEventListener('resize', () => setTimeout(fitLbar, 60));
+addEventListener('resize', () => setTimeout(() => { fitLbar(); fitTop(); }, 60));
 function srcLabel(s) { return s === 'k1' ? 'WASD' : s === 'k2' ? '方向鍵' : s === 'touch' ? '觸控' : s && s.startsWith('pad') ? '🎮' + (+s.slice(3) + 1) : ''; }
 function uiTick() {
   updateHud(false); meshTick();
@@ -4686,14 +4914,15 @@ function uiTick() {
   if (M.ph && M.ph !== 'lobby') {
     const mz = LV && LV.mz && lvM && lvM.mz ? LV : null, kn = mz ? mz.keys.filter((k) => k.holder || k.used).length : 0;
     const hk = PLAYERS.map((p) => p.slot + (p.inDoor ? 'i' : 'o') + p.ci).join() + kn;
-    if (mz) { // 迷宮關：45 秒冇任何進展（鎖匙、轉換掣、旗、門）→ ☰ 跳出 🚩，提示可以返去支旗
+    if (mz) { // 迷宮關：45 秒冇任何進展（鎖匙、轉換掣、旗、門）→ 💡 跳動；再耐啲 → ☰ 跳出 🚩，提示可以返去支旗
       const sg = kn + '|' + mz.cp + '|' + (mz.doors[0] ? mz.doors[0].hop : 0) + '|' + mz.lks.map((k) => +!!k.on).join('');
       if (sg !== mz._sg) { mz._sg = sg; mz._st = Date.now(); }
-      $('#sm-mbtn').classList.toggle('sm-nudge', M.ph === 'play' && Date.now() - mz._st > 45000);
+      const hb = $('#sm-hbtn'), sk = M.ph === 'play' ? Date.now() - mz._st : 0; if (hb) { hb.classList.toggle('sm-nudge', sk > 45000 && Date.now() - (mz._ht || 0) > 45000); hb.classList.toggle('sm-lit', !!(mz.hn && !mz.hn.off)); }
+      $('#sm-mbtn').classList.toggle('sm-nudge', sk > 100000 || !!(mz.hn && !mz.hn.off && mz.hn.q.k === 'flag'));
     } else $('#sm-mbtn').classList.remove('sm-nudge');
     if (hk !== _headKey) {
       _headKey = hk; const el = $('.sm-heads');
-      if (el) el.innerHTML = PLAYERS.map((p) => `<i class="${p.inDoor ? 'sm-in' : ''}" style="background:${pcol(p).b}"></i>`).join('') + (mz && mz.keys.length ? `<b class="sm-kc">🔑 ${kn}/${mz.keys.length}</b>` : '');
+      if (el) el.innerHTML = PLAYERS.map((p) => `<i class="${p.inDoor ? 'sm-in' : ''}" style="background:${pcol(p).b}"></i>`).join('') + (mz && mz.keys.length ? `<b class="sm-kc">🔑 ${kn}/${mz.keys.length}</b>` : ''); fitTop();
     }
   }
   if (S.mode === 'online') {
@@ -4871,14 +5100,15 @@ function openHow() {
     ['🔥', '火炬會燙手：夠鐘之前掂隊友就交到俾佢，每人一次'], ['🌊', '踩掣放水入水，人會浮；行隧道要等水退'], ['🔴', '有人跳一下，紅藍就對調'], ['👻', '望住隻鬼佢就唔郁，望走佢就追'],
     ['👑', '24 個世界，每個 8 關；第 9 個世界開始要合作解謎，答案每次都唔同'],
     ['🤡', '第 6–8 關係整蠱迷宮：有真有假，要上上落落、行返轉頭，唔係一路向右'], ['🔁', '轉換磚：頂一下，同色嘅閘就開變閂、閂變開'], ['🗝️', '門上面有幾多格就要幾多條鎖匙；見到你就走嘅門，追多幾次'],
-    ['🚩', '迷宮關卡住咗：撳 ☰ →「返去支旗」'],
+    ['💡', '迷宮關有提示：撳一下指路，再撳一下拆穿假嘢同示範點玩；唔用都得'], ['🚩', '迷宮關卡住咗：撳 ☰ →「返去支旗」'],
+    ['🔭', '連線時畫面跟住自己；隊友行遠會拉遠，再遠就喺畫面邊出佢嘅標示'],
     ['🔓', '玩到邊關會記住，同房嘅人一齊開到；鎖住嘅關撳一下都可以直接開'],
     ['😄', '右上角撳一下出 Sticker，話俾隊友知你心情'], ['🎨', '等候區揀自己嘅顏色同頭頂造型'],
   ];
   pop(`<button class="sm-x" data-act="close">✕</button><h3>玩法</h3><div class="sm-how">` +
     rows.map(([i, s]) => `<div><span style="font-size:28px;min-width:44px;text-align:center">${i}</span>${esc(s)}</div>`).join('') +
     `</div><div style="margin-top:14px;font-size:14px;line-height:1.7;opacity:.9">
-    ⌨️ 電腦：← → 或 A D 行，↑ W Space 跳，喺門口撳 ↑ 入門，↓ 出門，數字 1–8 出 Sticker<br>
+    ⌨️ 電腦：← → 或 A D 行，↑ W Space 跳，喺門口撳 ↑ 入門，↓ 出門，數字 1–8 出 Sticker，H 出 💡 提示<br>
     🎮 同一部機：1P 用 WASD＋Space，2P 用方向鍵＋Enter，手掣撳 A 加入<br>
     📱 手機：打橫玩，左邊撳住行，右邊大掣跳，門口出 ⬆ 掣；⚙️ 或者 ☰ 可以改掣嘅位置同大細<br>
     👥 開房得 4 位數房號，朋友撳「入房」輸入，或者打開分享連結（最多 ${MAX_SEATS} 人）</div>`);
@@ -4886,6 +5116,7 @@ function openHow() {
 function act(a, el) {
   if (a === 'close') { closePop(); return; }
   if (a === 'stk') { openStk(); return; }
+  if (a === 'hint') { mzHint(); return; }
   if (a === 'look') { openLook(); return; }
   if (a.startsWith('st-')) { sendSticker(+a.slice(3), _stkP); closePop(); return; }
   if (a.startsWith('sw-')) { _stkP = S.locals.find((p) => p.slot === +a.slice(3)) || _stkP; $$('.sm-whob').forEach((b) => b.classList.toggle('sm-sel', b === el)); return; }
@@ -5042,7 +5273,7 @@ function step(dt) {
   localJoinCheck(); clearIdleSrcs();
   const locals = PLAYERS.filter((p) => p.local).sort((a, b) => b.y - a.y);
   for (const p of locals) { if (p.src && S.mode === 'local') p.inp = SRCS[p.src] || p.inp; stepPlayer(p, dt); }
-  tickMaze(dt);
+  tickMaze(dt); tickHint(dt);
   trackEvents();
   updParts(dt);
   if (S.mode === 'demo') demoCam(); else updCam(dt);
